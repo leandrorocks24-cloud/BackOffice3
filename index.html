@@ -7,7 +7,215 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>TruckPag Backoffice • Central Operacional & B.I. de SLA</title>
-  <link rel="stylesheet" href="css/styles.css?v=26">
+  <link rel="stylesheet" href="css/styles.css?v=27">
+  <style id="tpChristmasInlineStyles">
+/* ==========================================================================
+   V26: UI/UX MINIMALIST NORDIC CHRISTMAS THEME (DARK PINE & WARM SNOW LIGHT)
+   ========================================================================== */
+
+/* Compact 34x34 button matching #themeToggle — zero text overflow */
+.theme-toggle.xmas-toggle {
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  position: relative;
+}
+.theme-toggle.xmas-toggle.active-xmas {
+  background: rgba(220, 38, 38, 0.16) !important;
+  border-color: #ef4444 !important;
+  color: #fca5a5 !important;
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.25);
+}
+body.theme-light .theme-toggle.xmas-toggle.active-xmas {
+  background: #fef2f2 !important;
+  border-color: #dc2626 !important;
+  color: #dc2626 !important;
+}
+
+/* Subtle festive garland top border on topbar when Christmas theme is active */
+body.theme-christmas .topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, #15803d 0%, #dc2626 35%, #d97706 68%, #15803d 100%);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+/* Subtle snowflake badge next to brand title */
+body.theme-christmas .brand-logo-text::after {
+  content: "❄";
+  font-size: 13px;
+  color: #f87171;
+  margin-left: 6px;
+  opacity: 0.9;
+}
+body.theme-light.theme-christmas .brand-logo-text::after {
+  color: #dc2626;
+}
+
+/* --------------------------------------------------------------------------
+   1) CHRISTMAS DARK MODE — Nordic Deep Pine, Frosted Slate & Subtle Berry Red
+   -------------------------------------------------------------------------- */
+body.theme-christmas:not(.theme-light) {
+  --bg-base: #0d1512;
+  --bg-surface: #131e1a;
+  --bg-card: #192621;
+  --bg-input: #0f1915;
+  --border-subtle: #24362f;
+  --border-focus: #10b981;
+  --tp-green: #10b981;
+  --tp-green-hover: #059669;
+  --tp-green-subtle: rgba(16, 185, 129, 0.14);
+  --tp-green-border: rgba(16, 185, 129, 0.35);
+  background-color: #0d1512 !important;
+}
+body.theme-christmas:not(.theme-light) .app-sidebar {
+  background: linear-gradient(180deg, #111c18 0%, #0b120f 100%) !important;
+  border-right-color: #22332c !important;
+}
+body.theme-christmas:not(.theme-light) .sidebar-nav .tab-btn.active {
+  background: rgba(220, 38, 38, 0.16) !important;
+  border-color: rgba(248, 113, 113, 0.38) !important;
+  color: #fca5a5 !important;
+}
+body.theme-christmas:not(.theme-light) .topbar,
+body.theme-christmas:not(.theme-light) .filter-panel,
+body.theme-christmas:not(.theme-light) .kpi-box,
+body.theme-christmas:not(.theme-light) .product-column,
+body.theme-christmas:not(.theme-light) .table-card,
+body.theme-christmas:not(.theme-light) .records-filter-bar,
+body.theme-christmas:not(.theme-light) .bi-filter-bar,
+body.theme-christmas:not(.theme-light) .bi-section,
+body.theme-christmas:not(.theme-light) .drawer-content,
+body.theme-christmas:not(.theme-light) .modal-card {
+  background: #131e1a !important;
+  border-color: #24362f !important;
+}
+body.theme-christmas:not(.theme-light) .progress-card,
+body.theme-christmas:not(.theme-light) .bi-product-card,
+body.theme-christmas:not(.theme-light) .detail-cell,
+body.theme-christmas:not(.theme-light) .contact-clean-box,
+body.theme-christmas:not(.theme-light) .pareceres-box,
+body.theme-christmas:not(.theme-light) #drawerProgressClocks,
+body.theme-christmas:not(.theme-light) .table-card-header,
+body.theme-christmas:not(.theme-light) .drawer-header,
+body.theme-christmas:not(.theme-light) .modal-head {
+  background: #192621 !important;
+  border-color: #283c34 !important;
+}
+body.theme-christmas:not(.theme-light) .bi-section-macro,
+body.theme-christmas:not(.theme-light) .bi-projection-section {
+  border-top-color: #dc2626 !important;
+}
+body.theme-christmas:not(.theme-light) .btn-action.primary {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  color: #06110d !important;
+}
+
+/* --------------------------------------------------------------------------
+   2) CHRISTMAS LIGHT MODE — Warm Snow Ivory, Pine Accents & Dark Pine Sidebar
+   -------------------------------------------------------------------------- */
+body.theme-light.theme-christmas {
+  --bg-base: #f7f6f2;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-input: #f2f1ec;
+  --border-subtle: #e2dfd7;
+  --border-focus: #15803d;
+  --tp-green: #15803d;
+  --tp-green-hover: #166534;
+  --tp-green-subtle: rgba(21, 128, 61, 0.10);
+  --tp-green-border: rgba(21, 128, 61, 0.28);
+  background-color: #f7f6f2 !important;
+}
+
+/* Dark Pine Sidebar in Light Mode as requested */
+body.theme-light.theme-christmas .app-sidebar {
+  background: linear-gradient(180deg, #182620 0%, #111b17 100%) !important;
+  border-right-color: #243830 !important;
+  color: #e2e8f0 !important;
+}
+body.theme-light.theme-christmas .sidebar-brand {
+  color: #34d399 !important;
+}
+body.theme-light.theme-christmas .sidebar-brand span {
+  color: #94a3b8 !important;
+}
+body.theme-light.theme-christmas .sidebar-toggle {
+  background: #21332b !important;
+  border-color: #2f473d !important;
+  color: #e2e8f0 !important;
+}
+body.theme-light.theme-christmas .sidebar-nav .tab-btn {
+  color: #cbd5e1 !important;
+}
+body.theme-light.theme-christmas .sidebar-nav .tab-btn:hover {
+  background: #22352d !important;
+  color: #ffffff !important;
+}
+body.theme-light.theme-christmas .sidebar-nav .tab-btn.active {
+  background: rgba(220, 38, 38, 0.20) !important;
+  border-color: rgba(248, 113, 113, 0.45) !important;
+  color: #fecaca !important;
+}
+body.theme-light.theme-christmas .sidebar-tools {
+  border-top-color: #263b32 !important;
+}
+body.theme-light.theme-christmas .sidebar-tools-label {
+  color: #94a3b8 !important;
+}
+body.theme-light.theme-christmas .sidebar-tool-btn {
+  color: #cbd5e1 !important;
+}
+body.theme-light.theme-christmas .sidebar-tool-btn:hover {
+  background: #22352d !important;
+  color: #ffffff !important;
+}
+
+/* Light Snow Cards, Topbar, BI & Projection Panels */
+body.theme-light.theme-christmas .topbar,
+body.theme-light.theme-christmas .filter-panel,
+body.theme-light.theme-christmas .kpi-box,
+body.theme-light.theme-christmas .product-column,
+body.theme-light.theme-christmas .table-card,
+body.theme-light.theme-christmas .records-filter-bar,
+body.theme-light.theme-christmas .bi-filter-bar,
+body.theme-light.theme-christmas .bi-section,
+body.theme-light.theme-christmas .drawer-content,
+body.theme-light.theme-christmas .modal-card {
+  background: #ffffff !important;
+  border-color: #e2dfd7 !important;
+  box-shadow: 0 3px 12px rgba(24, 38, 32, 0.05) !important;
+}
+body.theme-light.theme-christmas .bi-section-macro,
+body.theme-light.theme-christmas .bi-projection-section {
+  border-top-color: #dc2626 !important;
+}
+body.theme-light.theme-christmas .brand-logo-text {
+  color: #15803d !important;
+}
+body.theme-light.theme-christmas .btn-action.primary {
+  background: #15803d !important;
+  color: #ffffff !important;
+}
+body.theme-light.theme-christmas .btn-action.primary:hover {
+  background: #166534 !important;
+}
+body.theme-light.theme-christmas .sync-status {
+  background: #dcfce7 !important;
+  color: #15803d !important;
+  border-color: #86efac !important;
+}
+
+  </style>
 </head>
 <body>
 
@@ -619,13 +827,80 @@
 
   <!-- FLOCOS DE NEVE MINIMALISTAS (TEMA NATAL) -->
   <div class="xmas-snow-layer" id="xmasSnowLayer" style="display:none;" aria-hidden="true"></div>
+  <script>
+    (function() {
+      function injectSnowKeyframes() {
+        if (document.getElementById('tpChristmasStyles')) return;
+        var st = document.createElement('style');
+        st.id = 'tpChristmasStyles';
+        st.textContent =
+          '@keyframes tpSnowFall { 0% { transform: translate3d(0, -28px, 0) rotate(0deg); opacity: 0; } 12% { opacity: 0.85; } 88% { opacity: 0.72; } 100% { transform: translate3d(18px, 105vh, 0) rotate(220deg); opacity: 0; } }' +
+          '.xmas-snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 99990; overflow: hidden; display: none; }' +
+          'body.theme-christmas .xmas-snow-layer { display: block !important; }' +
+          '.xmas-flake { position: absolute; top: -28px; user-select: none; animation-name: tpSnowFall; animation-timing-function: linear; animation-iteration-count: infinite; color: rgba(255,255,255,0.65); text-shadow: 0 0 6px rgba(255,255,255,0.3); }' +
+          'body.theme-light.theme-christmas .xmas-flake { color: rgba(100,116,139,0.55); text-shadow: 0 1px 2px rgba(255,255,255,0.95); }';
+        (document.head || document.documentElement).appendChild(st);
+      }
+
+      window.renderChristmasSnow = function(enabled) {
+        injectSnowKeyframes();
+        var layer = document.getElementById('xmasSnowLayer');
+        if (!layer && document.body) {
+          layer = document.createElement('div');
+          layer.id = 'xmasSnowLayer';
+          layer.className = 'xmas-snow-layer';
+          layer.setAttribute('aria-hidden', 'true');
+          document.body.appendChild(layer);
+        }
+        if (!layer) return;
+        if (!enabled) {
+          layer.style.display = 'none';
+          layer.innerHTML = '';
+          return;
+        }
+        layer.style.display = 'block';
+        if (layer.children.length > 0) return;
+        var glyphs = ['❄', '❅', '❆', '•'];
+        var html = '';
+        for (var i = 0; i < 30; i++) {
+          var left = ((i * 3.32) + (i % 3) * 0.8).toFixed(2);
+          var size = (9 + (i % 4) * 2.2).toFixed(1);
+          var dur = (10 + (i % 7) * 1.9).toFixed(1);
+          var delay = (-(i * 1.13) % 13).toFixed(2);
+          var glyph = glyphs[i % glyphs.length];
+          html += '<span class="xmas-flake" style="left:' + left + '%; font-size:' + size + 'px; animation-duration:' + dur + 's; animation-delay:' + delay + 's;">' + glyph + '</span>';
+        }
+        layer.innerHTML = html;
+      };
+
+      window.toggleChristmasTheme = function() {
+        var active = document.body.classList.toggle('theme-christmas');
+        var btn = document.getElementById('xmasThemeToggle');
+        if (btn) btn.classList.toggle('active-xmas', active);
+        window.renderChristmasSnow(active);
+        try { localStorage.setItem('backoffice-xmas-theme', active ? '1' : '0'); } catch(e) {}
+        if (typeof showToast === 'function') {
+          showToast(active ? 'Tema minimalista de Natal ativado ❄' : 'Tema de Natal desativado');
+        }
+      };
+
+      try {
+        if (localStorage.getItem('backoffice-xmas-theme') === '1') {
+          document.body.classList.add('theme-christmas');
+          var xbtn = document.getElementById('xmasThemeToggle');
+          if (xbtn) xbtn.classList.add('active-xmas');
+          window.renderChristmasSnow(true);
+        }
+      } catch(e) {}
+    })();
+  </script>
 
   <!-- CONTAINER DE TOAST (NOTIFICAÇÕES) -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <script defer src="js/config.js?v=26"></script>
-  <script defer src="js/core.js?v=26"></script>
-  <script defer src="js/ui.js?v=26"></script>
-  <script defer src="js/bootstrap.js?v=26"></script>
+  <script defer src="js/config.js?v=27"></script>
+  <script defer src="js/core.js?v=27"></script>
+  <script defer src="js/ui.js?v=27"></script>
+  <script defer src="js/bootstrap.js?v=27"></script>
 </body>
 </html>
