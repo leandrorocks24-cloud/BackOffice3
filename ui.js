@@ -1880,13 +1880,13 @@
           t.status,
           formatDateDisplay(t.startDate),
           t.endDate ? formatDateDisplay(t.endDate) : '',
-          '"' + String(t.client || '').replace(/"/g, '""') + '"',
-          '"' + String(getTicketThird(t) || '').replace(/"/g, '""') + '"',
-          '"' + String(getDisplaySolicitation(t) || '').replace(/"/g, '""') + '"',
+          '"' + String(t.client || '').replace(/\x22/g, '""') + '"',
+          '"' + String(getTicketThird(t) || '').replace(/\x22/g, '""') + '"',
+          '"' + String(getDisplaySolicitation(t) || '').replace(/\x22/g, '""') + '"',
           normalizeProduct(t.product),
           prazoStr,
           t.durationDays !== null && t.durationDays !== undefined ? String(t.durationDays).replace('.', ',') : '',
-          '"' + String(t.operator || '').replace(/"/g, '""') + '"'
+          '"' + String(t.operator || '').replace(/\x22/g, '""') + '"'
         ].join(';'));
       });
 

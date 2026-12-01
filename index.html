@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>TruckPag Backoffice • Central Operacional & B.I. de SLA</title>
-  <link rel="stylesheet" href="css/styles.css?v=22">
+  <link rel="stylesheet" href="css/styles.css?v=23">
 </head>
 <body>
 
@@ -68,9 +68,17 @@
           <div class="filter-primary-controls">
             <span class="filter-label">Fila:</span>
             <input type="text" class="input-compact filter-search" id="searchInput" placeholder="Pesquisar cliente, protocolo..." onkeyup="renderAll()" />
-            <label class="queue-operator-filter"><span>Operador</span><select class="input-compact" id="filterAgentSelect" onchange="renderAll()"><option value="">Todos</option></select></label>
+            <label class="queue-operator-filter"><span>Operador</span><select class="input-compact" id="filterAgentSelect" onchange="renderAll()"><option value="">Agente: Todos</option><option value="Leandro">Leandro</option><option value="Mirian">Mirian</option><option value="Isabelli">Isabelli</option></select></label>
             <label class="queue-operator-filter"><span>Mês</span>
-              <select class="input-compact" id="filterMonthSelect" onchange="renderAll()"></select>
+              <select class="input-compact" id="filterMonthSelect" onchange="renderAll()">
+                <option value="12-2026" selected>12 Dezembro (2026) • Vigente</option>
+                <option value="11-2026">11 Novembro (2026)</option>
+                <option value="10-2026">10 Outubro (2026)</option>
+                <option value="09-2026">09 Setembro (2026)</option>
+                <option value="08-2026">08 Agosto (2026)</option>
+                <option value="07-2026">07 Julho (2026)</option>
+                <option value="">Todos os meses</option>
+              </select>
             </label>
             <button type="button" class="filter-more-toggle" id="advancedFiltersToggle" onclick="toggleAdvancedFilters()" aria-expanded="false">Mais filtros <span>⌄</span></button>
             <button type="button" class="btn-clear-filters" onclick="clearFilters()" title="Redefinir filtros para o padrão">Limpar</button>
@@ -258,7 +266,14 @@
 
         <div class="proj-filter-strip">
           <label>Mês de Referência
-            <select class="input-compact" id="projectionRefMonthSelect" onchange="renderSlaProjection()"></select>
+            <select class="input-compact" id="projectionRefMonthSelect" onchange="renderSlaProjection()">
+              <option value="12-2026" selected>12 Dezembro (2026) • Vigente</option>
+              <option value="11-2026">11 Novembro (2026)</option>
+              <option value="10-2026">10 Outubro (2026)</option>
+              <option value="09-2026">09 Setembro (2026)</option>
+              <option value="08-2026">08 Agosto (2026)</option>
+              <option value="07-2026">07 Julho (2026)</option>
+            </select>
           </label>
           <span class="proj-cycle-badge" id="projectionCycleBadge">Ciclo: Mês Anterior → Mês Atual</span>
         </div>
@@ -698,9 +713,9 @@
   <!-- CONTAINER DE TOAST (NOTIFICAÇÕES) -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <script defer src="js/config.js?v=22"></script>
-  <script defer src="js/core.js?v=22"></script>
-  <script defer src="js/ui.js?v=22"></script>
-  <script defer src="js/bootstrap.js?v=22"></script>
+  <script defer src="js/config.js?v=23"></script>
+  <script defer src="js/core.js?v=23"></script>
+  <script defer src="js/ui.js?v=23"></script>
+  <script defer src="js/bootstrap.js?v=23"></script>
 </body>
 </html>

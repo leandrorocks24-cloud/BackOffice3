@@ -1305,3 +1305,34 @@ body.theme-light.theme-christmas .topbar {
 body.theme-light.theme-christmas .brand-logo-text {
   color: #15803d !important;
 }
+
+/* ==========================================================================
+   V23: GARANTIA DE CONTRASTE NA PROJEÇÃO, FILTROS & TEMA NATALINO
+   ========================================================================== */
+#viewPaneProjection .proj-kpi-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-left-width: 4px !important;
+}
+#viewPaneProjection .proj-kpi-card.carryover { border-left-color: #f59e0b !important; }
+#viewPaneProjection .proj-kpi-card.current { border-left-color: #38bdf8 !important; }
+#viewPaneProjection .proj-kpi-card.done { border-left-color: var(--tp-green) !important; }
+#viewPaneProjection .proj-kpi-card.next-month { border-left-color: #a78bfa !important; }
+
+body.theme-light #viewPaneProjection .proj-kpi-card {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+body.theme-light #viewPaneProjection .proj-filter-strip {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+body.theme-light #viewPaneProjection .proj-block-head h3,
+body.theme-light #viewPaneProjection .bi-projection-grid h3 {
+  color: #1e293b !important;
+}
+body.theme-light #viewPaneProjection .proj-block-head p,
+body.theme-light #viewPaneProjection .proj-kpi-kicker,
+body.theme-light #viewPaneProjection .proj-kpi-card small {
+  color: #475569 !important;
+}
