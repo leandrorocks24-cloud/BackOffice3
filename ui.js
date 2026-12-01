@@ -234,10 +234,24 @@
       layer.innerHTML = html;
     }
 
+    function syncThemeSidebarLabels() {
+      var light = document.body.classList.contains('theme-light');
+      var xmas = document.body.classList.contains('theme-christmas');
+      var icon = document.getElementById('themeToggleIcon');
+      if (icon) icon.textContent = light ? '☾' : '☀';
+      var txt = document.getElementById('themeToggleText');
+      if (txt) txt.textContent = light ? 'Tema Escuro' : 'Tema Claro';
+      var button = document.getElementById('themeToggle');
+      if (button) { button.title = light ? 'Ativar tema escuro' : 'Ativar tema claro'; button.setAttribute('aria-label', button.title); }
+      var xbtn = document.getElementById('xmasThemeToggle');
+      if (xbtn) xbtn.classList.toggle('active-xmas', xmas);
+      var xtxt = document.getElementById('xmasToggleText');
+      if (xtxt) xtxt.textContent = xmas ? 'Natal: Ativo' : 'Tema Natal';
+    }
+
     function toggleChristmasTheme() {
       var active = document.body.classList.toggle('theme-christmas');
-      var btn = document.getElementById('xmasThemeToggle');
-      if (btn) btn.classList.toggle('active-xmas', active);
+      syncThemeSidebarLabels();
       renderChristmasSnow(active);
       try { localStorage.setItem('backoffice-xmas-theme', active ? '1' : '0'); } catch(e) {}
       if (typeof showToast === 'function') {
@@ -247,10 +261,7 @@
 
     function toggleTheme() {
       var light = document.body.classList.toggle('theme-light');
-      var icon = document.getElementById('themeToggleIcon');
-      if (icon) icon.textContent = light ? '☾' : '☀';
-      var button = document.getElementById('themeToggle');
-      if (button) { button.title = light ? 'Ativar tema escuro' : 'Ativar tema claro'; button.setAttribute('aria-label', button.title); }
+      syncThemeSidebarLabels();
       try { localStorage.setItem('backoffice-theme', light ? 'light' : 'dark'); } catch(e) {}
     }
 
@@ -258,18 +269,17 @@
       try {
         if (localStorage.getItem('backoffice-theme') === 'light') {
           document.body.classList.add('theme-light');
-          var icon = document.getElementById('themeToggleIcon');
-          if (icon) icon.textContent = '☾';
         }
         if (localStorage.getItem('backoffice-xmas-theme') === '1') {
           document.body.classList.add('theme-christmas');
-          var xbtn = document.getElementById('xmasThemeToggle');
-          if (xbtn) xbtn.classList.add('active-xmas');
           if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', function() { renderChristmasSnow(true); });
+            document.addEventListener('DOMContentLoaded', function() { syncThemeSidebarLabels(); renderChristmasSnow(true); });
           } else {
+            syncThemeSidebarLabels();
             renderChristmasSnow(true);
           }
+        } else {
+          syncThemeSidebarLabels();
         }
       } catch(e) {}
     }
@@ -651,9 +661,9 @@
           var returnStatus = isExemption ? getRemainingTime(t.returnDate) : null;
           
           var deadlineHtml = partnerDays ?
-            '<div class="card-metric card-official"><span class="card-metric-label">Prazo oficial (' + partnerDays + 'd)</span><strong class="card-metric-value">' + escapeHtml(deadline) + '</strong><span class="card-deadline-state ' + deadlineStatus.class + '">' + escapeHtml(deadlineStatus.text) + '</span></div>' :
+            '<div class="card-official-strip"><span class="card-official-label">Prazo oficial (' + partnerDays + 'd): <strong>' + escapeHtml(deadline) + '</strong></span><span class="card-deadline-state ' + deadlineStatus.class + '">' + escapeHtml(deadlineStatus.text) + '</span></div>' :
             (isExemption && t.returnDate && t.returnDate !== 'A definir' ? 
-            '<div class="card-metric card-finance-return"><span class="card-metric-label">Retorno Financeiro</span><strong class="card-metric-value">' + escapeHtml(formatDateDisplay(t.returnDate)) + '</strong><span class="card-deadline-state ' + returnStatus.class + '">' + (returnStatus.text === 'Vence Hoje' ? 'Retorno hoje' : escapeHtml(returnStatus.text)) + '</span></div>' : 
+            '<div class="card-official-strip card-finance-return"><span class="card-official-label">Retorno Financeiro: <strong>' + escapeHtml(formatDateDisplay(t.returnDate)) + '</strong></span><span class="card-deadline-state ' + returnStatus.class + '">' + (returnStatus.text === 'Vence Hoje' ? 'Retorno hoje' : escapeHtml(returnStatus.text)) + '</span></div>' : 
             '<div class="card-no-official-note">Sem prazo definido.</div>');
           
           var riskPill = partnerDays ? '<span class="card-priority-dot ' + risk.level + '"></span>' : '';
