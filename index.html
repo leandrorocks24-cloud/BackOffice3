@@ -7,13 +7,13 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>TruckPag Backoffice • Central Operacional & B.I. de SLA</title>
-  <link rel="stylesheet" href="css/styles.css?v=27">
+  <link rel="stylesheet" href="css/styles.css?v=28">
   <style id="tpChristmasInlineStyles">
 /* ==========================================================================
-   V26: UI/UX MINIMALIST NORDIC CHRISTMAS THEME (DARK PINE & WARM SNOW LIGHT)
+   V28: UI/UX MINIMALIST CHRISTMAS THEME (FAIRY LIGHTS + FESTIVE PRODUCT COLORS)
    ========================================================================== */
 
-/* Compact 34x34 button matching #themeToggle — zero text overflow */
+/* Compact 34x34 button matching #themeToggle */
 .theme-toggle.xmas-toggle {
   width: 34px !important;
   height: 34px !important;
@@ -25,28 +25,15 @@
   position: relative;
 }
 .theme-toggle.xmas-toggle.active-xmas {
-  background: rgba(220, 38, 38, 0.16) !important;
+  background: rgba(220, 38, 38, 0.18) !important;
   border-color: #ef4444 !important;
   color: #fca5a5 !important;
-  box-shadow: 0 0 12px rgba(220, 38, 38, 0.25);
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.28);
 }
 body.theme-light .theme-toggle.xmas-toggle.active-xmas {
   background: #fef2f2 !important;
   border-color: #dc2626 !important;
   color: #dc2626 !important;
-}
-
-/* Subtle festive garland top border on topbar when Christmas theme is active */
-body.theme-christmas .topbar::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: linear-gradient(90deg, #15803d 0%, #dc2626 35%, #d97706 68%, #15803d 100%);
-  opacity: 0.78;
-  pointer-events: none;
 }
 
 /* Subtle snowflake badge next to brand title */
@@ -55,10 +42,132 @@ body.theme-christmas .brand-logo-text::after {
   font-size: 13px;
   color: #f87171;
   margin-left: 6px;
-  opacity: 0.9;
+  opacity: 0.92;
 }
 body.theme-light.theme-christmas .brand-logo-text::after {
   color: #dc2626;
+}
+
+/* --------------------------------------------------------------------------
+   MINIMALIST FAIRY LIGHTS ("PISCA-PISCA" DISCRETO NA BARRA SUPERIOR)
+   -------------------------------------------------------------------------- */
+.xmas-lights-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 8px;
+  display: none;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 18px;
+  pointer-events: none;
+  z-index: 105;
+  overflow: hidden;
+}
+body.theme-christmas .xmas-lights-bar {
+  display: flex !important;
+}
+.xmas-lights-bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2px;
+  height: 1px;
+  background: rgba(148, 163, 184, 0.22);
+}
+body.theme-light.theme-christmas .xmas-lights-bar::before {
+  background: rgba(100, 116, 139, 0.22);
+}
+.xmas-bulb {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;
+  animation: tpFairyTwinkle 2.8s ease-in-out infinite;
+}
+.xmas-bulb.red {
+  background: #ef4444;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.75);
+}
+.xmas-bulb.gold {
+  background: #f59e0b;
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.75);
+}
+.xmas-bulb.green {
+  background: #10b981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.75);
+}
+.xmas-bulb.warm {
+  background: #fde68a;
+  box-shadow: 0 0 6px rgba(253, 230, 138, 0.8);
+}
+body.theme-light.theme-christmas .xmas-bulb.warm {
+  background: #d97706;
+  box-shadow: 0 0 5px rgba(217, 119, 6, 0.55);
+}
+@keyframes tpFairyTwinkle {
+  0%, 100% { opacity: 0.32; transform: scale(0.88); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+/* --------------------------------------------------------------------------
+   FESTIVE PRODUCT COLORS (PEDÁGIO = VERMELHO, ABASTECIMENTO = VERDE, MANUTENÇÃO = DOURADO)
+   -------------------------------------------------------------------------- */
+/* Dark Mode Christmas Product Colors */
+body.theme-christmas:not(.theme-light) .progress-card.prod-pedagio {
+  border-left-color: #ef4444 !important;
+}
+body.theme-christmas:not(.theme-light) .progress-card.prod-abastecimento {
+  border-left-color: #10b981 !important;
+}
+body.theme-christmas:not(.theme-light) .progress-card.prod-manutencao {
+  border-left-color: #f59e0b !important;
+}
+
+body.theme-christmas:not(.theme-light) .badge-ped {
+  background: rgba(239, 68, 68, 0.16) !important;
+  color: #fca5a5 !important;
+  border-color: rgba(239, 68, 68, 0.36) !important;
+}
+body.theme-christmas:not(.theme-light) .badge-aba {
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(16, 185, 129, 0.36) !important;
+}
+body.theme-christmas:not(.theme-light) .badge-man {
+  background: rgba(245, 158, 11, 0.16) !important;
+  color: #fcd34d !important;
+  border-color: rgba(245, 158, 11, 0.36) !important;
+}
+
+/* Light Mode Christmas Product Colors */
+body.theme-light.theme-christmas .progress-card.prod-pedagio {
+  border-left-color: #dc2626 !important;
+}
+body.theme-light.theme-christmas .progress-card.prod-abastecimento {
+  border-left-color: #15803d !important;
+}
+body.theme-light.theme-christmas .progress-card.prod-manutencao {
+  border-left-color: #d97706 !important;
+}
+
+body.theme-light.theme-christmas .badge-ped {
+  background: #fef2f2 !important;
+  color: #b91c1c !important;
+  border-color: #fecaca !important;
+}
+body.theme-light.theme-christmas .badge-aba {
+  background: #f0fdf4 !important;
+  color: #15803d !important;
+  border-color: #bbf7d0 !important;
+}
+body.theme-light.theme-christmas .badge-man {
+  background: #fffbeb !important;
+  color: #b45309 !important;
+  border-color: #fde68a !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -99,6 +208,9 @@ body.theme-christmas:not(.theme-light) .modal-card {
   background: #131e1a !important;
   border-color: #24362f !important;
 }
+body.theme-christmas:not(.theme-light) .kpi-box {
+  border-top: 2px solid rgba(220, 38, 38, 0.38) !important;
+}
 body.theme-christmas:not(.theme-light) .progress-card,
 body.theme-christmas:not(.theme-light) .bi-product-card,
 body.theme-christmas:not(.theme-light) .detail-cell,
@@ -137,7 +249,7 @@ body.theme-light.theme-christmas {
   background-color: #f7f6f2 !important;
 }
 
-/* Dark Pine Sidebar in Light Mode as requested */
+/* Dark Pine Sidebar in Light Mode */
 body.theme-light.theme-christmas .app-sidebar {
   background: linear-gradient(180deg, #182620 0%, #111b17 100%) !important;
   border-right-color: #243830 !important;
@@ -194,6 +306,9 @@ body.theme-light.theme-christmas .modal-card {
   background: #ffffff !important;
   border-color: #e2dfd7 !important;
   box-shadow: 0 3px 12px rgba(24, 38, 32, 0.05) !important;
+}
+body.theme-light.theme-christmas .kpi-box {
+  border-top: 2px solid rgba(220, 38, 38, 0.35) !important;
 }
 body.theme-light.theme-christmas .bi-section-macro,
 body.theme-light.theme-christmas .bi-projection-section {
@@ -263,6 +378,7 @@ body.theme-light.theme-christmas .sync-status {
       </button>
       </div>
     </div>
+    <div class="xmas-lights-bar" aria-hidden="true"><span class="xmas-bulb red" style="animation-delay:0.00s;"></span><span class="xmas-bulb gold" style="animation-delay:0.27s;"></span><span class="xmas-bulb green" style="animation-delay:0.54s;"></span><span class="xmas-bulb warm" style="animation-delay:0.81s;"></span><span class="xmas-bulb red" style="animation-delay:1.08s;"></span><span class="xmas-bulb gold" style="animation-delay:1.35s;"></span><span class="xmas-bulb green" style="animation-delay:1.62s;"></span><span class="xmas-bulb warm" style="animation-delay:1.89s;"></span><span class="xmas-bulb red" style="animation-delay:2.16s;"></span><span class="xmas-bulb gold" style="animation-delay:2.43s;"></span><span class="xmas-bulb green" style="animation-delay:2.70s;"></span><span class="xmas-bulb warm" style="animation-delay:0.17s;"></span><span class="xmas-bulb red" style="animation-delay:0.44s;"></span><span class="xmas-bulb gold" style="animation-delay:0.71s;"></span><span class="xmas-bulb green" style="animation-delay:0.98s;"></span><span class="xmas-bulb warm" style="animation-delay:1.25s;"></span><span class="xmas-bulb red" style="animation-delay:1.52s;"></span><span class="xmas-bulb gold" style="animation-delay:1.79s;"></span><span class="xmas-bulb green" style="animation-delay:2.06s;"></span><span class="xmas-bulb warm" style="animation-delay:2.33s;"></span><span class="xmas-bulb red" style="animation-delay:2.60s;"></span><span class="xmas-bulb gold" style="animation-delay:0.07s;"></span><span class="xmas-bulb green" style="animation-delay:0.34s;"></span><span class="xmas-bulb warm" style="animation-delay:0.61s;"></span><span class="xmas-bulb red" style="animation-delay:0.88s;"></span><span class="xmas-bulb gold" style="animation-delay:1.15s;"></span><span class="xmas-bulb green" style="animation-delay:1.42s;"></span><span class="xmas-bulb warm" style="animation-delay:1.69s;"></span></div>
   </header>
 
   <main class="main-wrapper">
@@ -898,9 +1014,9 @@ body.theme-light.theme-christmas .sync-status {
   <!-- CONTAINER DE TOAST (NOTIFICAÇÕES) -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <script defer src="js/config.js?v=27"></script>
-  <script defer src="js/core.js?v=27"></script>
-  <script defer src="js/ui.js?v=27"></script>
-  <script defer src="js/bootstrap.js?v=27"></script>
+  <script defer src="js/config.js?v=28"></script>
+  <script defer src="js/core.js?v=28"></script>
+  <script defer src="js/ui.js?v=28"></script>
+  <script defer src="js/bootstrap.js?v=28"></script>
 </body>
 </html>
