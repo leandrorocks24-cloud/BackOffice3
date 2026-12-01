@@ -152,91 +152,59 @@
       'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
     ];
 
-    function formatMonthLabelPT(mesKey, includeCurrentTag) {
-      if (!mesKey) return 'Todos os meses';
+    function formatMonthOptionLabel(mesKey, isCurrent) {
+      if (!mesKey) return 'Todos';
       var parts = String(mesKey).split('-');
       if (parts.length !== 2) return mesKey;
       var mIdx = parseInt(parts[0], 10) - 1;
       var name = MONTH_NAMES_PT[mIdx] || parts[0];
-      var base = parts[0] + ' ' + name + ' (' + parts[1] + ')';
-      return includeCurrentTag ? (base + ' • Vigente') : base;
+      return parts[0] + ' ' + name + (isCurrent ? ' (Vigente)' : '');
     }
 
-    function getPreviousMonthKey(mesKey) {
-      var parts = String(mesKey || getCurrentMonthKey()).split('-');
-      var m = parseInt(parts[0], 10);
-      var y = parseInt(parts[1], 10);
-      if (m === 1) return '12-' + (y - 1);
-      return String(m - 1).padStart(2, '0') + '-' + y;
-    }
-
-    function buildMonthOptionsList() {
+    var monthSelectSynced = false;
+    function syncMonthFilterDropdown() {
+      var sel = document.getElementById('filterMonthSelect');
+      if (!sel) return;
       var curKey = getCurrentMonthKey();
       var set = {};
       set[curKey] = true;
-      set[getPreviousMonthKey(curKey)] = true;
+      ['07-2026', '08-2026', '09-2026', '10-2026', '11-2026', '12-2026'].forEach(function(k) { set[k] = true; });
       if (typeof allTickets !== 'undefined' && Array.isArray(allTickets)) {
         allTickets.forEach(function(t) {
           if (t && t.mes) set[normalizeMes(t.mes)] = true;
         });
       }
-      ['07-2026', '08-2026', '09-2026', '10-2026', '11-2026', '12-2026'].forEach(function(k) { set[k] = true; });
-      return Object.keys(set).sort(function(a, b) {
+      var keys = Object.keys(set).sort(function(a, b) {
         var pa = a.split('-'), pb = b.split('-');
-        var va = parseInt(pa[1], 10) * 100 + parseInt(pa[0], 10);
-        var vb = parseInt(pb[1], 10) * 100 + parseInt(pb[0], 10);
-        return vb - va;
+        return (parseInt(pb[1], 10) * 100 + parseInt(pb[0], 10)) - (parseInt(pa[1], 10) * 100 + parseInt(pa[0], 10));
       });
+      var prevVal = monthSelectSynced ? sel.value : curKey;
+      sel.innerHTML = keys.map(function(k) {
+        return '<option value="' + k + '">' + formatMonthOptionLabel(k, k === curKey) + '</option>';
+      }).join('') + '<option value="">Todos</option>';
+      if (!monthSelectSynced) {
+        sel.value = curKey;
+      } else {
+        sel.value = (prevVal && keys.indexOf(prevVal) === -1 && prevVal !== '') ? curKey : prevVal;
+      }
+      monthSelectSynced = true;
     }
 
-    var monthDropdownsInitialized = false;
-    function syncMonthDropdowns() {
-      var curKey = getCurrentMonthKey();
-      var keys = buildMonthOptionsList();
-
-      var mainSel = document.getElementById('filterMonthSelect');
-      if (mainSel) {
-        var prevVal = monthDropdownsInitialized ? mainSel.value : curKey;
-        mainSel.innerHTML = keys.map(function(k) {
-          return '<option value="' + k + '">' + formatMonthLabelPT(k, k === curKey) + '</option>';
-        }).join('') + '<option value="">Todos os meses</option>';
-        if (!monthDropdownsInitialized) {
-          mainSel.value = curKey;
-        } else {
-          mainSel.value = (prevVal && keys.indexOf(prevVal) === -1 && prevVal !== '') ? curKey : prevVal;
-        }
-      }
-
-      var projSel = document.getElementById('projectionRefMonthSelect');
-      if (projSel) {
-        var prevProj = monthDropdownsInitialized ? projSel.value : curKey;
-        projSel.innerHTML = keys.map(function(k) {
-          return '<option value="' + k + '">' + formatMonthLabelPT(k, k === curKey) + '</option>';
-        }).join('');
-        if (!monthDropdownsInitialized) {
-          projSel.value = curKey;
-        } else {
-          projSel.value = (!prevProj || keys.indexOf(prevProj) === -1) ? curKey : prevProj;
-        }
-      }
-      monthDropdownsInitialized = true;
-    }
-
-    function ensureChristmasStylesInjected() {
-      if (document.getElementById('xmasDynamicStyles')) return;
+    function ensureChristmasStyles() {
+      if (document.getElementById('tpChristmasStyles')) return;
       var st = document.createElement('style');
-      st.id = 'xmasDynamicStyles';
+      st.id = 'tpChristmasStyles';
       st.textContent =
-        '@keyframes tpXmasSnowFall { 0% { transform: translate3d(0, -30px, 0) rotate(0deg); opacity: 0; } 12% { opacity: 0.85; } 88% { opacity: 0.75; } 100% { transform: translate3d(18px, 105vh, 0) rotate(240deg); opacity: 0; } }' +
+        '@keyframes tpSnowFall { 0% { transform: translate3d(0, -28px, 0) rotate(0deg); opacity: 0; } 12% { opacity: 0.85; } 88% { opacity: 0.72; } 100% { transform: translate3d(16px, 105vh, 0) rotate(220deg); opacity: 0; } }' +
         '.xmas-snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 99990; overflow: hidden; display: none; }' +
         'body.theme-christmas .xmas-snow-layer { display: block !important; }' +
-        '.xmas-flake { position: absolute; top: -30px; user-select: none; animation-name: tpXmasSnowFall; animation-timing-function: linear; animation-iteration-count: infinite; color: rgba(255,255,255,0.68); text-shadow: 0 0 6px rgba(255,255,255,0.35); }' +
-        'body.theme-light.theme-christmas .xmas-flake { color: rgba(100,116,139,0.62); text-shadow: 0 1px 2px rgba(255,255,255,0.95); }';
+        '.xmas-flake { position: absolute; top: -28px; user-select: none; animation-name: tpSnowFall; animation-timing-function: linear; animation-iteration-count: infinite; color: rgba(255,255,255,0.68); text-shadow: 0 0 6px rgba(255,255,255,0.3); }' +
+        'body.theme-light.theme-christmas .xmas-flake { color: rgba(100,116,139,0.58); text-shadow: 0 1px 2px rgba(255,255,255,0.95); }';
       (document.head || document.documentElement).appendChild(st);
     }
 
-    function renderChristmasSnowflakes(enabled) {
-      ensureChristmasStylesInjected();
+    function renderChristmasSnow(enabled) {
+      ensureChristmasStyles();
       var layer = document.getElementById('xmasSnowLayer');
       if (!layer && document.body) {
         layer = document.createElement('div');
@@ -254,12 +222,11 @@
       layer.style.display = 'block';
       if (layer.children.length > 0) return;
       var glyphs = ['❄', '❅', '❆', '•'];
-      var count = 34;
       var html = '';
-      for (var i = 0; i < count; i++) {
-        var left = ((i * 2.94) + (i % 3) * 0.8).toFixed(2);
+      for (var i = 0; i < 32; i++) {
+        var left = ((i * 3.12) + (i % 3) * 0.8).toFixed(2);
         var size = (10 + (i % 4) * 2.5).toFixed(1);
-        var dur = (9 + (i % 7) * 1.8).toFixed(1);
+        var dur = (9.5 + (i % 7) * 1.8).toFixed(1);
         var delay = (-(i * 1.13) % 12).toFixed(2);
         var glyph = glyphs[i % glyphs.length];
         html += '<span class="xmas-flake" style="left:' + left + '%; font-size:' + size + 'px; animation-duration:' + dur + 's; animation-delay:' + delay + 's;">' + glyph + '</span>';
@@ -270,11 +237,8 @@
     function toggleChristmasTheme() {
       var active = document.body.classList.toggle('theme-christmas');
       var btn = document.getElementById('xmasThemeToggle');
-      if (btn) {
-        btn.classList.toggle('active-xmas', active);
-        btn.title = active ? 'Desativar tema de Natal' : 'Ativar tema minimalista de Natal (com flocos de neve)';
-      }
-      renderChristmasSnowflakes(active);
+      if (btn) btn.classList.toggle('active-xmas', active);
+      renderChristmasSnow(active);
       try { localStorage.setItem('backoffice-xmas-theme', active ? '1' : '0'); } catch(e) {}
       if (typeof showToast === 'function') {
         showToast(active ? 'Tema minimalista de Natal ativado ❄' : 'Tema de Natal desativado');
@@ -302,9 +266,9 @@
           var xbtn = document.getElementById('xmasThemeToggle');
           if (xbtn) xbtn.classList.add('active-xmas');
           if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', function() { renderChristmasSnowflakes(true); });
+            document.addEventListener('DOMContentLoaded', function() { renderChristmasSnow(true); });
           } else {
-            renderChristmasSnowflakes(true);
+            renderChristmasSnow(true);
           }
         }
       } catch(e) {}
@@ -362,7 +326,7 @@
       filterOnlyOverdue = false;
       var box = document.getElementById('kpiOverdueBox');
       if (box) box.classList.remove('active-kpi');
-      syncMonthDropdowns();
+      syncMonthFilterDropdown();
       if (document.getElementById('filterMonthSelect')) document.getElementById('filterMonthSelect').value = getCurrentMonthKey();
       if (document.getElementById('filterAgentSelect')) document.getElementById('filterAgentSelect').value = '';
       if (document.getElementById('filterProductSelect')) document.getElementById('filterProductSelect').value = '';
@@ -404,7 +368,7 @@
     // RENDERIZAÇÃO: KPIS, COLUNAS E TABELA
     // =========================================================================
     function renderAll() {
-      syncMonthDropdowns();
+      syncMonthFilterDropdown();
       var monthVal = document.getElementById('filterMonthSelect') ? document.getElementById('filterMonthSelect').value : getCurrentMonthKey();
       var agent = document.getElementById('filterAgentSelect') ? document.getElementById('filterAgentSelect').value : '';
       var prod = document.getElementById('filterProductSelect') ? document.getElementById('filterProductSelect').value : '';
@@ -747,12 +711,6 @@
     // =========================================================================
     // DRAWER LATERAL & PRODUTIVIDADE
     // =========================================================================
-    function openDrawerById(tid) {
-      if (!tid) return;
-      var found = allTickets.find(function(x) { return String(x.id).trim() === String(tid).trim(); });
-      if (found) openDrawer(found);
-    }
-
     function openDrawer(ticket, keepViewMode) {
       if (!ticket) return;
       var latestTicket = allTickets.find(function(x) { return String(x.id).trim() === String(ticket.id).trim(); }) || ticket;
@@ -1787,228 +1745,47 @@
       renderSlaReport();
     }
     function selectBiProduct(name) { biFilterProduct = name; var el = document.getElementById('biFilterProduct'); if (el) el.value = name; renderSlaReport(); }
-    function getMonthSerial(mesKey) {
-      var parts = String(mesKey || '').split('-');
-      if (parts.length !== 2) return 0;
-      return parseInt(parts[1], 10) * 12 + parseInt(parts[0], 10);
-    }
-
-    function getProjectionCycleData(refMesKey) {
-      var refKey = refMesKey || getCurrentMonthKey();
-      var prevKey = getPreviousMonthKey(refKey);
-      var refSerial = getMonthSerial(refKey);
-      var refParts = refKey.split('-');
-      var refMonthStart = new Date(parseInt(refParts[1], 10), parseInt(refParts[0], 10) - 1, 1, 0, 0, 0);
-
-      // Demandas abertas ANTES do mês de referência que ainda estavam pendentes na virada (em aberto ou concluídas dentro/após o mês de referência)
-      var carryoverTickets = allTickets.filter(function(t) {
-        var tMes = normalizeMes(t.mes);
-        if (getMonthSerial(tMes) >= refSerial) return false;
-        if (t.status === 'Em andamento') return true;
-        if (t.status === 'Concluído') {
-          var endDt = parseDateBR(t.endDate || t.returnDate);
-          return endDt && endDt >= refMonthStart;
-        }
-        return false;
-      });
-
-      // Demandas registradas NO mês de referência
-      var currentMonthTickets = allTickets.filter(function(t) {
-        return normalizeMes(t.mes) === refKey;
-      });
-
-      // Demandas concluídas dentro do mês de referência
-      var completedInMonth = allTickets.filter(function(t) {
-        if (t.status !== 'Concluído') return false;
-        var endDt = parseDateBR(t.endDate || t.returnDate || t.startDate);
-        if (!endDt) return normalizeMes(t.mes) === refKey;
-        var endKey = String(endDt.getMonth() + 1).padStart(2, '0') + '-' + endDt.getFullYear();
-        return endKey === refKey;
-      });
-
-      // Fila total em aberto que segue para o próximo mês (até o mês de referência)
-      var openQueueForNext = allTickets.filter(function(t) {
-        if (t.status !== 'Em andamento') return false;
-        return getMonthSerial(normalizeMes(t.mes)) <= refSerial;
-      });
-
-      return {
-        refKey: refKey,
-        prevKey: prevKey,
-        carryoverTickets: carryoverTickets,
-        currentMonthTickets: currentMonthTickets,
-        completedInMonth: completedInMonth,
-        openQueueForNext: openQueueForNext
-      };
-    }
-
-    function exportProjectionPackCSV(mode) {
-      var sel = document.getElementById('projectionRefMonthSelect');
-      var refKey = sel && sel.value ? sel.value : getCurrentMonthKey();
-      var data = getProjectionCycleData(refKey);
-      var rowsToExport = [];
-      var filePrefix = 'Projecao_TruckPag';
-
-      if (mode === 'carryover') {
-        rowsToExport = data.carryoverTickets.map(function(t) {
-          return { categoria: 'Pendência Mês Anterior (' + normalizeMes(t.mes) + ' → ' + data.refKey + ')', ticket: t };
-        });
-        filePrefix = 'Pendencias_' + data.prevKey + '_para_' + data.refKey;
-      } else if (mode === 'month_all') {
-        rowsToExport = data.currentMonthTickets.map(function(t) {
-          return { categoria: 'Demanda do Mês (' + data.refKey + ')', ticket: t };
-        });
-        filePrefix = 'Demandas_Mes_' + data.refKey;
-      } else if (mode === 'next_open') {
-        rowsToExport = data.openQueueForNext.map(function(t) {
-          var origin = normalizeMes(t.mes) === data.refKey ? 'Aberta no Mês (' + data.refKey + ')' : 'Herdada (' + normalizeMes(t.mes) + ')';
-          return { categoria: 'Segue Em Aberto (' + origin + ')', ticket: t };
-        });
-        filePrefix = 'Fila_Em_Aberto_Pos_' + data.refKey;
-      } else {
-        var seen = {};
-        data.carryoverTickets.forEach(function(t) {
-          seen[t.id] = true;
-          rowsToExport.push({ categoria: '1. Pendência Anterior (' + normalizeMes(t.mes) + ' → ' + data.refKey + ')', ticket: t });
-        });
-        data.currentMonthTickets.forEach(function(t) {
-          if (!seen[t.id]) {
-            seen[t.id] = true;
-            rowsToExport.push({ categoria: '2. Demanda do Mês (' + data.refKey + ')', ticket: t });
-          }
-        });
-        data.openQueueForNext.forEach(function(t) {
-          if (!seen[t.id]) {
-            seen[t.id] = true;
-            rowsToExport.push({ categoria: '3. Fica para Próximo Mês', ticket: t });
-          }
-        });
-        filePrefix = 'Relatorio_Completo_Ciclo_' + data.refKey;
-      }
-
-      if (rowsToExport.length === 0) {
-        showToast('Nenhum registro encontrado nesta seleção para download.', true);
+    function exportProjectionCSV() {
+      var open = allTickets.filter(function(t) { return t.status === 'Em andamento'; });
+      if (open.length === 0) {
+        showToast('Nenhuma demanda em aberto na projeção.', true);
         return;
       }
-
-      var headers = ['Classificação Ciclo', 'Mês Origem', 'Status Atual', 'Data Abertura', 'Data Conclusão', 'Cliente', 'Parceiro', 'Solicitação', 'Produto', 'Retorno / Prazo', 'SLA (Dias)', 'Agente'];
-      var csvLines = [headers.join(';')];
-      rowsToExport.forEach(function(item) {
-        var t = item.ticket;
-        var official = getOfficialDeadline(t);
-        var prazoStr = official || formatOnlyDateBR(t.returnDate) || 'A definir';
-        csvLines.push([
-          '"' + item.categoria + '"',
+      var headers = ['Mês Origem', 'Data Abertura', 'Cliente', 'Produto', 'Solicitação', 'Parceiro', 'Retorno / Prazo', 'Agente'];
+      var lines = [headers.join(';')];
+      open.forEach(function(t) {
+        var prazo = getOfficialDeadline(t) || formatOnlyDateBR(t.returnDate) || 'A definir';
+        lines.push([
           normalizeMes(t.mes),
-          t.status,
           formatDateDisplay(t.startDate),
-          t.endDate ? formatDateDisplay(t.endDate) : '',
           '"' + String(t.client || '').replace(/\x22/g, '""') + '"',
-          '"' + String(getTicketThird(t) || '').replace(/\x22/g, '""') + '"',
-          '"' + String(getDisplaySolicitation(t) || '').replace(/\x22/g, '""') + '"',
           normalizeProduct(t.product),
-          prazoStr,
-          t.durationDays !== null && t.durationDays !== undefined ? String(t.durationDays).replace('.', ',') : '',
+          '"' + String(getDisplaySolicitation(t) || '').replace(/\x22/g, '""') + '"',
+          '"' + String(getTicketThird(t) || '').replace(/\x22/g, '""') + '"',
+          prazo,
           '"' + String(t.operator || '').replace(/\x22/g, '""') + '"'
         ].join(';'));
       });
-
-      var blob = new Blob(["\uFEFF" + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      var blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = filePrefix + '.csv';
+      a.download = 'Projecao_Fila_TruckPag_' + getCurrentMonthKey() + '.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(a.href);
-      showToast('Download concluído: ' + filePrefix + '.csv (' + rowsToExport.length + ' registros)');
+      showToast('Projeção exportada com sucesso!');
     }
 
     function renderSlaProjection() {
-      syncMonthDropdowns();
-      var tbody = document.getElementById('projectionBody');
-      var carryBody = document.getElementById('projectionCarryoverBody');
-      var chart = document.getElementById('projectionVolumeChart');
-      var serviceChart = document.getElementById('projectionServiceChart');
-      if (!tbody) return;
-
-      var refSel = document.getElementById('projectionRefMonthSelect');
-      var refKey = refSel && refSel.value ? refSel.value : getCurrentMonthKey();
-      var data = getProjectionCycleData(refKey);
-
-      if (document.getElementById('lblExportPrevMes')) document.getElementById('lblExportPrevMes').textContent = data.prevKey;
-      if (document.getElementById('lblExportCurrMes')) document.getElementById('lblExportCurrMes').textContent = data.refKey;
-      if (document.getElementById('lblExportMonthOnly')) document.getElementById('lblExportMonthOnly').textContent = data.refKey;
-      if (document.getElementById('projectionCycleBadge')) {
-        document.getElementById('projectionCycleBadge').textContent = 'Ciclo: ' + formatMonthLabelPT(data.prevKey, false) + ' → ' + formatMonthLabelPT(data.refKey, false);
-      }
-
-      if (document.getElementById('projKpiCarryTitle')) document.getElementById('projKpiCarryTitle').textContent = 'Pendentes de ' + data.prevKey + ' → ' + data.refKey;
-      if (document.getElementById('projKpiCarryCount')) document.getElementById('projKpiCarryCount').textContent = data.carryoverTickets.length;
-      if (document.getElementById('projKpiCurrTitle')) document.getElementById('projKpiCurrTitle').textContent = 'Demandas de ' + data.refKey;
-      if (document.getElementById('projKpiCurrCount')) document.getElementById('projKpiCurrCount').textContent = data.currentMonthTickets.length;
-      if (document.getElementById('projKpiDoneTitle')) document.getElementById('projKpiDoneTitle').textContent = 'Concluídas em ' + data.refKey;
-      if (document.getElementById('projKpiDoneCount')) document.getElementById('projKpiDoneCount').textContent = data.completedInMonth.length;
-      if (document.getElementById('projKpiNextTitle')) document.getElementById('projKpiNextTitle').textContent = 'Ficam para o Próximo Mês';
-      if (document.getElementById('projKpiNextCount')) document.getElementById('projKpiNextCount').textContent = data.openQueueForNext.length;
-
-      if (document.getElementById('projCarryTableTitle')) {
-        document.getElementById('projCarryTableTitle').textContent = 'Pendências herdadas de meses anteriores (' + data.prevKey + ' → ' + data.refKey + ')';
-      }
-
-      if (carryBody) {
-        if (data.carryoverTickets.length === 0) {
-          carryBody.innerHTML = '<tr><td colspan="9">Nenhuma demanda pendente herdada de meses anteriores.</td></tr>';
-        } else {
-          var sortedCarry = data.carryoverTickets.slice().sort(function(a, b) {
-            return (parseDateBR(a.startDate) || 0) - (parseDateBR(b.startDate) || 0);
-          });
-          carryBody.innerHTML = sortedCarry.map(function(t) {
-            var official = getOfficialDeadline(t);
-            var prazo = official || formatOnlyDateBR(t.returnDate) || 'A definir';
-            var isDone = t.status === 'Concluído';
-            var statusPill = isDone
-              ? '<span class="proj-status-pill done">✓ Concluído</span>'
-              : '<span class="proj-status-pill open">● Em aberto</span>';
-            return '<tr style="cursor:pointer;" data-tid="' + escapeHtml(t.id) + '" onclick="openDrawerById(this.getAttribute(\'data-tid\'))">' +
-              '<td><strong>' + escapeHtml(normalizeMes(t.mes)) + '</strong></td>' +
-              '<td style="font-family:monospace;">' + escapeHtml(formatDateDisplay(t.startDate)) + '</td>' +
-              '<td><strong>' + escapeHtml(t.client || '-') + '</strong></td>' +
-              '<td><span class="bi-partner-tag">' + escapeHtml(getTicketThird(t) || '-') + '</span></td>' +
-              '<td>' + escapeHtml(getDisplaySolicitation(t)) + '</td>' +
-              '<td><span class="sla-product-muted">' + escapeHtml(normalizeProduct(t.product)) + '</span></td>' +
-              '<td style="font-family:monospace;">' + escapeHtml(prazo) + '</td>' +
-              '<td>' + statusPill + '</td>' +
-              '<td>' + escapeHtml(t.operator || '-') + '</td>' +
-            '</tr>';
-          }).join('');
-        }
-      }
-
-      var open = data.openQueueForNext;
-      var groups = {}, partners = {}, services = {};
-      open.forEach(function(t) {
-        var third = getTicketThird(t) || 'Outros';
-        var product = normalizeProduct(t.product) || 'Não informado';
-        var service = getDisplaySolicitation(t) || 'Outros';
-        var key = third + '|' + service + '|' + product;
-        var isPrev = getMonthSerial(normalizeMes(t.mes)) < getMonthSerial(data.refKey);
-        if (!groups[key]) groups[key] = { third: third, service: service, product: product, prevCount: 0, currCount: 0, count: 0 };
-        if (isPrev) groups[key].prevCount++;
-        else groups[key].currCount++;
-        groups[key].count++;
-        partners[third] = (partners[third] || 0) + 1;
-        services[service] = (services[service] || 0) + 1;
-      });
-      var rows = Object.keys(groups).map(function(k) { return groups[k]; }).sort(function(a, b) {
-        return b.count - a.count || a.third.localeCompare(b.third, 'pt-BR');
-      });
-      tbody.innerHTML = rows.length ? rows.map(function(r) {
-        return '<tr><td><span class="bi-partner-tag">' + escapeHtml(r.third) + '</span></td><td>' + escapeHtml(r.service) + '</td><td><span class="sla-product-muted">' + escapeHtml(r.product) + '</span></td><td>' + r.prevCount + '</td><td>' + r.currCount + '</td><td><strong>' + r.count + '</strong></td></tr>';
-      }).join('') : '<tr><td colspan="6">Nenhuma demanda em aberto.</td></tr>';
-
-      renderBiBars(chart, Object.keys(partners).map(function(k) { return { label: k, count: partners[k] }; }).sort(function(a, b) { return b.count - a.count; }), 'label', 'count', 'bi-fill-cyan');
-      renderBiBars(serviceChart, Object.keys(services).map(function(k) { return { label: k, count: services[k] }; }).sort(function(a, b) { return b.count - a.count; }), 'label', 'count', 'bi-fill-orange');
+      var tbody=document.getElementById('projectionBody'), chart=document.getElementById('projectionVolumeChart'), serviceChart=document.getElementById('projectionServiceChart');
+      if(!tbody)return;
+      var open=allTickets.filter(function(t){ return t.status === 'Em andamento'; }), groups={}, partners={}, services={};
+      open.forEach(function(t){var third=getTicketThird(t)||'Outros', product=normalizeProduct(t.product)||'Não informado', service=getDisplaySolicitation(t)||'Outros', key=third+'|'+service+'|'+product; if(!groups[key])groups[key]={third:third,service:service,product:product,count:0};groups[key].count++;partners[third]=(partners[third]||0)+1;services[service]=(services[service]||0)+1;});
+      var rows=Object.keys(groups).map(function(k){return groups[k];}).sort(function(a,b){return b.count-a.count||a.third.localeCompare(b.third,'pt-BR');});
+      tbody.innerHTML=rows.length?rows.map(function(r){return '<tr><td><span class="bi-partner-tag">'+escapeHtml(r.third)+'</span></td><td>'+escapeHtml(r.service)+'</td><td>'+escapeHtml(r.product)+'</td><td><strong>'+r.count+'</strong></td></tr>';}).join(''):'<tr><td colspan="4">Nenhuma demanda em aberto.</td></tr>';
+      renderBiBars(chart,Object.keys(partners).map(function(k){return {label:k,count:partners[k]};}).sort(function(a,b){return b.count-a.count;}),'label','count','bi-fill-cyan');
+      renderBiBars(serviceChart,Object.keys(services).map(function(k){return {label:k,count:services[k]};}).sort(function(a,b){return b.count-a.count;}),'label','count','bi-fill-orange');
     }
 
     function formatPartnerProductBreakdown(items) {

@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>TruckPag Backoffice • Central Operacional & B.I. de SLA</title>
-  <link rel="stylesheet" href="css/styles.css?v=24">
+  <link rel="stylesheet" href="css/styles.css?v=25">
 </head>
 <body>
 
@@ -39,7 +39,7 @@
 
     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
       <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Alternar tema claro/escuro" aria-label="Alternar tema"><span id="themeToggleIcon">☀</span></button>
-      <button type="button" class="theme-toggle xmas-toggle" id="xmasThemeToggle" onclick="toggleChristmasTheme()" title="Ativar/desativar tema minimalista de Natal (com flocos de neve)" aria-label="Tema de Natal">❄ Natal</button>
+      <button type="button" class="theme-toggle xmas-toggle" id="xmasThemeToggle" onclick="toggleChristmasTheme()" title="Ativar/desativar tema minimalista de Natal (claro e escuro)" aria-label="Tema de Natal">❄ Natal</button>
       <div class="topbar-actions" id="operationalTopbarActions">
       <div class="operator-pill" title="Sessão atual (preenchimento automático)">
         <span>👤 Operador:</span>
@@ -68,16 +68,10 @@
           <div class="filter-primary-controls">
             <span class="filter-label">Fila:</span>
             <input type="text" class="input-compact filter-search" id="searchInput" placeholder="Pesquisar cliente, protocolo..." onkeyup="renderAll()" />
-            <label class="queue-operator-filter"><span>Operador</span><select class="input-compact" id="filterAgentSelect" onchange="renderAll()"><option value="">Agente: Todos</option><option value="Leandro">Leandro</option><option value="Mirian">Mirian</option><option value="Isabelli">Isabelli</option></select></label>
+            <label class="queue-operator-filter"><span>Operador</span><select class="input-compact" id="filterAgentSelect" onchange="renderAll()"><option value="">Todos</option></select></label>
             <label class="queue-operator-filter"><span>Mês</span>
               <select class="input-compact" id="filterMonthSelect" onchange="renderAll()">
-                <option value="12-2026" selected>12 Dezembro (2026) • Vigente</option>
-                <option value="11-2026">11 Novembro (2026)</option>
-                <option value="10-2026">10 Outubro (2026)</option>
-                <option value="09-2026">09 Setembro (2026)</option>
-                <option value="08-2026">08 Agosto (2026)</option>
-                <option value="07-2026">07 Julho (2026)</option>
-                <option value="">Todos os meses</option>
+                <option value="12-2026" selected>12 Dezembro (Vigente)</option><option value="11-2026">11 Novembro</option><option value="10-2026">10 Outubro</option><option value="09-2026">09 Setembro</option><option value="08-2026">08 Agosto</option><option value="07-2026">07 Julho</option><option value="">Todos</option>
               </select>
             </label>
             <button type="button" class="filter-more-toggle" id="advancedFiltersToggle" onclick="toggleAdvancedFilters()" aria-expanded="false">Mais filtros <span>⌄</span></button>
@@ -245,93 +239,9 @@
 
     <div id="viewPaneProjection" style="display:none;">
       <section class="bi-section bi-projection-section projection-page-section">
-        <div class="bi-page-heading">
-          <div>
-            <span class="bi-eyebrow">ACOMPANHAMENTO OPERACIONAL & TRANSIÇÃO MENSAL</span>
-            <h1>Projeção &amp; Pendências entre Meses</h1>
-            <p id="projectionSubtitle">Visão consolidada das demandas do mês vigente, pendências herdadas do mês anterior e fila que segue em aberto.</p>
-          </div>
-          <div class="proj-export-bar">
-            <button type="button" class="btn-proj-export" onclick="exportProjectionPackCSV('carryover')" title="Baixar CSV com demandas pendentes do mês anterior para o mês atual">
-              ⬇ Pendências (<span id="lblExportPrevMes">Anterior</span> → <span id="lblExportCurrMes">Atual</span>)
-            </button>
-            <button type="button" class="btn-proj-export" onclick="exportProjectionPackCSV('month_all')" title="Baixar CSV completo das demandas registradas no mês vigente">
-              ⬇ Demandas do Mês (<span id="lblExportMonthOnly">Atual</span>)
-            </button>
-            <button type="button" class="btn-proj-export primary" onclick="exportProjectionPackCSV('full_projection')" title="Baixar relatório completo com todas as pendências anteriores + demandas do mês + fila que fica para o próximo mês">
-              ⇩ Relatório Completo (CSV)
-            </button>
-          </div>
-        </div>
-
-        <div class="proj-filter-strip">
-          <label>Mês de Referência
-            <select class="input-compact" id="projectionRefMonthSelect" onchange="renderSlaProjection()">
-              <option value="12-2026" selected>12 Dezembro (2026) • Vigente</option>
-              <option value="11-2026">11 Novembro (2026)</option>
-              <option value="10-2026">10 Outubro (2026)</option>
-              <option value="09-2026">09 Setembro (2026)</option>
-              <option value="08-2026">08 Agosto (2026)</option>
-              <option value="07-2026">07 Julho (2026)</option>
-            </select>
-          </label>
-          <span class="proj-cycle-badge" id="projectionCycleBadge">Ciclo: Mês Anterior → Mês Atual</span>
-        </div>
-
-        <div class="proj-kpi-grid">
-          <div class="proj-kpi-card carryover">
-            <span class="proj-kpi-kicker" id="projKpiCarryTitle">Pendentes do Mês Anterior</span>
-            <strong class="proj-kpi-num" id="projKpiCarryCount">0</strong>
-            <small id="projKpiCarrySub">Demandas anteriores que entraram em aberto no mês</small>
-          </div>
-          <div class="proj-kpi-card current">
-            <span class="proj-kpi-kicker" id="projKpiCurrTitle">Demandas do Mês Vigente</span>
-            <strong class="proj-kpi-num" id="projKpiCurrCount">0</strong>
-            <small id="projKpiCurrSub">Registradas no mês de referência</small>
-          </div>
-          <div class="proj-kpi-card done">
-            <span class="proj-kpi-kicker" id="projKpiDoneTitle">Concluídas no Período</span>
-            <strong class="proj-kpi-num" id="projKpiDoneCount">0</strong>
-            <small id="projKpiDoneSub">Encerradas dentro do ciclo</small>
-          </div>
-          <div class="proj-kpi-card next-month">
-            <span class="proj-kpi-kicker" id="projKpiNextTitle">Ficam para o Próximo Mês</span>
-            <strong class="proj-kpi-num" id="projKpiNextCount">0</strong>
-            <small id="projKpiNextSub">Total em aberto acumulado</small>
-          </div>
-        </div>
-
-        <div class="bi-projection-grid">
-          <div><h3>Fila em aberto por parceiro</h3><div id="projectionVolumeChart" class="bi-horizontal-chart"></div></div>
-          <div><h3>Fila em aberto por solicitação</h3><div id="projectionServiceChart" class="bi-horizontal-chart"></div></div>
-        </div>
-
-        <div class="proj-section-block">
-          <div class="proj-block-head">
-            <div>
-              <h3 id="projCarryTableTitle">Pendências herdadas do mês anterior</h3>
-              <p>Demandas abertas antes do mês de referência que permaneceram pendentes na virada do mês.</p>
-            </div>
-            <button type="button" class="btn-proj-mini-dl" onclick="exportProjectionPackCSV('carryover')">⬇ Baixar CSV</button>
-          </div>
-          <div class="bi-compact-table-wrap">
-            <table class="bi-data-table">
-              <thead><tr><th>Mês Origem</th><th>Abertura</th><th>Cliente</th><th>Parceiro</th><th>Solicitação</th><th>Produto</th><th>Retorno / Prazo</th><th>Status Atual</th><th>Agente</th></tr></thead>
-              <tbody id="projectionCarryoverBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="proj-section-block">
-          <div class="proj-block-head">
-            <div>
-              <h3 id="projNextTableTitle">Fila consolidada que segue para o próximo mês</h3>
-              <p>Agrupamento operacional de todas as demandas atualmente em aberto.</p>
-            </div>
-            <button type="button" class="btn-proj-mini-dl" onclick="exportProjectionPackCSV('next_open')">⬇ Baixar Lista Aberta (CSV)</button>
-          </div>
-          <div class="bi-compact-table-wrap"><table class="bi-data-table"><thead><tr><th>Parceiro</th><th>Solicitação</th><th>Produto</th><th>Origem Anterior</th><th>Do Mês</th><th>Total Em Aberto</th></tr></thead><tbody id="projectionBody"></tbody></table></div>
-        </div>
+        <div class="bi-page-heading"><div><span class="bi-eyebrow">ACOMPANHAMENTO OPERACIONAL</span><h1>Projeção da fila atual</h1><p>Distribuição das demandas que ainda aguardam conclusão.</p></div><button type="button" class="btn-action" onclick="exportProjectionCSV()">⬇ Baixar Projeção (CSV)</button></div>
+        <div class="bi-projection-grid"><div><h3>Demandas por parceiro</h3><div id="projectionVolumeChart" class="bi-horizontal-chart"></div></div><div><h3>Demandas por solicitação</h3><div id="projectionServiceChart" class="bi-horizontal-chart"></div></div></div>
+        <div class="bi-compact-table-wrap"><table class="bi-data-table"><thead><tr><th>Parceiro</th><th>Solicitação</th><th>Produto</th><th>Em aberto</th></tr></thead><tbody id="projectionBody"></tbody></table></div>
       </section>
     </div>
 
@@ -707,15 +617,15 @@
     </div>
   </div>
 
-  <!-- EFEITO NEVE MINIMALISTA (TEMA NATAL) -->
+  <!-- FLOCOS DE NEVE MINIMALISTAS (TEMA NATAL) -->
   <div class="xmas-snow-layer" id="xmasSnowLayer" aria-hidden="true"></div>
 
   <!-- CONTAINER DE TOAST (NOTIFICAÇÕES) -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <script defer src="js/config.js?v=24"></script>
-  <script defer src="js/core.js?v=24"></script>
-  <script defer src="js/ui.js?v=24"></script>
-  <script defer src="js/bootstrap.js?v=24"></script>
+  <script defer src="js/config.js?v=25"></script>
+  <script defer src="js/core.js?v=25"></script>
+  <script defer src="js/ui.js?v=25"></script>
+  <script defer src="js/bootstrap.js?v=25"></script>
 </body>
 </html>

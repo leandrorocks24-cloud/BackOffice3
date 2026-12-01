@@ -945,294 +945,67 @@ body.theme-light .card-third-badge {
 }
 
 /* ==========================================================================
-   V21: PROJEÇÃO MÊS A MÊS, DOWNLOAD RÁPIDO & TEMA MINIMALISTA DE NATAL (DARK/LIGHT + NEVE)
+   V25: TEMA NATALINO MINIMALISTA (MODO ESCURO & MODO CLARO COM MENU LATERAL ESCURO)
    ========================================================================== */
-.proj-export-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
+.theme-toggle.xmas-toggle {
+  width: auto !important;
+  padding: 0 11px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  white-space: nowrap !important;
 }
-.btn-proj-export {
-  padding: 8px 12px;
-  font-size: 11px;
-  font-weight: 800;
-  border-radius: 7px;
-  border: 1px solid #3c4858;
-  background: #242b35;
-  color: #e2e8f0;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  transition: all 0.15s ease;
+.theme-toggle.xmas-toggle.active-xmas {
+  background: rgba(220, 38, 38, 0.16) !important;
+  border-color: #ef4444 !important;
+  color: #fca5a5 !important;
 }
-.btn-proj-export:hover {
-  border-color: var(--tp-green);
-  color: #fff;
-  transform: translateY(-1px);
-}
-.btn-proj-export.primary {
-  background: var(--tp-green);
-  color: #0e1013;
-  border-color: var(--tp-green);
-}
-.btn-proj-export.primary:hover {
-  background: var(--tp-green-hover);
-  color: #0e1013;
-}
-body.theme-light .btn-proj-export {
-  background: #f1f5f9;
-  color: #1e293b;
-  border-color: #cbd5e1;
-}
-body.theme-light .btn-proj-export.primary {
-  background: var(--tp-green);
-  color: #0e1013;
-  border-color: var(--tp-green);
-}
-
-.proj-filter-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 11px 14px;
-  margin-bottom: 14px;
-  border-radius: 9px;
-  background: rgba(148, 163, 184, 0.06);
-  border: 1px solid var(--border-subtle);
-}
-.proj-filter-strip label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--text-muted);
-}
-.proj-cycle-badge {
-  font-size: 11px;
-  font-weight: 800;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.12);
-  color: #7dd3fc;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-}
-body.theme-light .proj-cycle-badge {
-  background: #e0f2fe;
-  color: #0369a1;
-  border-color: #bae6fd;
-}
-
-.proj-kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
-}
-@media (max-width: 960px) {
-  .proj-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 540px) {
-  .proj-kpi-grid { grid-template-columns: 1fr; }
-}
-.proj-kpi-card {
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-left: 3px solid #38bdf8;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.proj-kpi-card.carryover { border-left-color: #f59e0b; }
-.proj-kpi-card.current { border-left-color: #38bdf8; }
-.proj-kpi-card.done { border-left-color: var(--tp-green); }
-.proj-kpi-card.next-month { border-left-color: #a78bfa; }
-.proj-kpi-kicker {
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  color: var(--text-muted);
-}
-.proj-kpi-num {
-  font-size: 24px;
-  font-weight: 900;
-  color: var(--text-main);
-  line-height: 1.1;
-}
-.proj-kpi-card small {
-  font-size: 10px;
-  color: var(--text-subtle);
-}
-body.theme-light .proj-kpi-card {
-  background: #ffffff;
-  border-color: #e2e8f0;
-}
-body.theme-light .proj-kpi-num {
-  color: #1e293b !important;
-}
-
-.proj-section-block {
-  margin-top: 18px;
-}
-.proj-block-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
-}
-.proj-block-head h3 {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--text-main);
-  margin: 0;
-}
-.proj-block-head p {
-  font-size: 10.5px;
-  color: var(--text-muted);
-  margin: 2px 0 0;
-}
-.btn-proj-mini-dl {
-  padding: 5px 10px;
-  font-size: 10.5px;
-  font-weight: 800;
-  border-radius: 5px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-card);
-  color: var(--text-main);
-  cursor: pointer;
-}
-.btn-proj-mini-dl:hover {
-  border-color: var(--tp-green);
-  color: var(--tp-green);
-}
-.proj-status-pill {
-  display: inline-block;
-  padding: 2px 7px;
-  border-radius: 4px;
-  font-size: 10px;
-  font-weight: 800;
-}
-.proj-status-pill.open {
-  background: rgba(245, 158, 11, 0.14);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.32);
-}
-.proj-status-pill.done {
-  background: rgba(0, 214, 89, 0.14);
-  color: var(--tp-green);
-  border: 1px solid rgba(0, 214, 89, 0.32);
-}
-body.theme-light .proj-status-pill.open {
-  background: #fef3c7;
-  color: #b45309;
-  border-color: #fde68a;
-}
-body.theme-light .proj-status-pill.done {
-  background: #dcfce7;
-  color: #15803d;
-  border-color: #bbf7d0;
-}
-
-/* ==========================================================================
-   TEMA MINIMALISTA DE NATAL (OPCIONAL • MODO ESCURO & CLARO COM MENU LATERAL ESCURO)
-   ========================================================================== */
-.xmas-toggle.active-xmas {
+body.theme-light .theme-toggle.xmas-toggle.active-xmas {
+  background: #fee2e2 !important;
   border-color: #dc2626 !important;
-  color: #f87171 !important;
-  background: rgba(220, 38, 38, 0.14) !important;
-  box-shadow: 0 0 10px rgba(220, 38, 38, 0.22);
+  color: #b91c1c !important;
 }
 
-/* Flocos de neve minimalistas */
-.xmas-snow-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9500;
-  overflow: hidden;
-  display: none;
-}
-body.theme-christmas .xmas-snow-layer {
-  display: block;
-}
-.xmas-flake {
-  position: absolute;
-  top: -24px;
-  color: rgba(255, 255, 255, 0.42);
-  user-select: none;
-  animation-name: xmasSnowFall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform;
-}
-body.theme-light.theme-christmas .xmas-flake {
-  color: rgba(148, 163, 184, 0.55);
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
-}
-@keyframes xmasSnowFall {
-  0% {
-    transform: translate3d(0, -24px, 0) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.75;
-  }
-  90% {
-    opacity: 0.65;
-  }
-  100% {
-    transform: translate3d(var(--flake-drift, 14px), 104vh, 0) rotate(220deg);
-    opacity: 0;
-  }
-}
-
-/* Natal • Modo Escuro Minimalista (pinheiro profundo + detalhes sutilmente natalinos) */
+/* Natal Minimalista • Modo Escuro */
 body.theme-christmas:not(.theme-light) {
-  --bg-base: #101614;
-  --bg-surface: #161f1c;
-  --bg-card: #1c2723;
-  --bg-input: #111815;
-  --border-subtle: #283832;
+  --bg-base: #101714;
+  --bg-surface: #16201c;
+  --bg-card: #1c2823;
+  --bg-input: #111916;
+  --border-subtle: #283a33;
   --tp-green: #10b981;
   --tp-green-hover: #059669;
   --tp-green-subtle: rgba(16, 185, 129, 0.14);
   --tp-green-border: rgba(16, 185, 129, 0.35);
 }
 body.theme-christmas:not(.theme-light) .app-sidebar {
-  background: linear-gradient(180deg, #131c19 0%, #0f1614 100%) !important;
-  border-right-color: #263630 !important;
+  background: linear-gradient(180deg, #131d19 0%, #0f1613 100%) !important;
+  border-right-color: #273831 !important;
 }
 body.theme-christmas:not(.theme-light) .topbar {
-  border-bottom: 1px solid rgba(220, 38, 38, 0.32) !important;
+  border-bottom: 1px solid rgba(220, 38, 38, 0.35) !important;
 }
 body.theme-christmas .brand-logo-text::after {
   content: " ❄";
   font-size: 13px;
   color: #f87171;
-  margin-left: 4px;
+  margin-left: 5px;
   opacity: 0.85;
 }
 
-/* Natal • Modo Claro Minimalista (com menu lateral mais escuro do que claro, conforme solicitado) */
+/* Natal Minimalista • Modo Claro (com menu lateral mais escuro do que claro) */
 body.theme-light.theme-christmas {
-  --bg-base: #f6f7f6;
+  --bg-base: #f5f7f6;
   --bg-surface: #ffffff;
   --bg-card: #ffffff;
-  --bg-input: #f2f4f3;
-  --border-subtle: #dfe5e2;
+  --bg-input: #f1f5f3;
+  --border-subtle: #dce4e0;
   --tp-green: #15803d;
   --tp-green-hover: #166534;
-  --tp-green-subtle: rgba(21, 128, 61, 0.1);
-  --tp-green-border: rgba(21, 128, 61, 0.3);
+  --tp-green-subtle: rgba(21, 128, 61, 0.10);
+  --tp-green-border: rgba(21, 128, 61, 0.30);
 }
 body.theme-light.theme-christmas .app-sidebar {
   background: linear-gradient(180deg, #1b2622 0%, #141d1a 100%) !important;
@@ -1276,134 +1049,9 @@ body.theme-light.theme-christmas .sidebar-tool-btn:hover {
   color: #ffffff !important;
 }
 body.theme-light.theme-christmas .topbar {
-  border-bottom: 1px solid rgba(185, 28, 28, 0.25) !important;
-}
-
-/* ==========================================================================
-   V22: REFINAMENTO TEMA MINIMALISTA DE NATAL & VISIBILIDADE DOS FLOCOS DE NEVE
-   ========================================================================== */
-body.theme-christmas .xmas-snow-layer {
-  display: block !important;
-  position: fixed !important;
-  inset: 0 !important;
-  pointer-events: none !important;
-  z-index: 9998 !important;
-  overflow: hidden !important;
-}
-body.theme-christmas .xmas-flake {
-  color: rgba(255, 255, 255, 0.58) !important;
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
-}
-body.theme-light.theme-christmas .xmas-flake {
-  color: rgba(100, 116, 139, 0.55) !important;
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.95);
-}
-body.theme-light.theme-christmas .topbar {
   background: #ffffff !important;
   border-bottom: 2px solid rgba(220, 38, 38, 0.28) !important;
 }
 body.theme-light.theme-christmas .brand-logo-text {
   color: #15803d !important;
-}
-
-/* ==========================================================================
-   V23: GARANTIA DE CONTRASTE NA PROJEÇÃO, FILTROS & TEMA NATALINO
-   ========================================================================== */
-#viewPaneProjection .proj-kpi-card {
-  background: var(--bg-card) !important;
-  border: 1px solid var(--border-subtle) !important;
-  border-left-width: 4px !important;
-}
-#viewPaneProjection .proj-kpi-card.carryover { border-left-color: #f59e0b !important; }
-#viewPaneProjection .proj-kpi-card.current { border-left-color: #38bdf8 !important; }
-#viewPaneProjection .proj-kpi-card.done { border-left-color: var(--tp-green) !important; }
-#viewPaneProjection .proj-kpi-card.next-month { border-left-color: #a78bfa !important; }
-
-body.theme-light #viewPaneProjection .proj-kpi-card {
-  background: #f8fafc !important;
-  border-color: #cbd5e1 !important;
-}
-body.theme-light #viewPaneProjection .proj-filter-strip {
-  background: #f1f5f9 !important;
-  border-color: #cbd5e1 !important;
-}
-body.theme-light #viewPaneProjection .proj-block-head h3,
-body.theme-light #viewPaneProjection .bi-projection-grid h3 {
-  color: #1e293b !important;
-}
-body.theme-light #viewPaneProjection .proj-block-head p,
-body.theme-light #viewPaneProjection .proj-kpi-kicker,
-body.theme-light #viewPaneProjection .proj-kpi-card small {
-  color: #475569 !important;
-}
-
-/* ==========================================================================
-   V24: BOTÃO NATAL LEGÍVEL, NEVE GARANTIDA & LAYOUT LIMPO NA PROJEÇÃO
-   ========================================================================== */
-.theme-toggle.xmas-toggle {
-  width: auto !important;
-  padding: 0 11px !important;
-  font-size: 12px !important;
-  font-weight: 800 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 5px !important;
-  white-space: nowrap !important;
-}
-.theme-toggle.xmas-toggle.active-xmas {
-  background: rgba(220, 38, 38, 0.18) !important;
-  border-color: #ef4444 !important;
-  color: #fca5a5 !important;
-}
-body.theme-light .theme-toggle.xmas-toggle.active-xmas {
-  background: #fee2e2 !important;
-  border-color: #dc2626 !important;
-  color: #b91c1c !important;
-}
-
-/* Garantir que a tela de Projeção siga exatamente o design escuro/claro do sistema */
-#viewPaneProjection .projection-page-section {
-  background: var(--bg-surface) !important;
-  border: 1px solid var(--border-subtle) !important;
-  border-top: 3px solid #f59e0b !important;
-  border-radius: 12px !important;
-  padding: 20px 22px !important;
-}
-body.theme-light #viewPaneProjection .projection-page-section {
-  background: #ffffff !important;
-  border-color: #d7dee7 !important;
-  border-top: 3px solid #d97706 !important;
-}
-#viewPaneProjection .proj-filter-strip {
-  background: var(--bg-input) !important;
-  border: 1px solid var(--border-subtle) !important;
-}
-body.theme-light #viewPaneProjection .proj-filter-strip {
-  background: #f1f5f9 !important;
-  border-color: #cbd5e1 !important;
-}
-#viewPaneProjection .proj-kpi-card {
-  background: var(--bg-card) !important;
-  border: 1px solid var(--border-subtle) !important;
-  border-left-width: 4px !important;
-}
-body.theme-light #viewPaneProjection .proj-kpi-card {
-  background: #f8fafc !important;
-  border-color: #cbd5e1 !important;
-}
-#viewPaneProjection .bi-data-table thead th {
-  background: var(--bg-input) !important;
-  color: var(--text-muted) !important;
-}
-#viewPaneProjection .bi-data-table tbody td {
-  background: transparent !important;
-  color: var(--text-main) !important;
-}
-body.theme-light #viewPaneProjection .bi-data-table thead th {
-  background: #e2e8f0 !important;
-  color: #334155 !important;
-}
-body.theme-light #viewPaneProjection .bi-data-table tbody td {
-  background: #ffffff !important;
-  color: #1e293b !important;
 }
