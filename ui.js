@@ -189,32 +189,54 @@
       });
     }
 
+    var monthDropdownsInitialized = false;
     function syncMonthDropdowns() {
       var curKey = getCurrentMonthKey();
       var keys = buildMonthOptionsList();
 
       var mainSel = document.getElementById('filterMonthSelect');
       if (mainSel) {
-        var hadValue = mainSel.options.length > 0;
-        var prevVal = hadValue ? mainSel.value : curKey;
+        var prevVal = monthDropdownsInitialized ? mainSel.value : curKey;
         mainSel.innerHTML = keys.map(function(k) {
           return '<option value="' + k + '">' + formatMonthLabelPT(k, k === curKey) + '</option>';
         }).join('') + '<option value="">Todos os meses</option>';
-        mainSel.value = (!hadValue || (prevVal && keys.indexOf(prevVal) === -1 && prevVal !== '')) ? curKey : prevVal;
+        if (!monthDropdownsInitialized) {
+          mainSel.value = curKey;
+        } else {
+          mainSel.value = (prevVal && keys.indexOf(prevVal) === -1 && prevVal !== '') ? curKey : prevVal;
+        }
       }
 
       var projSel = document.getElementById('projectionRefMonthSelect');
       if (projSel) {
-        var hadProj = projSel.options.length > 0;
-        var prevProj = hadProj ? projSel.value : curKey;
+        var prevProj = monthDropdownsInitialized ? projSel.value : curKey;
         projSel.innerHTML = keys.map(function(k) {
           return '<option value="' + k + '">' + formatMonthLabelPT(k, k === curKey) + '</option>';
         }).join('');
-        projSel.value = (!hadProj || keys.indexOf(prevProj) === -1) ? curKey : prevProj;
+        if (!monthDropdownsInitialized) {
+          projSel.value = curKey;
+        } else {
+          projSel.value = (!prevProj || keys.indexOf(prevProj) === -1) ? curKey : prevProj;
+        }
       }
+      monthDropdownsInitialized = true;
+    }
+
+    function ensureChristmasStylesInjected() {
+      if (document.getElementById('xmasDynamicStyles')) return;
+      var st = document.createElement('style');
+      st.id = 'xmasDynamicStyles';
+      st.textContent =
+        '@keyframes tpXmasSnowFall { 0% { transform: translate3d(0, -30px, 0) rotate(0deg); opacity: 0; } 12% { opacity: 0.85; } 88% { opacity: 0.75; } 100% { transform: translate3d(18px, 105vh, 0) rotate(240deg); opacity: 0; } }' +
+        '.xmas-snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 99990; overflow: hidden; display: none; }' +
+        'body.theme-christmas .xmas-snow-layer { display: block !important; }' +
+        '.xmas-flake { position: absolute; top: -30px; user-select: none; animation-name: tpXmasSnowFall; animation-timing-function: linear; animation-iteration-count: infinite; color: rgba(255,255,255,0.68); text-shadow: 0 0 6px rgba(255,255,255,0.35); }' +
+        'body.theme-light.theme-christmas .xmas-flake { color: rgba(100,116,139,0.62); text-shadow: 0 1px 2px rgba(255,255,255,0.95); }';
+      (document.head || document.documentElement).appendChild(st);
     }
 
     function renderChristmasSnowflakes(enabled) {
+      ensureChristmasStylesInjected();
       var layer = document.getElementById('xmasSnowLayer');
       if (!layer && document.body) {
         layer = document.createElement('div');
@@ -225,21 +247,22 @@
       }
       if (!layer) return;
       if (!enabled) {
+        layer.style.display = 'none';
         layer.innerHTML = '';
         return;
       }
+      layer.style.display = 'block';
       if (layer.children.length > 0) return;
       var glyphs = ['❄', '❅', '❆', '•'];
-      var count = 32;
+      var count = 34;
       var html = '';
       for (var i = 0; i < count; i++) {
-        var left = ((i * 3.12) + (i % 3) * 0.9).toFixed(2);
+        var left = ((i * 2.94) + (i % 3) * 0.8).toFixed(2);
         var size = (10 + (i % 4) * 2.5).toFixed(1);
-        var dur = (10 + (i % 7) * 1.9).toFixed(1);
-        var delay = (-(i * 1.17) % 14).toFixed(2);
-        var drift = ((i % 2 === 0 ? 1 : -1) * (12 + (i % 5) * 4)) + 'px';
+        var dur = (9 + (i % 7) * 1.8).toFixed(1);
+        var delay = (-(i * 1.13) % 12).toFixed(2);
         var glyph = glyphs[i % glyphs.length];
-        html += '<span class="xmas-flake" style="left:' + left + '%; font-size:' + size + 'px; animation-duration:' + dur + 's; animation-delay:' + delay + 's; --flake-drift:' + drift + ';">' + glyph + '</span>';
+        html += '<span class="xmas-flake" style="left:' + left + '%; font-size:' + size + 'px; animation-duration:' + dur + 's; animation-delay:' + delay + 's;">' + glyph + '</span>';
       }
       layer.innerHTML = html;
     }

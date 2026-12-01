@@ -1336,3 +1336,74 @@ body.theme-light #viewPaneProjection .proj-kpi-kicker,
 body.theme-light #viewPaneProjection .proj-kpi-card small {
   color: #475569 !important;
 }
+
+/* ==========================================================================
+   V24: BOTÃO NATAL LEGÍVEL, NEVE GARANTIDA & LAYOUT LIMPO NA PROJEÇÃO
+   ========================================================================== */
+.theme-toggle.xmas-toggle {
+  width: auto !important;
+  padding: 0 11px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  white-space: nowrap !important;
+}
+.theme-toggle.xmas-toggle.active-xmas {
+  background: rgba(220, 38, 38, 0.18) !important;
+  border-color: #ef4444 !important;
+  color: #fca5a5 !important;
+}
+body.theme-light .theme-toggle.xmas-toggle.active-xmas {
+  background: #fee2e2 !important;
+  border-color: #dc2626 !important;
+  color: #b91c1c !important;
+}
+
+/* Garantir que a tela de Projeção siga exatamente o design escuro/claro do sistema */
+#viewPaneProjection .projection-page-section {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-top: 3px solid #f59e0b !important;
+  border-radius: 12px !important;
+  padding: 20px 22px !important;
+}
+body.theme-light #viewPaneProjection .projection-page-section {
+  background: #ffffff !important;
+  border-color: #d7dee7 !important;
+  border-top: 3px solid #d97706 !important;
+}
+#viewPaneProjection .proj-filter-strip {
+  background: var(--bg-input) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+body.theme-light #viewPaneProjection .proj-filter-strip {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+#viewPaneProjection .proj-kpi-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-left-width: 4px !important;
+}
+body.theme-light #viewPaneProjection .proj-kpi-card {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+#viewPaneProjection .bi-data-table thead th {
+  background: var(--bg-input) !important;
+  color: var(--text-muted) !important;
+}
+#viewPaneProjection .bi-data-table tbody td {
+  background: transparent !important;
+  color: var(--text-main) !important;
+}
+body.theme-light #viewPaneProjection .bi-data-table thead th {
+  background: #e2e8f0 !important;
+  color: #334155 !important;
+}
+body.theme-light #viewPaneProjection .bi-data-table tbody td {
+  background: #ffffff !important;
+  color: #1e293b !important;
+}
