@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>TruckPag Backoffice • Central Operacional & B.I. de SLA</title>
-  <link rel="stylesheet" href="css/styles.css?v=21">
+  <link rel="stylesheet" href="css/styles.css?v=22">
 </head>
 <body>
 
@@ -37,9 +37,10 @@
 
 
 
-    <div class="topbar-actions" id="operationalTopbarActions">
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
       <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Alternar tema claro/escuro" aria-label="Alternar tema"><span id="themeToggleIcon">☀</span></button>
       <button type="button" class="theme-toggle xmas-toggle" id="xmasThemeToggle" onclick="toggleChristmasTheme()" title="Ativar/desativar tema minimalista de Natal (com flocos de neve)" aria-label="Tema de Natal">❄</button>
+      <div class="topbar-actions" id="operationalTopbarActions">
       <div class="operator-pill" title="Sessão atual (preenchimento automático)">
         <span>👤 Operador:</span>
         <select id="activeOperatorSelect" onchange="handleActiveOperatorChange()"></select>
@@ -52,6 +53,7 @@
       <button class="btn-action primary" onclick="openNewModal()">
         + Nova Demanda
       </button>
+      </div>
     </div>
   </header>
 
@@ -696,9 +698,9 @@
   <!-- CONTAINER DE TOAST (NOTIFICAÇÕES) -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <script defer src="js/config.js?v=21"></script>
-  <script defer src="js/core.js?v=21"></script>
-  <script defer src="js/ui.js?v=21"></script>
-  <script defer src="js/bootstrap.js?v=21"></script>
+  <script defer src="js/config.js?v=22"></script>
+  <script defer src="js/core.js?v=22"></script>
+  <script defer src="js/ui.js?v=22"></script>
+  <script defer src="js/bootstrap.js?v=22"></script>
 </body>
 </html>

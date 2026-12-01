@@ -216,6 +216,13 @@
 
     function renderChristmasSnowflakes(enabled) {
       var layer = document.getElementById('xmasSnowLayer');
+      if (!layer && document.body) {
+        layer = document.createElement('div');
+        layer.id = 'xmasSnowLayer';
+        layer.className = 'xmas-snow-layer';
+        layer.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(layer);
+      }
       if (!layer) return;
       if (!enabled) {
         layer.innerHTML = '';
@@ -223,14 +230,14 @@
       }
       if (layer.children.length > 0) return;
       var glyphs = ['❄', '❅', '❆', '•'];
-      var count = 26;
+      var count = 32;
       var html = '';
       for (var i = 0; i < count; i++) {
-        var left = ((i * 3.85) + (i % 3) * 1.1).toFixed(2);
-        var size = (9 + (i % 4) * 2.5).toFixed(1);
-        var dur = (11 + (i % 7) * 2.1).toFixed(1);
-        var delay = (-(i * 1.37) % 14).toFixed(2);
-        var drift = ((i % 2 === 0 ? 1 : -1) * (10 + (i % 5) * 4)) + 'px';
+        var left = ((i * 3.12) + (i % 3) * 0.9).toFixed(2);
+        var size = (10 + (i % 4) * 2.5).toFixed(1);
+        var dur = (10 + (i % 7) * 1.9).toFixed(1);
+        var delay = (-(i * 1.17) % 14).toFixed(2);
+        var drift = ((i % 2 === 0 ? 1 : -1) * (12 + (i % 5) * 4)) + 'px';
         var glyph = glyphs[i % glyphs.length];
         html += '<span class="xmas-flake" style="left:' + left + '%; font-size:' + size + 'px; animation-duration:' + dur + 's; animation-delay:' + delay + 's; --flake-drift:' + drift + ';">' + glyph + '</span>';
       }
@@ -390,7 +397,7 @@
         if (monthVal && m !== monthVal) return false;
         if (agent && t.operator !== agent) return false;
         if (prod && normalizeProduct(t.product) !== prod) return false;
-        if (serv && t.solicitacao !== serv) return false;
+        if (serv && getDisplaySolicitation(t) !== serv && t.solicitacao !== serv) return false;
         if (third && getTicketThird(t) !== third) return false;
         if (search) {
           var s = (String(t.client || "") + " " + String(t.contact || "") + " " + String(t.solicitacao || "") + " " + String(getTicketThird(t) || "") + " " + String(t.dafRede || "") + " " + String(t.description || "")).toLowerCase();
