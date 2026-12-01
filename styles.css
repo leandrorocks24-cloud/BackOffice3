@@ -945,71 +945,137 @@ body.theme-light .card-third-badge {
 }
 
 /* ==========================================================================
-   V25: TEMA NATALINO MINIMALISTA (MODO ESCURO & MODO CLARO COM MENU LATERAL ESCURO)
+   V26: UI/UX MINIMALIST NORDIC CHRISTMAS THEME (DARK PINE & WARM SNOW LIGHT)
    ========================================================================== */
+
+/* Compact 34x34 button matching #themeToggle — zero text overflow */
 .theme-toggle.xmas-toggle {
-  width: auto !important;
-  padding: 0 11px !important;
-  font-size: 12px !important;
-  font-weight: 800 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 5px !important;
-  white-space: nowrap !important;
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  position: relative;
 }
 .theme-toggle.xmas-toggle.active-xmas {
   background: rgba(220, 38, 38, 0.16) !important;
   border-color: #ef4444 !important;
   color: #fca5a5 !important;
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.25);
 }
 body.theme-light .theme-toggle.xmas-toggle.active-xmas {
-  background: #fee2e2 !important;
+  background: #fef2f2 !important;
   border-color: #dc2626 !important;
-  color: #b91c1c !important;
+  color: #dc2626 !important;
 }
 
-/* Natal Minimalista • Modo Escuro */
+/* Subtle festive garland top border on topbar when Christmas theme is active */
+body.theme-christmas .topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, #15803d 0%, #dc2626 35%, #d97706 68%, #15803d 100%);
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+/* Subtle snowflake badge next to brand title */
+body.theme-christmas .brand-logo-text::after {
+  content: "❄";
+  font-size: 13px;
+  color: #f87171;
+  margin-left: 6px;
+  opacity: 0.9;
+}
+body.theme-light.theme-christmas .brand-logo-text::after {
+  color: #dc2626;
+}
+
+/* --------------------------------------------------------------------------
+   1) CHRISTMAS DARK MODE — Nordic Deep Pine, Frosted Slate & Subtle Berry Red
+   -------------------------------------------------------------------------- */
 body.theme-christmas:not(.theme-light) {
-  --bg-base: #101714;
-  --bg-surface: #16201c;
-  --bg-card: #1c2823;
-  --bg-input: #111916;
-  --border-subtle: #283a33;
+  --bg-base: #0d1512;
+  --bg-surface: #131e1a;
+  --bg-card: #192621;
+  --bg-input: #0f1915;
+  --border-subtle: #24362f;
+  --border-focus: #10b981;
   --tp-green: #10b981;
   --tp-green-hover: #059669;
   --tp-green-subtle: rgba(16, 185, 129, 0.14);
   --tp-green-border: rgba(16, 185, 129, 0.35);
+  background-color: #0d1512 !important;
 }
 body.theme-christmas:not(.theme-light) .app-sidebar {
-  background: linear-gradient(180deg, #131d19 0%, #0f1613 100%) !important;
-  border-right-color: #273831 !important;
+  background: linear-gradient(180deg, #111c18 0%, #0b120f 100%) !important;
+  border-right-color: #22332c !important;
 }
-body.theme-christmas:not(.theme-light) .topbar {
-  border-bottom: 1px solid rgba(220, 38, 38, 0.35) !important;
+body.theme-christmas:not(.theme-light) .sidebar-nav .tab-btn.active {
+  background: rgba(220, 38, 38, 0.16) !important;
+  border-color: rgba(248, 113, 113, 0.38) !important;
+  color: #fca5a5 !important;
 }
-body.theme-christmas .brand-logo-text::after {
-  content: " ❄";
-  font-size: 13px;
-  color: #f87171;
-  margin-left: 5px;
-  opacity: 0.85;
+body.theme-christmas:not(.theme-light) .topbar,
+body.theme-christmas:not(.theme-light) .filter-panel,
+body.theme-christmas:not(.theme-light) .kpi-box,
+body.theme-christmas:not(.theme-light) .product-column,
+body.theme-christmas:not(.theme-light) .table-card,
+body.theme-christmas:not(.theme-light) .records-filter-bar,
+body.theme-christmas:not(.theme-light) .bi-filter-bar,
+body.theme-christmas:not(.theme-light) .bi-section,
+body.theme-christmas:not(.theme-light) .drawer-content,
+body.theme-christmas:not(.theme-light) .modal-card {
+  background: #131e1a !important;
+  border-color: #24362f !important;
+}
+body.theme-christmas:not(.theme-light) .progress-card,
+body.theme-christmas:not(.theme-light) .bi-product-card,
+body.theme-christmas:not(.theme-light) .detail-cell,
+body.theme-christmas:not(.theme-light) .contact-clean-box,
+body.theme-christmas:not(.theme-light) .pareceres-box,
+body.theme-christmas:not(.theme-light) #drawerProgressClocks,
+body.theme-christmas:not(.theme-light) .table-card-header,
+body.theme-christmas:not(.theme-light) .drawer-header,
+body.theme-christmas:not(.theme-light) .modal-head {
+  background: #192621 !important;
+  border-color: #283c34 !important;
+}
+body.theme-christmas:not(.theme-light) .bi-section-macro,
+body.theme-christmas:not(.theme-light) .bi-projection-section {
+  border-top-color: #dc2626 !important;
+}
+body.theme-christmas:not(.theme-light) .btn-action.primary {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  color: #06110d !important;
 }
 
-/* Natal Minimalista • Modo Claro (com menu lateral mais escuro do que claro) */
+/* --------------------------------------------------------------------------
+   2) CHRISTMAS LIGHT MODE — Warm Snow Ivory, Pine Accents & Dark Pine Sidebar
+   -------------------------------------------------------------------------- */
 body.theme-light.theme-christmas {
-  --bg-base: #f5f7f6;
+  --bg-base: #f7f6f2;
   --bg-surface: #ffffff;
   --bg-card: #ffffff;
-  --bg-input: #f1f5f3;
-  --border-subtle: #dce4e0;
+  --bg-input: #f2f1ec;
+  --border-subtle: #e2dfd7;
+  --border-focus: #15803d;
   --tp-green: #15803d;
   --tp-green-hover: #166534;
   --tp-green-subtle: rgba(21, 128, 61, 0.10);
-  --tp-green-border: rgba(21, 128, 61, 0.30);
+  --tp-green-border: rgba(21, 128, 61, 0.28);
+  background-color: #f7f6f2 !important;
 }
+
+/* Dark Pine Sidebar in Light Mode as requested */
 body.theme-light.theme-christmas .app-sidebar {
-  background: linear-gradient(180deg, #1b2622 0%, #141d1a 100%) !important;
-  border-right-color: #273630 !important;
+  background: linear-gradient(180deg, #182620 0%, #111b17 100%) !important;
+  border-right-color: #243830 !important;
   color: #e2e8f0 !important;
 }
 body.theme-light.theme-christmas .sidebar-brand {
@@ -1019,24 +1085,24 @@ body.theme-light.theme-christmas .sidebar-brand span {
   color: #94a3b8 !important;
 }
 body.theme-light.theme-christmas .sidebar-toggle {
-  background: #23312c !important;
-  border-color: #31443d !important;
+  background: #21332b !important;
+  border-color: #2f473d !important;
   color: #e2e8f0 !important;
 }
 body.theme-light.theme-christmas .sidebar-nav .tab-btn {
   color: #cbd5e1 !important;
 }
 body.theme-light.theme-christmas .sidebar-nav .tab-btn:hover {
-  background: #24332e !important;
+  background: #22352d !important;
   color: #ffffff !important;
 }
 body.theme-light.theme-christmas .sidebar-nav .tab-btn.active {
-  background: rgba(220, 38, 38, 0.18) !important;
+  background: rgba(220, 38, 38, 0.20) !important;
   border-color: rgba(248, 113, 113, 0.45) !important;
-  color: #fca5a5 !important;
+  color: #fecaca !important;
 }
 body.theme-light.theme-christmas .sidebar-tools {
-  border-top-color: #2a3a34 !important;
+  border-top-color: #263b32 !important;
 }
 body.theme-light.theme-christmas .sidebar-tools-label {
   color: #94a3b8 !important;
@@ -1045,13 +1111,41 @@ body.theme-light.theme-christmas .sidebar-tool-btn {
   color: #cbd5e1 !important;
 }
 body.theme-light.theme-christmas .sidebar-tool-btn:hover {
-  background: #24332e !important;
+  background: #22352d !important;
   color: #ffffff !important;
 }
-body.theme-light.theme-christmas .topbar {
+
+/* Light Snow Cards, Topbar, BI & Projection Panels */
+body.theme-light.theme-christmas .topbar,
+body.theme-light.theme-christmas .filter-panel,
+body.theme-light.theme-christmas .kpi-box,
+body.theme-light.theme-christmas .product-column,
+body.theme-light.theme-christmas .table-card,
+body.theme-light.theme-christmas .records-filter-bar,
+body.theme-light.theme-christmas .bi-filter-bar,
+body.theme-light.theme-christmas .bi-section,
+body.theme-light.theme-christmas .drawer-content,
+body.theme-light.theme-christmas .modal-card {
   background: #ffffff !important;
-  border-bottom: 2px solid rgba(220, 38, 38, 0.28) !important;
+  border-color: #e2dfd7 !important;
+  box-shadow: 0 3px 12px rgba(24, 38, 32, 0.05) !important;
+}
+body.theme-light.theme-christmas .bi-section-macro,
+body.theme-light.theme-christmas .bi-projection-section {
+  border-top-color: #dc2626 !important;
 }
 body.theme-light.theme-christmas .brand-logo-text {
   color: #15803d !important;
+}
+body.theme-light.theme-christmas .btn-action.primary {
+  background: #15803d !important;
+  color: #ffffff !important;
+}
+body.theme-light.theme-christmas .btn-action.primary:hover {
+  background: #166534 !important;
+}
+body.theme-light.theme-christmas .sync-status {
+  background: #dcfce7 !important;
+  color: #15803d !important;
+  border-color: #86efac !important;
 }

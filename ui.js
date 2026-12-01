@@ -195,11 +195,11 @@
       var st = document.createElement('style');
       st.id = 'tpChristmasStyles';
       st.textContent =
-        '@keyframes tpSnowFall { 0% { transform: translate3d(0, -28px, 0) rotate(0deg); opacity: 0; } 12% { opacity: 0.85; } 88% { opacity: 0.72; } 100% { transform: translate3d(16px, 105vh, 0) rotate(220deg); opacity: 0; } }' +
+        '@keyframes tpSnowFall { 0% { transform: translate3d(0, -28px, 0) rotate(0deg); opacity: 0; } 12% { opacity: 0.82; } 88% { opacity: 0.68; } 100% { transform: translate3d(18px, 105vh, 0) rotate(220deg); opacity: 0; } }' +
         '.xmas-snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 99990; overflow: hidden; display: none; }' +
         'body.theme-christmas .xmas-snow-layer { display: block !important; }' +
-        '.xmas-flake { position: absolute; top: -28px; user-select: none; animation-name: tpSnowFall; animation-timing-function: linear; animation-iteration-count: infinite; color: rgba(255,255,255,0.68); text-shadow: 0 0 6px rgba(255,255,255,0.3); }' +
-        'body.theme-light.theme-christmas .xmas-flake { color: rgba(100,116,139,0.58); text-shadow: 0 1px 2px rgba(255,255,255,0.95); }';
+        '.xmas-flake { position: absolute; top: -28px; user-select: none; animation-name: tpSnowFall; animation-timing-function: linear; animation-iteration-count: infinite; color: rgba(255,255,255,0.62); text-shadow: 0 0 6px rgba(255,255,255,0.28); }' +
+        'body.theme-light.theme-christmas .xmas-flake { color: rgba(148,163,184,0.52); text-shadow: 0 1px 2px rgba(255,255,255,0.95); }';
       (document.head || document.documentElement).appendChild(st);
     }
 
@@ -223,11 +223,11 @@
       if (layer.children.length > 0) return;
       var glyphs = ['❄', '❅', '❆', '•'];
       var html = '';
-      for (var i = 0; i < 32; i++) {
-        var left = ((i * 3.12) + (i % 3) * 0.8).toFixed(2);
-        var size = (10 + (i % 4) * 2.5).toFixed(1);
-        var dur = (9.5 + (i % 7) * 1.8).toFixed(1);
-        var delay = (-(i * 1.13) % 12).toFixed(2);
+      for (var i = 0; i < 30; i++) {
+        var left = ((i * 3.32) + (i % 3) * 0.8).toFixed(2);
+        var size = (9 + (i % 4) * 2.2).toFixed(1);
+        var dur = (10 + (i % 7) * 1.9).toFixed(1);
+        var delay = (-(i * 1.13) % 13).toFixed(2);
         var glyph = glyphs[i % glyphs.length];
         html += '<span class="xmas-flake" style="left:' + left + '%; font-size:' + size + 'px; animation-duration:' + dur + 's; animation-delay:' + delay + 's;">' + glyph + '</span>';
       }
