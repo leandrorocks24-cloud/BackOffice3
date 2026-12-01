@@ -1372,3 +1372,202 @@ body.theme-light.theme-christmas .brand-logo-text { color: #15803d !important; }
 body.theme-light.theme-christmas .btn-action.primary { background: #15803d !important; color: #ffffff !important; }
 body.theme-light.theme-christmas .btn-action.primary:hover { background: #166534 !important; }
 body.theme-light.theme-christmas .sync-status { background: #dcfce7 !important; color: #15803d !important; border-color: #86efac !important; }
+
+/* ==========================================================================
+   V30: TOPBAR CENTRALIZADO, CARDS UNIFORMES, COLUNAS BRANCAS, TOUCA & PISCA-PISCA
+   ========================================================================== */
+
+/* 1) Topbar com + Nova Demanda centralizado e sem repetição de título */
+.topbar.topbar-centered-cta {
+  display: grid !important;
+  grid-template-columns: 1fr auto 1fr !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+.topbar.topbar-centered-cta .brand-section {
+  justify-self: start;
+}
+.topbar-center-action {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.topbar-new-demand-btn {
+  padding: 7px 18px !important;
+  font-size: 12.5px !important;
+  box-shadow: 0 3px 12px rgba(0, 214, 89, 0.25);
+}
+.topbar.topbar-centered-cta .topbar-actions {
+  justify-self: end;
+}
+@media (max-width: 960px) {
+  .topbar.topbar-centered-cta {
+    display: flex !important;
+    justify-content: space-between !important;
+  }
+}
+
+/* 2) Colunas dos parceiros (MoveMais, T.I, Financeiro, Outros): título centralizado e em branco */
+.product-column-head {
+  color: #ffffff !important;
+  justify-content: center !important;
+  position: relative !important;
+  text-align: center !important;
+}
+.product-column-head .col-count-badge {
+  position: absolute !important;
+  right: 4px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+body.theme-light:not(.theme-christmas) .product-column-head {
+  background: #1e293b !important;
+  color: #ffffff !important;
+  padding: 8px 10px !important;
+  border-radius: 6px !important;
+  margin-bottom: 4px !important;
+  border-bottom: none !important;
+}
+body.theme-light:not(.theme-christmas) .product-column-head .col-count-badge {
+  right: 8px !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+body.theme-light.theme-christmas .product-column-head .col-count-badge {
+  right: 8px !important;
+}
+
+/* 3) Padronização rigorosa de altura/proporção dos cards em aberto (com ou sem prazo oficial) */
+.progress-card.card-readable {
+  padding: 10px 12px !important;
+  gap: 6px !important;
+  min-height: 132px !important;
+  justify-content: space-between !important;
+}
+.card-official-strip,
+.card-no-official-note {
+  height: 26px !important;
+  min-height: 26px !important;
+  max-height: 26px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 8px !important;
+  border-radius: 6px !important;
+  background: rgba(148, 163, 184, 0.06) !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
+  font-size: 10.5px !important;
+  line-height: 1 !important;
+  box-sizing: border-box !important;
+}
+.card-no-official-note {
+  color: var(--text-muted) !important;
+  font-weight: 600 !important;
+}
+body.theme-light .card-official-strip,
+body.theme-light .card-no-official-note {
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* 4) Ordenação clicável na tabela de Registros */
+.sortable-th {
+  cursor: pointer !important;
+  user-select: none !important;
+  white-space: nowrap !important;
+  transition: color 0.15s ease;
+}
+.sortable-th:hover {
+  color: var(--tp-green) !important;
+}
+.sort-arrow {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 10px;
+  opacity: 0.55;
+}
+.sort-arrow.active-sort {
+  opacity: 1;
+  color: var(--tp-green);
+  font-weight: 900;
+}
+
+/* 5) Touca de Natal no Modal + Nova Demanda & Efeito Mágico ao clicar na Árvore */
+.xmas-santa-hat {
+  display: none;
+  position: absolute;
+  top: -19px;
+  left: -14px;
+  transform: rotate(-16deg);
+  pointer-events: none;
+  z-index: 20;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+}
+body.theme-christmas .xmas-santa-hat {
+  display: block !important;
+}
+body.theme-christmas .modal-card {
+  overflow: visible !important;
+}
+
+.sidebar-xmas-tree-card.tree-magic-pulse {
+  animation: tpTreeMagicShake 0.55s ease;
+}
+@keyframes tpTreeMagicShake {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.06) rotate(-2deg); }
+  55% { transform: scale(1.08) rotate(2deg); }
+}
+.xmas-magic-burst-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99995;
+}
+.xmas-burst-particle {
+  position: fixed;
+  user-select: none;
+  animation: tpTreeBurstFly 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes tpTreeBurstFly {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(0.5) rotate(0deg); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--dx, 40px), var(--dy, -60px), 0) scale(1.25) rotate(180deg); }
+}
+
+/* 6) Pisca-pisca mais brilhante e vivo na barra superior */
+.xmas-lights-bar {
+  height: 10px !important;
+  bottom: -5px !important;
+}
+.xmas-bulb {
+  width: 6.5px !important;
+  height: 6.5px !important;
+  animation: tpFairyTwinkleBright 2.2s ease-in-out infinite !important;
+}
+.xmas-bulb.red {
+  background: #ff4d4d !important;
+  box-shadow: 0 0 8px #ef4444, 0 0 14px rgba(239, 68, 68, 0.9) !important;
+}
+.xmas-bulb.gold {
+  background: #fbbf24 !important;
+  box-shadow: 0 0 8px #f59e0b, 0 0 14px rgba(245, 158, 11, 0.9) !important;
+}
+.xmas-bulb.green {
+  background: #34d399 !important;
+  box-shadow: 0 0 8px #10b981, 0 0 14px rgba(16, 185, 129, 0.9) !important;
+}
+.xmas-bulb.warm {
+  background: #fef08a !important;
+  box-shadow: 0 0 9px #fde047, 0 0 15px rgba(253, 224, 71, 0.95) !important;
+}
+body.theme-light.theme-christmas .xmas-bulb.warm {
+  background: #f59e0b !important;
+  box-shadow: 0 0 7px #d97706, 0 0 12px rgba(217, 119, 6, 0.85) !important;
+}
+@keyframes tpFairyTwinkleBright {
+  0%, 100% { opacity: 0.45; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.25); filter: brightness(1.3); }
+}

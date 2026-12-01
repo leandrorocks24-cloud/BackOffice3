@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>TruckPag Backoffice • Central Operacional & B.I. de SLA</title>
-  <link rel="stylesheet" href="css/styles.css?v=29">
+  <link rel="stylesheet" href="css/styles.css?v=30">
   <style id="tpChristmasInlineStyles">
 /* ==========================================================================
    V29: PADRONIZAÇÃO DOS CARDS, TEMAS NO MENU LATERAL, ÁRVORE DE NATAL & ENFEITES
@@ -438,6 +438,206 @@ body.theme-light.theme-christmas .btn-action.primary { background: #15803d !impo
 body.theme-light.theme-christmas .btn-action.primary:hover { background: #166534 !important; }
 body.theme-light.theme-christmas .sync-status { background: #dcfce7 !important; color: #15803d !important; border-color: #86efac !important; }
 
+
+/* ==========================================================================
+   V30: TOPBAR CENTRALIZADO, CARDS UNIFORMES, COLUNAS BRANCAS, TOUCA & PISCA-PISCA
+   ========================================================================== */
+
+/* 1) Topbar com + Nova Demanda centralizado e sem repetição de título */
+.topbar.topbar-centered-cta {
+  display: grid !important;
+  grid-template-columns: 1fr auto 1fr !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+.topbar.topbar-centered-cta .brand-section {
+  justify-self: start;
+}
+.topbar-center-action {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.topbar-new-demand-btn {
+  padding: 7px 18px !important;
+  font-size: 12.5px !important;
+  box-shadow: 0 3px 12px rgba(0, 214, 89, 0.25);
+}
+.topbar.topbar-centered-cta .topbar-actions {
+  justify-self: end;
+}
+@media (max-width: 960px) {
+  .topbar.topbar-centered-cta {
+    display: flex !important;
+    justify-content: space-between !important;
+  }
+}
+
+/* 2) Colunas dos parceiros (MoveMais, T.I, Financeiro, Outros): título centralizado e em branco */
+.product-column-head {
+  color: #ffffff !important;
+  justify-content: center !important;
+  position: relative !important;
+  text-align: center !important;
+}
+.product-column-head .col-count-badge {
+  position: absolute !important;
+  right: 4px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+body.theme-light:not(.theme-christmas) .product-column-head {
+  background: #1e293b !important;
+  color: #ffffff !important;
+  padding: 8px 10px !important;
+  border-radius: 6px !important;
+  margin-bottom: 4px !important;
+  border-bottom: none !important;
+}
+body.theme-light:not(.theme-christmas) .product-column-head .col-count-badge {
+  right: 8px !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+body.theme-light.theme-christmas .product-column-head .col-count-badge {
+  right: 8px !important;
+}
+
+/* 3) Padronização rigorosa de altura/proporção dos cards em aberto (com ou sem prazo oficial) */
+.progress-card.card-readable {
+  padding: 10px 12px !important;
+  gap: 6px !important;
+  min-height: 132px !important;
+  justify-content: space-between !important;
+}
+.card-official-strip,
+.card-no-official-note {
+  height: 26px !important;
+  min-height: 26px !important;
+  max-height: 26px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 8px !important;
+  border-radius: 6px !important;
+  background: rgba(148, 163, 184, 0.06) !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
+  font-size: 10.5px !important;
+  line-height: 1 !important;
+  box-sizing: border-box !important;
+}
+.card-no-official-note {
+  color: var(--text-muted) !important;
+  font-weight: 600 !important;
+}
+body.theme-light .card-official-strip,
+body.theme-light .card-no-official-note {
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* 4) Ordenação clicável na tabela de Registros */
+.sortable-th {
+  cursor: pointer !important;
+  user-select: none !important;
+  white-space: nowrap !important;
+  transition: color 0.15s ease;
+}
+.sortable-th:hover {
+  color: var(--tp-green) !important;
+}
+.sort-arrow {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 10px;
+  opacity: 0.55;
+}
+.sort-arrow.active-sort {
+  opacity: 1;
+  color: var(--tp-green);
+  font-weight: 900;
+}
+
+/* 5) Touca de Natal no Modal + Nova Demanda & Efeito Mágico ao clicar na Árvore */
+.xmas-santa-hat {
+  display: none;
+  position: absolute;
+  top: -19px;
+  left: -14px;
+  transform: rotate(-16deg);
+  pointer-events: none;
+  z-index: 20;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+}
+body.theme-christmas .xmas-santa-hat {
+  display: block !important;
+}
+body.theme-christmas .modal-card {
+  overflow: visible !important;
+}
+
+.sidebar-xmas-tree-card.tree-magic-pulse {
+  animation: tpTreeMagicShake 0.55s ease;
+}
+@keyframes tpTreeMagicShake {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.06) rotate(-2deg); }
+  55% { transform: scale(1.08) rotate(2deg); }
+}
+.xmas-magic-burst-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99995;
+}
+.xmas-burst-particle {
+  position: fixed;
+  user-select: none;
+  animation: tpTreeBurstFly 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes tpTreeBurstFly {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(0.5) rotate(0deg); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--dx, 40px), var(--dy, -60px), 0) scale(1.25) rotate(180deg); }
+}
+
+/* 6) Pisca-pisca mais brilhante e vivo na barra superior */
+.xmas-lights-bar {
+  height: 10px !important;
+  bottom: -5px !important;
+}
+.xmas-bulb {
+  width: 6.5px !important;
+  height: 6.5px !important;
+  animation: tpFairyTwinkleBright 2.2s ease-in-out infinite !important;
+}
+.xmas-bulb.red {
+  background: #ff4d4d !important;
+  box-shadow: 0 0 8px #ef4444, 0 0 14px rgba(239, 68, 68, 0.9) !important;
+}
+.xmas-bulb.gold {
+  background: #fbbf24 !important;
+  box-shadow: 0 0 8px #f59e0b, 0 0 14px rgba(245, 158, 11, 0.9) !important;
+}
+.xmas-bulb.green {
+  background: #34d399 !important;
+  box-shadow: 0 0 8px #10b981, 0 0 14px rgba(16, 185, 129, 0.9) !important;
+}
+.xmas-bulb.warm {
+  background: #fef08a !important;
+  box-shadow: 0 0 9px #fde047, 0 0 15px rgba(253, 224, 71, 0.95) !important;
+}
+body.theme-light.theme-christmas .xmas-bulb.warm {
+  background: #f59e0b !important;
+  box-shadow: 0 0 7px #d97706, 0 0 12px rgba(217, 119, 6, 0.85) !important;
+}
+@keyframes tpFairyTwinkleBright {
+  0%, 100% { opacity: 0.45; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.25); filter: brightness(1.3); }
+}
+
   </style>
 </head>
 <body>
@@ -453,7 +653,7 @@ body.theme-light.theme-christmas .sync-status { background: #dcfce7 !important; 
     </nav>
 
     <!-- Árvore de Natal Minimalista & Interativa no Menu Lateral -->
-    <div class="sidebar-xmas-tree-card" id="sidebarXmasTreeCard" onclick="toggleChristmasTheme()" title="Clique para alternar o Modo Natal">
+    <div class="sidebar-xmas-tree-card" id="sidebarXmasTreeCard" onclick="triggerChristmasTreeMagic(event)" title="Clique para soltar flocos e brilhos de Natal">
       <svg class="xmas-tree-svg" viewBox="0 0 64 76" width="54" height="64" aria-hidden="true">
         <polygon class="tree-star" points="32,3 34.4,9.2 41,9.5 35.8,13.6 37.5,20 32,16.3 26.5,20 28.2,13.6 23,9.5 29.6,9.2" />
         <polygon class="tree-tier tier-1" points="32,15 19,33 45,33" />
@@ -493,14 +693,18 @@ body.theme-light.theme-christmas .sync-status { background: #dcfce7 !important; 
   </aside>
 
   <!-- Topbar -->
-  <header class="topbar">
+  <header class="topbar topbar-centered-cta">
     <div class="brand-section">
       <div class="brand-logo-text">
-        truckpag <span>Backoffice Demandas</span>
+        Central de Demandas
       </div>
     </div>
 
-
+    <div class="topbar-center-action" id="topbarCenterNewDemand">
+      <button class="btn-action primary topbar-new-demand-btn" onclick="openNewModal()">
+        + Nova Demanda
+      </button>
+    </div>
 
     <div class="topbar-actions" id="operationalTopbarActions">
       <div class="operator-pill" title="Sessão atual (preenchimento automático)">
@@ -511,10 +715,6 @@ body.theme-light.theme-christmas .sync-status { background: #dcfce7 !important; 
       <span class="sync-status" id="syncStatusIndicator" onclick="manualSyncNow()" title="Clique para forçar sincronização">
         ↻ ● Sincronizado
       </span>
-
-      <button class="btn-action primary" onclick="openNewModal()">
-        + Nova Demanda
-      </button>
     </div>
     <div class="xmas-lights-bar" aria-hidden="true"><span class="xmas-bulb red" style="animation-delay:0.00s;"></span><span class="xmas-bulb gold" style="animation-delay:0.27s;"></span><span class="xmas-bulb green" style="animation-delay:0.54s;"></span><span class="xmas-bulb warm" style="animation-delay:0.81s;"></span><span class="xmas-bulb red" style="animation-delay:1.08s;"></span><span class="xmas-bulb gold" style="animation-delay:1.35s;"></span><span class="xmas-bulb green" style="animation-delay:1.62s;"></span><span class="xmas-bulb warm" style="animation-delay:1.89s;"></span><span class="xmas-bulb red" style="animation-delay:2.16s;"></span><span class="xmas-bulb gold" style="animation-delay:2.43s;"></span><span class="xmas-bulb green" style="animation-delay:2.70s;"></span><span class="xmas-bulb warm" style="animation-delay:0.17s;"></span><span class="xmas-bulb red" style="animation-delay:0.44s;"></span><span class="xmas-bulb gold" style="animation-delay:0.71s;"></span><span class="xmas-bulb green" style="animation-delay:0.98s;"></span><span class="xmas-bulb warm" style="animation-delay:1.25s;"></span><span class="xmas-bulb red" style="animation-delay:1.52s;"></span><span class="xmas-bulb gold" style="animation-delay:1.79s;"></span><span class="xmas-bulb green" style="animation-delay:2.06s;"></span><span class="xmas-bulb warm" style="animation-delay:2.33s;"></span><span class="xmas-bulb red" style="animation-delay:2.60s;"></span><span class="xmas-bulb gold" style="animation-delay:0.07s;"></span><span class="xmas-bulb green" style="animation-delay:0.34s;"></span><span class="xmas-bulb warm" style="animation-delay:0.61s;"></span><span class="xmas-bulb red" style="animation-delay:0.88s;"></span><span class="xmas-bulb gold" style="animation-delay:1.15s;"></span><span class="xmas-bulb green" style="animation-delay:1.42s;"></span><span class="xmas-bulb warm" style="animation-delay:1.69s;"></span></div>
   </header>
@@ -544,7 +744,7 @@ body.theme-light.theme-christmas .sync-status { background: #dcfce7 !important; 
           <label class="filter-advanced-item"><span>Produto</span><select class="input-compact" id="filterProductSelect" onchange="renderAll()"><option value="">Todos os produtos</option><option value="PEDÁGIO">Pedágio</option><option value="ABASTECIMENTO">Abastecimento</option><option value="MANUTENÇÃO">Manutenção</option></select></label>
           <label class="filter-advanced-item"><span>Solicitação</span>
             <select class="input-compact" id="filterServiceSelect" onchange="renderAll()">
-              <option value="">Todas</option><option value="Contestação">Contestação</option><option value="Integração API">Integração API</option><option value="Exceção VPO">Exceção VPO</option><option value="Chamado T.I">Chamado T.I</option><option value="Layout XML">Layout XML</option><option value="Liberação/correção de tela">Liberação/correção de tela</option><option value="Rastreamento TAG">Rastreamento TAG</option><option value="Rastreamento cartão">Rastreamento cartão</option><option value="Correção de nota">Correção de nota</option><option value="E-mail em supressão">E-mail em supressão</option><option value="Alterar status da TAG">Alterar status da TAG</option><option value="Erro de integração">Erro de integração</option><option value="Isenção">Isenção</option><option value="Logistica">Logística</option><option value="Cancelamento">Cancelamento</option><option value="Cobrança fora da TAG">Cobrança fora da TAG</option><option value="Outros">Outros</option>
+              <option value="">Todas</option><option value="Contestação">Contestação</option><option value="Integração API">Integração API</option><option value="Exceção VPO">Exceção VPO</option><option value="Chamado T.I">Chamado T.I</option><option value="Layout XML">Layout XML</option><option value="Liberação/correção de tela">Liberação/correção de tela</option><option value="Rastreamento TAG">Rastreamento TAG</option><option value="Rastreamento cartão">Rastreamento cartão</option><option value="Correção de nota">Correção de nota</option><option value="E-mail em supressão">E-mail em supressão</option><option value="Alterar status da TAG">Alterar status da TAG</option><option value="Erro de integração">Erro de integração</option><option value="Isenção">Isenção</option><option value="Rastreamento de cartão">Rastreamento de cartão</option><option value="Cancelamento">Cancelamento</option><option value="Cobrança fora da TAG">Cobrança fora da TAG</option><option value="Outros">Outros</option>
             </select>
           </label>
           <label class="filter-advanced-item"><span>Terceiro</span>
@@ -637,7 +837,7 @@ body.theme-light.theme-christmas .sync-status { background: #dcfce7 !important; 
       <div class="records-filter-bar">
         <input class="input-compact" id="recordsSearch" type="search" placeholder="Buscar cliente, placa ou protocolo" oninput="renderAll()">
         <select class="input-compact" id="recordsProduct" onchange="renderAll()"><option value="">Todos os produtos</option><option value="PEDÁGIO">Pedágio</option><option value="ABASTECIMENTO">Abastecimento</option><option value="MANUTENÇÃO">Manutenção</option></select>
-        <select class="input-compact" id="recordsService" onchange="renderAll()"><option value="">Todas as solicitações</option><option>Cancelamento</option><option>Contestação</option><option>Isenção</option><option>Integração API</option><option>Exceção VPO</option><option>Cobrança fora da TAG</option><option>Layout XML</option><option>Liberação/correção de tela</option><option>Rastreamento TAG</option><option>Rastreamento cartão</option><option>Correção de nota</option><option>E-mail em supressão</option><option>Alterar status da TAG</option><option>Erro de integração</option><option>Logistica</option><option>Chamado T.I</option><option>Outros</option></select>
+        <select class="input-compact" id="recordsService" onchange="renderAll()"><option value="">Todas as solicitações</option><option>Cancelamento</option><option>Contestação</option><option>Isenção</option><option>Integração API</option><option>Exceção VPO</option><option>Cobrança fora da TAG</option><option>Layout XML</option><option>Liberação/correção de tela</option><option>Rastreamento TAG</option><option>Rastreamento cartão</option><option>Correção de nota</option><option>E-mail em supressão</option><option>Alterar status da TAG</option><option>Erro de integração</option><option>Rastreamento de cartão</option><option>Chamado T.I</option><option>Outros</option></select>
         <select class="input-compact" id="recordsThird" onchange="renderAll()"><option value="">Todos os terceiros</option><option>MoveMais</option><option>ConnectCar</option><option>Financeiro</option><option>T.I</option><option>Cadastro</option><option>Control</option><option>Outros</option></select>
         <select class="input-compact" id="recordsAgent" onchange="renderAll()"><option value="">Todos os operadores</option></select>
         <input class="input-compact" id="recordsFrom" type="date" aria-label="Conclusão a partir de" onchange="renderAll()">
@@ -653,16 +853,16 @@ body.theme-light.theme-christmas .sync-status { background: #dcfce7 !important; 
         <div class="table-scroll-wrap"><table class="dense-table">
           <thead>
             <tr>
-              <th id="thMonthOrDate">Data de Registro</th>
-              <th>Data de Conclusão</th>
-              <th>Cliente / Transportadora</th>
-              <th>Solicitação</th>
-              <th>Terceiro Acionado</th>
-              <th class="th-product-muted">Produto</th>
-              <th>SLA Final</th>
-              <th>SLA médio da solicitação</th>
-              <th>SLA oficial</th>
-              <th>Agente</th>
+              <th class="sortable-th" data-sort-col="startDate" onclick="toggleRecordsSort('startDate')"><span id="thMonthOrDate">Data de Registro</span> <span class="sort-arrow" id="sortArrow_startDate">⇅</span></th>
+              <th class="sortable-th" data-sort-col="endDate" onclick="toggleRecordsSort('endDate')">Data de Conclusão <span class="sort-arrow" id="sortArrow_endDate">↓</span></th>
+              <th class="sortable-th" data-sort-col="client" onclick="toggleRecordsSort('client')">Cliente / Transportadora <span class="sort-arrow" id="sortArrow_client">⇅</span></th>
+              <th class="sortable-th" data-sort-col="solicitacao" onclick="toggleRecordsSort('solicitacao')">Solicitação <span class="sort-arrow" id="sortArrow_solicitacao">⇅</span></th>
+              <th class="sortable-th" data-sort-col="terceiro" onclick="toggleRecordsSort('terceiro')">Terceiro Acionado <span class="sort-arrow" id="sortArrow_terceiro">⇅</span></th>
+              <th class="th-product-muted sortable-th" data-sort-col="product" onclick="toggleRecordsSort('product')">Produto <span class="sort-arrow" id="sortArrow_product">⇅</span></th>
+              <th class="sortable-th" data-sort-col="durationDays" onclick="toggleRecordsSort('durationDays')">SLA Final <span class="sort-arrow" id="sortArrow_durationDays">⇅</span></th>
+              <th class="sortable-th" data-sort-col="historicalAvg" onclick="toggleRecordsSort('historicalAvg')">SLA médio da solicitação <span class="sort-arrow" id="sortArrow_historicalAvg">⇅</span></th>
+              <th class="sortable-th" data-sort-col="officialSla" onclick="toggleRecordsSort('officialSla')">SLA oficial <span class="sort-arrow" id="sortArrow_officialSla">⇅</span></th>
+              <th class="sortable-th" data-sort-col="operator" onclick="toggleRecordsSort('operator')">Agente <span class="sort-arrow" id="sortArrow_operator">⇅</span></th>
               <th style="text-align:center;">Ações</th>
             </tr>
           </thead>
@@ -701,7 +901,7 @@ body.theme-light.theme-christmas .sync-status { background: #dcfce7 !important; 
 
     <div id="viewPaneProjection" style="display:none;">
       <section class="bi-section bi-projection-section projection-page-section">
-        <div class="bi-page-heading"><div><span class="bi-eyebrow">ACOMPANHAMENTO OPERACIONAL</span><h1>Projeção da fila atual</h1><p>Distribuição das demandas que ainda aguardam conclusão.</p></div><button type="button" class="btn-action" onclick="exportProjectionCSV()">⬇ Baixar Projeção (CSV)</button></div>
+        <div class="bi-page-heading"><div><span class="bi-eyebrow">ACOMPANHAMENTO OPERACIONAL</span><h1>Projeção da fila atual</h1><p>Distribuição das demandas que ainda aguardam conclusão.</p></div></div>
         <div class="bi-projection-grid"><div><h3>Demandas por parceiro</h3><div id="projectionVolumeChart" class="bi-horizontal-chart"></div></div><div><h3>Demandas por solicitação</h3><div id="projectionServiceChart" class="bi-horizontal-chart"></div></div></div>
         <div class="bi-compact-table-wrap"><table class="bi-data-table"><thead><tr><th>Parceiro</th><th>Solicitação</th><th>Produto</th><th>Em aberto</th></tr></thead><tbody id="projectionBody"></tbody></table></div>
       </section>
@@ -838,11 +1038,11 @@ body.theme-light.theme-christmas .sync-status { background: #dcfce7 !important; 
           </div>
 
           <div id="editDrawerManutTipoGroup" style="display:none;">
-            <label class="edit-label" style="color:var(--tp-green);">Tipo de Cadastro (Manutenção) *</label>
+            <label class="edit-label" style="color:var(--tp-green);">Estabelecimento DAF? *</label>
             <select class="edit-select" id="editDrawerManutTipo" onchange="onEditDrawerManutTipoChange()">
-              <option value="">Selecione Cliente ou Estabelecimento...</option>
-              <option value="Estabelecimento">Estabelecimento</option>
-              <option value="Cliente">Cliente</option>
+              <option value="">Selecione SIM ou NÃO...</option>
+              <option value="Estabelecimento">SIM (Estabelecimento DAF)</option>
+              <option value="Cliente">NÃO (Não é DAF)</option>
             </select>
           </div>
 
@@ -966,18 +1166,24 @@ body.theme-light.theme-christmas .sync-status { background: #dcfce7 !important; 
   <!-- MODAL NOVA DEMANDA -->
   <div class="modal-overlay" id="modalOverlay" onclick="closeModalDirect(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
-      <div class="modal-head">
+      <div class="modal-head" style="position:relative;">
+        <svg class="xmas-santa-hat" viewBox="0 0 64 52" width="46" height="38" aria-hidden="true">
+          <path d="M12,36 C14,16 30,6 48,12 C53,14 57,20 58,28 C51,24 44,23 39,26 C37,31 36,35 36,36 Z" fill="#dc2626"/>
+          <path d="M16,35 C18,19 31,10 46,14 C35,15 24,23 22,35 Z" fill="#ef4444"/>
+          <rect x="8" y="34" width="32" height="9" rx="4.5" fill="#ffffff"/>
+          <circle cx="58" cy="29" r="5.5" fill="#ffffff"/>
+        </svg>
         <h2>Nova Demanda (Pós-Atendimento IP)</h2>
         <button onclick="closeModalDirect(null)" title="Fechar (ESC)" style="border:none; background:none; cursor:pointer; font-size:18px; color:var(--text-muted);">✖</button>
       </div>
 
       <form class="modal-form" id="newDemandForm" onsubmit="handleSaveDemandForm(event)">
         <div class="form-col-full" id="modalManutTipoGroup" style="display:none; background:rgba(139, 92, 246, 0.10); padding:10px; border-radius:6px; border:1px solid rgba(139, 92, 246, 0.30);">
-          <label class="field-label" style="color:#C4B5FD;">Tipo de Cadastro (Manutenção) *</label>
+          <label class="field-label" style="color:#C4B5FD;">Estabelecimento DAF? *</label>
           <select class="field-select" id="modalManutTipoSelect" name="manutencaoTipo" onchange="onModalManutTipoChange()">
-            <option value="">Selecione Cliente ou Estabelecimento...</option>
-            <option value="Estabelecimento">Estabelecimento</option>
-            <option value="Cliente">Cliente</option>
+            <option value="">Selecione SIM ou NÃO...</option>
+            <option value="Estabelecimento">SIM (Estabelecimento DAF)</option>
+            <option value="Cliente">NÃO (Não é DAF)</option>
           </select>
         </div>
 
@@ -1166,9 +1372,9 @@ body.theme-light.theme-christmas .sync-status { background: #dcfce7 !important; 
   <!-- CONTAINER DE TOAST (NOTIFICAÇÕES) -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <script defer src="js/config.js?v=29"></script>
-  <script defer src="js/core.js?v=29"></script>
-  <script defer src="js/ui.js?v=29"></script>
-  <script defer src="js/bootstrap.js?v=29"></script>
+  <script defer src="js/config.js?v=30"></script>
+  <script defer src="js/core.js?v=30"></script>
+  <script defer src="js/ui.js?v=30"></script>
+  <script defer src="js/bootstrap.js?v=30"></script>
 </body>
 </html>

@@ -259,6 +259,38 @@
       }
     }
 
+    function triggerChristmasTreeMagic(e) {
+      if (e) e.stopPropagation();
+      var treeCard = document.getElementById('sidebarXmasTreeCard');
+      if (treeCard) {
+        treeCard.classList.remove('tree-magic-pulse');
+        void treeCard.offsetWidth;
+        treeCard.classList.add('tree-magic-pulse');
+      }
+      var burstLayer = document.createElement('div');
+      burstLayer.className = 'xmas-magic-burst-layer';
+      burstLayer.setAttribute('aria-hidden', 'true');
+      var icons = ['❄', '✨', '❅', '⭐', '❆', '🎄'];
+      var rect = treeCard ? treeCard.getBoundingClientRect() : { left: 90, top: 320, width: 60, height: 60 };
+      var originX = rect.left + rect.width / 2;
+      var originY = rect.top + rect.height / 2;
+      var html = '';
+      for (var i = 0; i < 22; i++) {
+        var angle = (Math.PI * 2 * i) / 22 + (i % 3) * 0.15;
+        var dist = 55 + (i % 5) * 28;
+        var dx = Math.round(Math.cos(angle) * dist) + 'px';
+        var dy = Math.round(Math.sin(angle) * dist - 25) + 'px';
+        var size = (11 + (i % 4) * 3) + 'px';
+        var glyph = icons[i % icons.length];
+        html += '<span class="xmas-burst-particle" style="left:' + originX + 'px; top:' + originY + 'px; font-size:' + size + '; --dx:' + dx + '; --dy:' + dy + ';">' + glyph + '</span>';
+      }
+      burstLayer.innerHTML = html;
+      document.body.appendChild(burstLayer);
+      setTimeout(function() {
+        if (burstLayer.parentNode) burstLayer.parentNode.removeChild(burstLayer);
+      }, 1350);
+    }
+
     function toggleTheme() {
       var light = document.body.classList.toggle('theme-light');
       syncThemeSidebarLabels();
@@ -296,6 +328,8 @@
       });
       var actions = document.getElementById('operationalTopbarActions');
       if (actions) actions.style.display = tab === 'queue' ? 'flex' : 'none';
+      var centerCta = document.getElementById('topbarCenterNewDemand');
+      if (centerCta) centerCta.style.display = tab === 'queue' ? 'flex' : 'none';
       if (tab === 'report') renderSlaReport();
       if (tab === 'projection') renderSlaProjection();
     }
@@ -350,8 +384,40 @@
     }
 
 
+    var recordsSortCol = 'endDate';
+    var recordsSortDir = 'desc';
+
+    function updateRecordsSortArrows() {
+      var cols = ['startDate', 'endDate', 'client', 'solicitacao', 'terceiro', 'product', 'durationDays', 'historicalAvg', 'officialSla', 'operator'];
+      cols.forEach(function(c) {
+        var el = document.getElementById('sortArrow_' + c);
+        if (!el) return;
+        if (c === recordsSortCol) {
+          el.textContent = recordsSortDir === 'asc' ? '↑' : '↓';
+          el.classList.add('active-sort');
+        } else {
+          el.textContent = '⇅';
+          el.classList.remove('active-sort');
+        }
+      });
+    }
+
+    function toggleRecordsSort(col) {
+      if (recordsSortCol === col) {
+        recordsSortDir = recordsSortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        recordsSortCol = col;
+        recordsSortDir = (col === 'startDate' || col === 'endDate' || col === 'durationDays' || col === 'historicalAvg' || col === 'officialSla') ? 'desc' : 'asc';
+      }
+      updateRecordsSortArrows();
+      renderAll();
+    }
+
     function clearRecordsFilters() {
       ['recordsSearch','recordsProduct','recordsService','recordsThird','recordsAgent','recordsFrom','recordsTo'].forEach(function(id) { var el=document.getElementById(id); if(el) el.value=''; });
+      recordsSortCol = 'endDate';
+      recordsSortDir = 'desc';
+      updateRecordsSortArrows();
       renderAll();
     }
 
@@ -503,7 +569,48 @@
           if (hay.indexOf(recSearch) === -1) return false;
         }
         return true;
-      }).sort(function(a,b) { return (parseDateBR(b.endDate || b.returnDate || b.startDate) || 0) - (parseDateBR(a.endDate || a.returnDate || a.startDate) || 0); });
+      });
+      var histAvgCache = {};
+      function getRecordHistAvgNum(rec) {
+        var key = getDisplaySolicitation(rec) + '|' + getTicketThird(rec);
+        if (histAvgCache[key] !== undefined) return histAvgCache[key];
+        var vals = allTickets.filter(function(x) {
+          return x.status === 'Concluído' && getDisplaySolicitation(x) === getDisplaySolicitation(rec) && getTicketThird(x) === getTicketThird(rec) && x.durationDays !== null && x.durationDays !== undefined && x.durationDays !== '';
+        }).map(function(x) { return Number(x.durationDays); }).filter(function(v) { return isFinite(v) && v >= 0; });
+        histAvgCache[key] = vals.length ? (vals.reduce(function(a, b) { return a + b; }, 0) / vals.length) : -1;
+        return histAvgCache[key];
+      }
+      var dirMult = recordsSortDir === 'asc' ? 1 : -1;
+      recordsDone.sort(function(a, b) {
+        var cmp = 0;
+        if (recordsSortCol === 'startDate') {
+          var da = parseDateBR(a.startDate), db = parseDateBR(b.startDate);
+          cmp = (da ? da.getTime() : 0) - (db ? db.getTime() : 0);
+        } else if (recordsSortCol === 'endDate') {
+          var ea = parseDateBR(a.endDate || a.returnDate || a.startDate), eb = parseDateBR(b.endDate || b.returnDate || b.startDate);
+          cmp = (ea ? ea.getTime() : 0) - (eb ? eb.getTime() : 0);
+        } else if (recordsSortCol === 'client') {
+          cmp = String(a.client || '').localeCompare(String(b.client || ''), 'pt-BR');
+        } else if (recordsSortCol === 'solicitacao') {
+          cmp = getDisplaySolicitation(a).localeCompare(getDisplaySolicitation(b), 'pt-BR');
+        } else if (recordsSortCol === 'terceiro') {
+          cmp = String(getTicketThird(a) || '').localeCompare(String(getTicketThird(b) || ''), 'pt-BR');
+        } else if (recordsSortCol === 'product') {
+          cmp = normalizeProduct(a.product).localeCompare(normalizeProduct(b.product), 'pt-BR');
+        } else if (recordsSortCol === 'durationDays') {
+          var va = (a.durationDays !== null && a.durationDays !== undefined) ? Number(a.durationDays) : -1;
+          var vb = (b.durationDays !== null && b.durationDays !== undefined) ? Number(b.durationDays) : -1;
+          cmp = va - vb;
+        } else if (recordsSortCol === 'historicalAvg') {
+          cmp = getRecordHistAvgNum(a) - getRecordHistAvgNum(b);
+        } else if (recordsSortCol === 'officialSla') {
+          cmp = (getFixedPartnerSla(a.product, a.solicitacao) || -1) - (getFixedPartnerSla(b.product, b.solicitacao) || -1);
+        } else if (recordsSortCol === 'operator') {
+          cmp = String(a.operator || '').localeCompare(String(b.operator || ''), 'pt-BR');
+        }
+        return cmp * dirMult;
+      });
+      updateRecordsSortArrows();
       if (document.getElementById('finalizedCountLabel')) document.getElementById('finalizedCountLabel').innerText = recordsDone.length + ' demandas finalizadas';
       if (recordsDone.length === 0) {
         tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; padding:22px; color:var(--text-subtle);">Nenhuma demanda finalizada para os filtros selecionados.</td></tr>';
@@ -660,10 +767,18 @@
           var isExemption = t.solicitacao === 'Isenção' && (normalizeProduct(t.product) === 'PEDÁGIO' || normalizeProduct(t.product) === 'ABASTECIMENTO');
           var returnStatus = isExemption ? getRemainingTime(t.returnDate) : null;
           
+          var showAlertState = deadlineStatus && (deadlineStatus.class === 'late' || deadlineStatus.class === 'today');
+          var deadlineBadgeHtml = showAlertState
+            ? '<span class="card-deadline-state ' + deadlineStatus.class + '">' + escapeHtml(deadlineStatus.text) + '</span>'
+            : '';
+          var returnAlertState = returnStatus && (returnStatus.class === 'late' || returnStatus.class === 'today');
+          var returnBadgeHtml = returnAlertState
+            ? '<span class="card-deadline-state ' + returnStatus.class + '">' + (returnStatus.text === 'Vence Hoje' ? 'Retorno hoje' : escapeHtml(returnStatus.text)) + '</span>'
+            : '';
           var deadlineHtml = partnerDays ?
-            '<div class="card-official-strip"><span class="card-official-label">Prazo oficial (' + partnerDays + 'd): <strong>' + escapeHtml(deadline) + '</strong></span><span class="card-deadline-state ' + deadlineStatus.class + '">' + escapeHtml(deadlineStatus.text) + '</span></div>' :
+            '<div class="card-official-strip"><span class="card-official-label">Prazo oficial (' + partnerDays + 'd): <strong>' + escapeHtml(deadline) + '</strong></span>' + deadlineBadgeHtml + '</div>' :
             (isExemption && t.returnDate && t.returnDate !== 'A definir' ? 
-            '<div class="card-official-strip card-finance-return"><span class="card-official-label">Retorno Financeiro: <strong>' + escapeHtml(formatDateDisplay(t.returnDate)) + '</strong></span><span class="card-deadline-state ' + returnStatus.class + '">' + (returnStatus.text === 'Vence Hoje' ? 'Retorno hoje' : escapeHtml(returnStatus.text)) + '</span></div>' : 
+            '<div class="card-official-strip card-finance-return"><span class="card-official-label">Retorno Financeiro: <strong>' + escapeHtml(formatDateDisplay(t.returnDate)) + '</strong></span>' + returnBadgeHtml + '</div>' : 
             '<div class="card-no-official-note">Sem prazo definido.</div>');
           
           var riskPill = partnerDays ? '<span class="card-priority-dot ' + risk.level + '"></span>' : '';
@@ -766,7 +881,7 @@
         var manutTipoVal = document.getElementById('drawerManutTipoVal');
         if (manutTipoCell && manutTipoVal) {
           if (prodNorm === 'MANUTENÇÃO') {
-            var resolvedTipo = ticket.manutencaoTipo || (ticket.dafRede ? 'Estabelecimento' : 'Cliente');
+            var resolvedTipo = (ticket.manutencaoTipo === 'Estabelecimento' || ticket.dafRede) ? 'SIM (Estabelecimento DAF)' : 'NÃO (Não é DAF)';
             manutTipoCell.style.display = 'block';
             manutTipoVal.innerText = resolvedTipo;
           } else {
@@ -932,8 +1047,7 @@
         ];
       } else {
         options = [
-          { v: 'Rastreamento cartão', l: 'Rastreamento cartão' },
-          { v: 'Logistica', l: 'Logística' },
+          { v: 'Rastreamento de cartão', l: 'Rastreamento de cartão' },
           { v: 'Chamado T.I', l: 'Chamado T.I' },
           { v: 'Liberação/correção de tela', l: 'Liberação/correção de tela' },
           { v: 'E-mail em supressão', l: 'E-mail em supressão' },
@@ -1032,7 +1146,7 @@
       else if (prod === 'PEDÁGIO' && sol === 'Rastreamento TAG') terceiroSel.value = 'Control';
       else if (['Contestação', 'Cancelamento', 'Cobrança fora da TAG', 'Integração API'].indexOf(sol) !== -1) terceiroSel.value = 'MoveMais';
       else if (sol === 'Isenção' || sol === 'Correção de nota') terceiroSel.value = 'Financeiro';
-      else if (sol === 'Logistica' || sol === 'Rastreamento cartão') terceiroSel.value = 'Cadastro';
+      else if (sol === 'Logistica' || sol === 'Rastreamento cartão' || sol === 'Rastreamento de cartão') terceiroSel.value = 'Cadastro';
       else if (prod === 'MANUTENÇÃO' && sol === 'Outros') terceiroSel.value = 'Outros';
       else if (prod === 'PEDÁGIO' && sol === 'Exceção VPO') terceiroSel.value = 'MoveMais';
     }
@@ -1146,13 +1260,13 @@
       var newLink = document.getElementById('editDrawerLink').value.trim();
       var newManutTipo = newProd === 'MANUTENÇÃO' ? document.getElementById('editDrawerManutTipo').value : "";
       if (newProd === 'MANUTENÇÃO' && !newManutTipo) {
-        showToast("Selecione se a manutenção é para Cliente ou Estabelecimento.", true);
+        showToast("Informe se o estabelecimento é DAF (SIM ou NÃO).", true);
         return;
       }
       var newDafRede = (newProd === 'MANUTENÇÃO' && newManutTipo === 'Estabelecimento') ? document.getElementById('editDrawerDafRede').value : "";
       var newDafMuni = (newProd === 'MANUTENÇÃO' && newManutTipo === 'Estabelecimento') ? document.getElementById('editDrawerDafMuni').value : "";
       if (newProd === 'MANUTENÇÃO' && newManutTipo === 'Estabelecimento' && (!newDafRede || !newDafMuni)) {
-        showToast("Para Manutenção de Estabelecimento, selecione a Casa DAF e o Município.", true);
+        showToast("Para Estabelecimento DAF, selecione obrigatoriamente a Casa DAF e o Município.", true);
         return;
       }
 
@@ -1476,7 +1590,7 @@
       if (['Chamado T.I', 'Layout XML', 'Liberação de tela', 'Liberação/correção de tela', 'E-mail em supressão', 'Alterar status da TAG', 'Erro de integração'].indexOf(service) !== -1) return 'T.I';
       if (p === 'PEDÁGIO' && service === 'Rastreamento TAG') return 'Control';
       if (p === 'PEDÁGIO' && ['Cancelamento', 'Cobrança fora da TAG', 'Contestação', 'Integração API', 'Exceção VPO'].indexOf(service) !== -1) return 'MoveMais';
-      if (service === 'Logistica' || service === 'Rastreamento cartão') return 'Cadastro';
+      if (service === 'Logistica' || service === 'Rastreamento cartão' || service === 'Rastreamento de cartão') return 'Cadastro';
       if (p === 'MANUTENÇÃO' && service === 'Outros') return 'Outros';
       return '';
     }
@@ -1484,6 +1598,7 @@
     function getDisplaySolicitation(ticket) {
       if (normalizeProduct(ticket.product) === 'MANUTENÇÃO' && ticket.solicitacao === 'Chamado T.I') return 'Layout XML';
       if (ticket.solicitacao === 'Liberação de tela') return 'Liberação/correção de tela';
+      if (normalizeProduct(ticket.product) === 'ABASTECIMENTO' && (ticket.solicitacao === 'Logistica' || ticket.solicitacao === 'Rastreamento cartão')) return 'Rastreamento de cartão';
       return String(ticket.solicitacao || 'Solicitação não informada');
     }
 
@@ -1526,7 +1641,7 @@
       else if (prod === 'PEDÁGIO' && serv === 'Rastreamento TAG') terceiroSel.value = 'Control';
       else if (['Contestação', 'Cancelamento', 'Cobrança fora da TAG', 'Integração API'].indexOf(serv) !== -1) terceiroSel.value = 'MoveMais';
       else if (serv === 'Isenção' || serv === 'Correção de nota') terceiroSel.value = 'Financeiro';
-      else if (serv === 'Logistica' || serv === 'Rastreamento cartão') terceiroSel.value = 'Cadastro';
+      else if (serv === 'Logistica' || serv === 'Rastreamento cartão' || serv === 'Rastreamento de cartão') terceiroSel.value = 'Cadastro';
       else if (prod === 'MANUTENÇÃO' && serv === 'Outros') terceiroSel.value = 'Outros';
       else if (prod === 'PEDÁGIO' && serv === 'Exceção VPO') terceiroSel.value = 'MoveMais';
 
@@ -1569,11 +1684,11 @@
       var manutTipoVal = prod === 'MANUTENÇÃO' ? (f.manutencaoTipo ? f.manutencaoTipo.value : '') : '';
       if (prod === 'MANUTENÇÃO') {
         if (!manutTipoVal) {
-          showToast("Selecione se a manutenção é para Cliente ou Estabelecimento.", true);
+          showToast("Informe se o estabelecimento é DAF (SIM ou NÃO).", true);
           return;
         }
         if (manutTipoVal === 'Estabelecimento' && (!f.dafRede.value || !f.dafMunicipio.value)) {
-          showToast("Para Manutenção de Estabelecimento, selecione a Casa DAF e o Município.", true);
+          showToast("Para Estabelecimento DAF, selecione obrigatoriamente a Casa DAF e o Município.", true);
           return;
         }
       }
@@ -1880,9 +1995,10 @@
             '</article>' +
           '</div>';
 
-        var individualPartnerCardsHtml = partnerRows.length ? (
+        var subgridPartners = partnerRows.filter(function(r){ return String(r.name || '').trim().toLowerCase() !== 'movemais'; });
+        var individualPartnerCardsHtml = subgridPartners.length ? (
           '<div class="bi-partner-subgrid">' +
-          partnerRows.map(function(r){
+          subgridPartners.map(function(r){
             var isExt = r.type === 'Externo';
             var accent = isExt ? 'cyan' : 'purple';
             var isSelected = biFilterThird === r.name ? ' bi-card-selected' : '';
