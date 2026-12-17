@@ -113,6 +113,39 @@
       return raw || "PEDÁGIO";
     }
 
+    
+    function normalizeSolicitacaoV32(product, sol, desc, terceiro) {
+      var p = normalizeProduct(product);
+      var s = String(sol || "").trim();
+      var d = String(desc || "").toLowerCase();
+      var sl = s.toLowerCase();
+
+      if (sl === "e-mail em supressão" || sl === "email em supressao" || sl === "ip/e-mail em supressão" || sl === "ip/email em supressao" || sl === "e-mail/ip em supressão") {
+        return "E-mail/IP em supressão";
+      }
+      if (sl === "liberação de tela" || sl === "liberacao de tela" || sl === "liberação/correção de tela" || sl === "correção/liberação de tela" || sl === "correção/liberação tela") {
+        return "Correção/Liberação de tela";
+      }
+      if (sl === "integração api" || sl === "integracao api" || sl === "erro de integração" || sl === "erro de integracao") {
+        return p === "MANUTENÇÃO" ? "Layout XML" : "Erro de integração";
+      }
+      if (sl === "logistica" || sl === "logística" || sl === "rastreamento de cartão" || sl === "rastreamento cartao" || sl === "rastreamento cartão") {
+        return p === "PEDÁGIO" ? "Rastreamento TAG" : "Rastreamento cartão";
+      }
+      if (sl === "chamado t.i" || sl === "chamado ti") {
+        if (d.indexOf("supress") !== -1) return "E-mail/IP em supressão";
+        if (d.indexOf("tela") !== -1 || d.indexOf("acesso") !== -1 || d.indexOf("libera") !== -1) return "Correção/Liberação de tela";
+        if (p === "MANUTENÇÃO" || d.indexOf("xml") !== -1 || d.indexOf("layout") !== -1) return "Layout XML";
+        return "Erro de integração";
+      }
+      if (sl === "correção de nota" || sl === "correcao de nota" || sl === "outros") {
+        if (p === "MANUTENÇÃO") return "Layout XML";
+        if (p === "ABASTECIMENTO") return "Correção/Liberação de tela";
+        return "Isenção";
+      }
+      return s || (p === "MANUTENÇÃO" ? "Layout XML" : (p === "ABASTECIMENTO" ? "Rastreamento cartão" : "Contestação"));
+    }
+
     function normalizeStatus(st) {
       var raw = String(st || "").trim().toLowerCase();
       if (raw.indexOf("excl") !== -1 || raw.indexOf("delet") !== -1 || raw.indexOf("remov") !== -1) return "Excluído";
@@ -397,7 +430,6 @@
         if (!op) return;
         if (sheetMap) {
           if (op.action === "delete") {
-            // Só considera exclusão concluída quando a planilha confirmar o tombstone (status Excluído)
             if (deletedSet.indexOf(k) !== -1 && !sheetMap[k]) {
               delete ops[k];
               changed = true;
@@ -408,7 +440,6 @@
             changed = true;
             return;
           }
-          // Se ainda não refletiu na planilha após 6s, marca para reenvio imediato
           if (op.confirmed && (now - (op.lastSentAt || op.confirmedAt || op.timestamp) > 6000)) {
             op.confirmed = false;
             changed = true;
@@ -439,6 +470,7 @@
             parsed.forEach(function(t) {
               if (t && t.id && !isDeletedTicket(t, delList)) {
                 t.product = normalizeProduct(t.product);
+                t.solicitacao = normalizeSolicitacaoV32(t.product, t.solicitacao, t.description, t.terceiro);
                 t.status = normalizeStatus(t.status);
                 t.returnDate = formatOnlyDateBR(t.returnDate);
                 map[t.id] = t;
@@ -480,7 +512,7 @@
       var client = String(row.client || row['Cliente'] || "").trim();
       var prod = normalizeProduct(row.product || row['Produto'] || "PEDÁGIO");
       var st = normalizeStatus(row.status || row['Status'] || "Em andamento");
-      var sol = String(row.solicitacao || row['Solicitação'] || "Contestação").trim();
+      var sol = normalizeSolicitacaoV32(prod, row.solicitacao || row['Solicitação'] || "Contestação", row.description || row['Descrição'] || "", row.terceiro || row['Terceiro'] || "");
       var terceiro = String(row.terceiro || row['Terceiro'] || "MoveMais").trim();
       var op = String(row.operator || row['Responsável'] || "Leandro").trim();
       var contact = String(row.contact || row['Contato'] || "").trim();
@@ -574,9 +606,6 @@
 
       var reqPromise;
 
-      // Exclusão permanente compartilhada entre os 3 operadores:
-      // Grava status="Excluído" e isDeleted=true na planilha (sem apagar o tombstone),
-      // garantindo que Mirian, Leandro e Isabelli recebam o bloqueio automaticamente ao carregar/sincronizar.
       if (actionType === "delete") {
         var tombstoneTicket = Object.assign({}, cleanPayloadTicket, {
           status: "Excluído",
@@ -698,7 +727,6 @@
         var activeDuplicateOfDeleted = [];
         if (Array.isArray(resp.data)) {
           var mappedRows = resp.data.map(mapSheetRowToTicket);
-          // 1ª passagem: identifica todos os IDs conhecidos e todos os tombstones ("Excluído") na planilha
           mappedRows.forEach(function(t) {
             if (!t.id) return;
             knownMap[t.id] = true;
@@ -709,7 +737,6 @@
               }
             }
           });
-          // 2ª passagem: consolida linhas ativas usando pickBestSheetTicket para nunca deixar duplicata antiga sobrescrever edição recente
           mappedRows.forEach(function(t) {
             if (!t.id) return;
             if (delList.indexOf(t.id) !== -1 || isDeletedTicket(t, delList)) {
@@ -724,14 +751,12 @@
         if (delChanged) saveDeletedIds(delList);
         saveKnownSheetIds(knownMap);
 
-        // Se havia linha duplicada ativa de um ID já excluído, propaga status="Excluído" para limpar a duplicata na planilha
         activeDuplicateOfDeleted.forEach(function(dupId) {
           if (!inFlightMutations[dupId]) {
             sendMutationToSheet("delete", { id: dupId, status: "Excluído", isDeleted: true }, true);
           }
         });
 
-        // Se existe uma operação pendente não-delete para um ID que ainda não consta na planilha, re-envia como create
         var currentOps = getPendingOps();
         Object.keys(currentOps).forEach(function(opId) {
           var op = currentOps[opId];
@@ -752,13 +777,11 @@
           }
         });
 
-        // A planilha é a fonte oficial compartilhada entre os 3 operadores
         Object.keys(sheetMap).forEach(function(id) {
           if (delList.indexOf(id) !== -1) return;
           mergedMap[id] = sheetMap[id];
         });
 
-        // Aplica apenas as mutações locais ainda não confirmadas na planilha
         Object.keys(activePending).forEach(function(lid) {
           var op = activePending[lid];
           if (op.action === "delete" || delList.indexOf(lid) !== -1) {
@@ -768,7 +791,6 @@
           }
         });
 
-        // Garante remoção absoluta de qualquer ID na lista de excluídos
         delList.forEach(function(did) {
           delete mergedMap[did];
         });
@@ -841,5 +863,3 @@
         syncFromGoogleSheets(false);
       }
     }, 8000);
-
-    // =========================================================================

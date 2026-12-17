@@ -371,7 +371,7 @@
       var box = document.getElementById('kpiOverdueBox');
       if (box) box.classList.remove('active-kpi');
       syncMonthFilterDropdown();
-      if (document.getElementById('filterMonthSelect')) document.getElementById('filterMonthSelect').value = getCurrentMonthKey();
+      var curMKey = getCurrentMonthKey(); var fms = document.getElementById('filterMonthSelect'); if (fms) { fms.value = curMKey; }
       if (document.getElementById('filterAgentSelect')) document.getElementById('filterAgentSelect').value = '';
       if (document.getElementById('filterProductSelect')) document.getElementById('filterProductSelect').value = '';
       if (document.getElementById('filterServiceSelect')) document.getElementById('filterServiceSelect').value = '';
@@ -631,19 +631,19 @@
           var slaText = r.durationDays !== null ? r.durationDays + 'd' : '-';
 
           var tdDate = document.createElement('td');
-          tdDate.style.cssText = 'font-family:monospace; font-weight:700; color:#E2E8F0;';
+          tdDate.style.cssText = 'font-family:var(--font-mono); font-weight:700; color:var(--text-main);';
           tdDate.textContent = monthVal ? displayStart : r.mes;
 
           var tdEnd = document.createElement('td');
-          tdEnd.style.cssText = 'font-family:monospace; color:#A7F3D0;';
+          tdEnd.style.cssText = 'font-family:var(--font-mono); color:var(--tp-green);';
           tdEnd.textContent = displayEnd;
 
           var tdClient = document.createElement('td');
-          tdClient.style.cssText = 'font-weight:800; color:#fff;';
+          tdClient.style.cssText = 'font-weight:800; color:var(--text-main);';
           tdClient.textContent = r.client || '-';
 
           var tdSol = document.createElement('td');
-          tdSol.style.cssText = 'font-weight:800; color:var(--text-main);';
+          tdSol.style.cssText = 'font-weight:700; color:var(--text-main);';
           tdSol.textContent = getDisplaySolicitation(r);
 
           var tdTerc = document.createElement('td');
@@ -654,13 +654,13 @@
           tdProd.innerHTML = '<span class="sla-product-muted">' + escapeHtml(prodStr) + '</span>';
 
           var tdSla = document.createElement('td');
-          tdSla.innerHTML = '<span style="font-size:11px; font-weight:800; color:var(--tp-green); background:rgba(0,214,89,0.14); padding:2px 7px; border-radius:4px;">✓ ' + escapeHtml(slaText) + '</span>';
+          tdSla.innerHTML = '<span style="font-family:var(--font-mono); font-size:11px; font-weight:800; color:var(--tp-green); background:var(--tp-green-subtle); padding:2px 7px; border-radius:4px;">✓ ' + escapeHtml(slaText) + '</span>';
 
           var historical = allTickets.filter(function(x) { return x.status === 'Concluído' && getDisplaySolicitation(x) === getDisplaySolicitation(r) && getTicketThird(x) === getTicketThird(r) && x.durationDays !== null && x.durationDays !== undefined && x.durationDays !== ''; }).map(function(x) { return Number(x.durationDays); }).filter(function(v) { return isFinite(v) && v >= 0; });
           var historicalAvg = historical.length ? historical.reduce(function(a,b) { return a+b; }, 0) / historical.length : null;
           var official = getFixedPartnerSla(r.product, r.solicitacao);
-          var tdHistorical = document.createElement('td'); tdHistorical.textContent = historicalAvg === null ? '—' : historicalAvg.toFixed(1).replace('.', ',') + ' dias';
-          var tdOfficial = document.createElement('td'); tdOfficial.innerHTML = official ? '<strong>' + official + ' dias ' + (r.solicitacao === 'Cobrança fora da TAG' ? 'úteis' : 'corridos') + '</strong>' : '<span style="color: var(--text-muted); font-size: 11px;">Sem prazo</span>';
+          var tdHistorical = document.createElement('td'); tdHistorical.style.fontFamily = 'var(--font-mono)'; tdHistorical.textContent = historicalAvg === null ? '—' : historicalAvg.toFixed(1).replace('.', ',') + ' dias';
+          var tdOfficial = document.createElement('td'); tdOfficial.innerHTML = official ? '<strong style="font-family:var(--font-mono);">' + official + ' dias ' + (r.solicitacao === 'Cobrança fora da TAG' ? 'úteis' : 'corridos') + '</strong>' : '<span style="color: var(--text-muted); font-size: 11px;">Sem prazo</span>';
 
           var tdOp = document.createElement('td');
           tdOp.style.cssText = 'color:var(--text-muted); font-weight:600;';
@@ -817,9 +817,28 @@
 
     function buildCustomerOpeningMessage(ticket) {
       var client = String(ticket.client || 'cliente').trim();
-      var plateMatch = String(ticket.description || '').match(/placa\\s*[:=-]?\\s*([A-Z0-9-]{6,8})/i);
+      var sol = getDisplaySolicitation(ticket);
+      var third = getTicketThird(ticket);
+      var plateMatch = String(ticket.description || '').match(/placa\s*[:=-]?\s*([A-Z0-9-]{6,8})/i);
       var plate = plateMatch ? plateMatch[1].toUpperCase() : '[PLACA]';
-      return 'Olá, ' + client + '!\\n\\nSua solicitação já foi encaminhada à Move Mais. Solicitamos a inclusão na TAG das passagens que permanecem em aberto, vinculadas à placa ' + plate + '.\\n\\nO prazo de retorno informado pelo parceiro é de até 10 dias úteis. Assim que recebermos uma atualização, entraremos em contato diretamente por este canal.\\n\\nAgradecemos pela compreensão e permanecemos à disposição!';
+
+      if (sol === 'Cobrança fora da TAG') {
+        return 'Olá, ' + client + '!\n\nSua solicitação foi encaminhada à MoveMais para inclusão na TAG das passagens em aberto (placa ' + plate + '). O prazo oficial do parceiro é de até 10 dias úteis.\n\nAssim que houver atualização, retornaremos por este canal.';
+      }
+      if (sol === 'Contestação') {
+        return 'Olá, ' + client + '!\n\nRegistramos sua contestação junto à MoveMais. O prazo oficial de análise do parceiro é de até 30 dias corridos. Manteremos você atualizado assim que recebermos o parecer.';
+      }
+      if (sol === 'Isenção') {
+        var ret = ticket.returnDate && ticket.returnDate !== 'A definir' ? ticket.returnDate : '[DATA DE EMISSÃO]';
+        return 'Olá, ' + client + '!\n\nSua solicitação de isenção foi registrada e programada junto ao setor Financeiro para aplicação na emissão do título (prevista para ' + ret + '). Assim que o título for processado, confirmaremos por aqui.';
+      }
+      if (sol === 'Rastreamento cartão') {
+        return 'Olá, ' + client + '!\n\nSolicitamos ao setor de Cadastro o rastreamento do seu cartão. Assim que recebermos o código de postagem/previsão de entrega, compartilharemos com você.';
+      }
+      if (sol === 'Rastreamento TAG') {
+        return 'Olá, ' + client + '!\n\nSolicitamos ao setor Control a verificação e rastreamento da sua TAG. Retornaremos assim que obtivermos o posicionamento.';
+      }
+      return 'Olá, ' + client + '!\n\nSua solicitação de "' + sol + '" foi direcionada ao setor responsável (' + third + '). Estamos acompanhando o andamento e retornaremos assim que houver uma atualização.';
     }
 
     function copyCustomerOpeningMessage() {
@@ -870,7 +889,7 @@
         if (customerMessageBox && customerMessageText) {
           var isTagChargePilot = normalizeProduct(ticket.product) === 'PEDÁGIO' && ticket.solicitacao === 'Cobrança fora da TAG';
           customerMessageText.innerText = buildCustomerOpeningMessage(ticket);
-          customerMessageBox.style.display = ticket.status === 'Em andamento' && isTagChargePilot ? 'block' : 'none';
+          customerMessageBox.style.display = ticket.status === 'Em andamento' ? 'block' : 'none';
         }
 
         var phoneDisplay = document.getElementById('drawerPhoneDisplay');
@@ -1022,38 +1041,28 @@
       if (prod === 'PEDÁGIO') {
         options = [
           { v: 'Contestação', l: 'Contestação' },
-          { v: 'Integração API', l: 'Integração API' },
-          { v: 'Exceção VPO', l: 'Exceção VPO' },
-          { v: 'Chamado T.I', l: 'Chamado T.I' },
-          { v: 'Liberação/correção de tela', l: 'Liberação/correção de tela' },
-          { v: 'Rastreamento TAG', l: 'Rastreamento TAG' },
-          { v: 'E-mail em supressão', l: 'E-mail em supressão' },
-          { v: 'Alterar status da TAG', l: 'Alterar status da TAG' },
           { v: 'Erro de integração', l: 'Erro de integração' },
+          { v: 'Exceção VPO', l: 'Exceção VPO' },
+          { v: 'Correção/Liberação de tela', l: 'Correção/Liberação de tela' },
+          { v: 'Rastreamento TAG', l: 'Rastreamento TAG' },
+          { v: 'E-mail/IP em supressão', l: 'E-mail/IP em supressão' },
           { v: 'Isenção', l: 'Isenção' },
-          { v: 'Correção de nota', l: 'Correção de nota' },
-          { v: 'Logistica', l: 'Logística' },
           { v: 'Cancelamento', l: 'Cancelamento' },
-          { v: 'Cobrança fora da TAG', l: 'Cobrança fora da TAG' }
+          { v: 'Cobrança fora da TAG', l: 'Cobrança fora da TAG' },
+          { v: 'Alterar status da TAG', l: 'Alterar status da TAG' }
         ];
       } else if (prod === 'MANUTENÇÃO') {
         options = [
           { v: 'Layout XML', l: 'Layout XML' },
-          { v: 'Liberação/correção de tela', l: 'Liberação/correção de tela' },
-          { v: 'Correção de nota', l: 'Correção de nota' },
-          { v: 'E-mail em supressão', l: 'E-mail em supressão' },
-          { v: 'Erro de integração', l: 'Erro de integração' },
-          { v: 'Outros', l: 'Outros' }
+          { v: 'Correção/Liberação de tela', l: 'Correção/Liberação de tela' },
+          { v: 'E-mail/IP em supressão', l: 'E-mail/IP em supressão' }
         ];
       } else {
         options = [
-          { v: 'Rastreamento de cartão', l: 'Rastreamento de cartão' },
-          { v: 'Chamado T.I', l: 'Chamado T.I' },
-          { v: 'Liberação/correção de tela', l: 'Liberação/correção de tela' },
-          { v: 'E-mail em supressão', l: 'E-mail em supressão' },
-          { v: 'Erro de integração', l: 'Erro de integração' },
-          { v: 'Isenção', l: 'Isenção' },
-          { v: 'Correção de nota', l: 'Correção de nota' }
+          { v: 'Rastreamento cartão', l: 'Rastreamento cartão' },
+          { v: 'Correção/Liberação de tela', l: 'Correção/Liberação de tela' },
+          { v: 'E-mail/IP em supressão', l: 'E-mail/IP em supressão' },
+          { v: 'Erro de integração', l: 'Erro de integração' }
         ];
       }
       if (selectedValue && !options.some(function(o) { return o.v === selectedValue; })) {
@@ -1139,7 +1148,7 @@
         descLabel.style.color = '#F59E0B';
       } else {
         descLabel.innerText = 'Informações Complementares / Pareceres';
-        descLabel.style.color = '#E2E8F0';
+        descLabel.style.color = 'var(--text-secondary)';
       }
 
       if (bitrixRequiredSols.indexOf(sol) !== -1) terceiroSel.value = 'T.I';
@@ -1367,7 +1376,6 @@
       var officialDue = getOfficialDeadline(ticket);
       var restoredReturn = officialDue || formatOnlyDateBR(ticket.returnDate) || 'A definir';
 
-      // Mantém startDate original intacto para dar continuidade exata ao SLA
       var revertedTicket = Object.assign({}, ticket, {
         status: "Em andamento",
         endDate: "",
@@ -1472,6 +1480,22 @@
       if (!e || e.target.id === 'modalOverlay') {
         document.getElementById('modalOverlay').style.display = 'none';
       }
+    }
+
+    
+    function onModalManutIsDafChange() {
+      var isDaf = document.getElementById('modalManutIsDafSelect') ? document.getElementById('modalManutIsDafSelect').value : '';
+      var tipoGroup = document.getElementById('modalManutTipoGroup');
+      var tipoSel = document.getElementById('modalManutTipoSelect');
+      var dafGroup = document.getElementById('modalDafGroup');
+      if (isDaf === 'SIM') {
+        if (tipoGroup) tipoGroup.style.display = 'block';
+      } else {
+        if (tipoGroup) tipoGroup.style.display = 'none';
+        if (tipoSel) tipoSel.value = '';
+        if (dafGroup) dafGroup.style.display = 'none';
+      }
+      onModalManutTipoChange();
     }
 
     function onModalManutTipoChange() {
@@ -1586,12 +1610,13 @@
 
     function getResponsibleSector(product, service) {
       var p = normalizeProduct(product);
-      if (service === 'Isenção' || service === 'Correção de nota') return 'Financeiro';
-      if (['Chamado T.I', 'Layout XML', 'Liberação de tela', 'Liberação/correção de tela', 'E-mail em supressão', 'Alterar status da TAG', 'Erro de integração'].indexOf(service) !== -1) return 'T.I';
+      if (service === 'Isenção') return 'Financeiro';
+      if (['Layout XML', 'Correção/Liberação de tela', 'E-mail/IP em supressão', 'Alterar status da TAG'].indexOf(service) !== -1) return 'T.I';
       if (p === 'PEDÁGIO' && service === 'Rastreamento TAG') return 'Control';
-      if (p === 'PEDÁGIO' && ['Cancelamento', 'Cobrança fora da TAG', 'Contestação', 'Integração API', 'Exceção VPO'].indexOf(service) !== -1) return 'MoveMais';
-      if (service === 'Logistica' || service === 'Rastreamento cartão' || service === 'Rastreamento de cartão') return 'Cadastro';
-      if (p === 'MANUTENÇÃO' && service === 'Outros') return 'Outros';
+      if (p === 'PEDÁGIO' && ['Cancelamento', 'Cobrança fora da TAG', 'Contestação', 'Exceção VPO'].indexOf(service) !== -1) return 'MoveMais';
+      if (p === 'PEDÁGIO' && service === 'Erro de integração') return ''; // Permite escolher entre MoveMais e T.I
+      if (p === 'ABASTECIMENTO' && service === 'Erro de integração') return 'T.I';
+      if (service === 'Rastreamento cartão') return 'Cadastro';
       return '';
     }
 
@@ -1634,7 +1659,7 @@
         descLabel.style.color = '#F59E0B';
       } else {
         descLabel.innerText = 'Informações Complementares / Ocorrência no IP';
-        descLabel.style.color = '#E2E8F0';
+        descLabel.style.color = 'var(--text-secondary)';
       }
 
       if (bitrixRequiredSols.indexOf(serv) !== -1) terceiroSel.value = 'T.I';
@@ -1648,7 +1673,7 @@
       returnInput.required = !!fixedDays || isManualExemption;
       returnInput.readOnly = !!fixedDays;
       returnInput.disabled = false;
-      calcButton.style.display = fixedDays ? 'none' : 'none';
+      calcButton.style.display = 'none';
       returnLabel.innerText = fixedDays ? 'Data de retorno (prazo fixo do parceiro) *' :
         (isManualExemption ? 'Retorno agendado ao Financeiro *' : 'Data para Retorno ao Cliente (opcional)');
 
@@ -1670,7 +1695,6 @@
     }
 
     function calculateModalReturnDate() {
-      // O cálculo automático é restrito aos prazos oficiais da Move Mais.
       onModalServiceChange();
     }
 
@@ -1720,7 +1744,7 @@
         showToast('Informe a data obrigatória de retorno desta solicitação.', true);
         return;
       }
-      if (fixedSlaDays) rawReturn = formatDateInput(addCalendarDays(now, fixedSlaDays));
+      if (fixedSlaDays) rawReturn = formatDateInput(serv === 'Cobrança fora da TAG' ? addBusinessDays(now, fixedSlaDays) : addCalendarDays(now, fixedSlaDays));
       var formattedReturn = formatOnlyDateBR(rawReturn) || 'A definir';
       var uniqueId = "REC-" + String(Date.now()).slice(-6) + "-" + Math.floor(100 + Math.random() * 900);
 
@@ -1758,50 +1782,8 @@
     }
 
     // =========================================================================
-    // RELATÓRIO DE SLA ("B.I ANTIGO" COM CATEGORIAS E DEGRADÊ SEMAFÓRICO)
+    // VISÃO GERENCIAL & PROJEÇÃO
     // =========================================================================
-    function getBiCategory(t) {
-      var p = normalizeProduct(t.product);
-      var s = String(t.solicitacao || '').trim();
-      if (s === 'Isenção') return 'Isenção';
-      if (p === 'PEDÁGIO') {
-        if (s === 'Cancelamento') return 'Pedágio MoveMais - Cancelamento';
-        if (s === 'Contestação') return 'Pedágio MoveMais - Contestação';
-        if (s === 'Chamado T.I') return 'Pedágio - Chamado T.I';
-        if (s === 'Cobrança fora da TAG') return 'Pedágio MoveMais - Cobrança fora da TAG';
-        if (s === 'Integração API') return 'Pedágio MoveMais - Integração API';
-        if (s === 'Exceção VPO') return 'Pedágio - Exceção VPO';
-        return 'Pedágio - ' + s;
-      }
-      if (p === 'MANUTENÇÃO') {
-        if (s === 'Chamado T.I' || s === 'Layout XML') return 'Manutenção - Layout XML';
-        if (s === 'Outros') return 'Manutenção - Outros';
-        return 'Manutenção - ' + s;
-      }
-      if (p === 'ABASTECIMENTO') {
-        if (s === 'Logistica') return 'Abastecimento - Logística';
-        if (s === 'Chamado T.I') return 'Abastecimento - Chamado T.I';
-        return 'Abastecimento - ' + s;
-      }
-      return p + ' - ' + s;
-    }
-
-    function getMatrixDefinitions() {
-      return [
-        { name: 'Pedágio - Isenção', third: 'Financeiro', products: ['PEDÁGIO', 'ABASTECIMENTO'], service: 'Isenção' },
-        { name: 'Pedágio MoveMais - Cancelamento', third: 'MoveMais', products: ['PEDÁGIO'], service: 'Cancelamento' },
-        { name: 'Pedágio MoveMais - Cobrança fora da TAG', third: 'MoveMais', products: ['PEDÁGIO'], service: 'Cobrança fora da TAG', partnerDays: 10 },
-        { name: 'Pedágio MoveMais - Contestação', third: 'MoveMais', products: ['PEDÁGIO'], service: 'Contestação', partnerDays: 30 },
-        { name: 'Pedágio - Chamado T.I', third: 'T.I', products: ['PEDÁGIO'], service: 'Chamado T.I' },
-        { name: 'Pedágio MoveMais - Exceção VPO', third: 'MoveMais', products: ['PEDÁGIO'], service: 'Exceção VPO' },
-        { name: 'Abastecimento - Logística', third: 'Cadastro', products: ['ABASTECIMENTO'], service: 'Logistica' },
-        { name: 'Abastecimento - Chamado T.I', third: 'T.I', products: ['ABASTECIMENTO'], service: 'Chamado T.I' },
-        { name: 'Manutenção - Layout XML', third: 'T.I', products: ['MANUTENÇÃO'], service: 'Layout XML' },
-        { name: 'Manutenção - Outros', third: 'Outros', products: ['MANUTENÇÃO'], service: 'Outros' }
-      ];
-    }
-
-
     var biFilterProduct = '';
     var biFilterThird = '';
     var biFilterPartnerType = '';
@@ -1841,7 +1823,7 @@
     }
     function formatBiDays(value) { return value === null || !isFinite(value) ? '—' : value.toFixed(1).replace('.', ',') + ' dias'; }
     function biAverage(items) {
-      var vals=items.filter(function(t){return t.durationDays!==null && t.durationDays!==undefined && t.durationDays!=='';}).map(function(t){return Number(t.durationDays);}).filter(function(v){return isFinite(v) && v >= 0;});
+      var vals=items.filter(function(t){return t.solicitacao !== 'Isenção' && t.durationDays!==null && t.durationDays!==undefined && t.durationDays!=='';}).map(function(t){return Number(t.durationDays);}).filter(function(v){return isFinite(v) && v >= 0;});
       return vals.length ? vals.reduce(function(a,b){return a+b;},0)/vals.length : null;
     }
     function biOfficialDays(product, service) {
@@ -1869,7 +1851,6 @@
       if (el) el.value = biFilterPartnerType;
       renderSlaReport();
     }
-    function selectBiProduct(name) { biFilterProduct = name; var el = document.getElementById('biFilterProduct'); if (el) el.value = name; renderSlaReport(); }
     function exportProjectionCSV() {
       var open = allTickets.filter(function(t) { return t.status === 'Em andamento'; });
       if (open.length === 0) {
@@ -2053,4 +2034,3 @@
       var microBody=document.getElementById('biSolicitationBody');if(microBody)microBody.innerHTML=micro.length?micro.map(function(r){return '<tr><td><span class="bi-partner-tag">'+escapeHtml(r.third)+'</span></td><td><strong>'+escapeHtml(r.service)+'</strong></td><td><span class="sla-product-muted">'+escapeHtml(r.product)+'</span></td><td><strong>'+r.count+'</strong></td><td class="td-sla-medio">'+formatBiDays(r.avg)+'</td><td class="td-sla-oficial">'+(r.official?r.official+' dias '+(r.service.indexOf('fora da TAG') !== -1 ? 'úteis' : 'corridos'):'<span class="bi-no-sla">Não definido</span>')+'</td></tr>';}).join(''):'<tr><td colspan="6">Sem solicitações concluídas para os filtros selecionados.</td></tr>';
       var microCount=document.getElementById('biSolicitationCount');if(microCount)microCount.textContent=micro.length+' combinações de parceiro e solicitação';
     }
-

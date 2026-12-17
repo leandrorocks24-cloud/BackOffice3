@@ -1,91 +1,37 @@
-# TruckPag BackOffice — atualização de regras de SLA e UX
+# TruckPag BackOffice — Atualização V32 (Régua de Classificação, SLA Isenção & Design Projeção)
 
-Esta versão foi preparada a partir do ZIP `BackOffice3-refatoracao` enviado nesta conversa. A alteração é de front-end; o Google Apps Script não foi modificado.
+Esta versão (**V32**) foi construída sobre a base unificada **V31** (que já integra o Design System **UI/UX Pro Max** e todas as regras da **V30**), aplicando as novas regras operacionais e melhorias de experiência solicitadas.
 
-## Regras de prazo
+## O que mudou na V32
 
-- **Pedágio / Cobrança fora da TAG:** prazo fixo de 10 dias corridos, calculado automaticamente a partir da abertura e não editável.
-- **Pedágio / Contestação:** prazo fixo de 30 dias corridos, calculado automaticamente a partir da abertura e não editável.
-- **Pedágio e Abastecimento / Isenção:** data de retorno obrigatória, informada manualmente pelo operador.
-- **Pedágio / Integração API:** link do e-mail obrigatório; data de retorno opcional.
-- **Demais solicitações:** data de retorno opcional, sem estimativa automática baseada em média histórica.
+### 1. Nova Régua de Classificação & Migração Automática
+Todas as demandas existentes (em aberto e finalizadas) e novos cadastros seguem automaticamente a nova régua:
+- **Pedágio:** Contestação (MoveMais), Erro de integração (MoveMais ou T.I), Exceção VPO (MoveMais), Correção/Liberação de tela (T.I), Rastreamento TAG (Control), E-mail/IP em supressão (T.I), Isenção (Financeiro), Cancelamento (MoveMais), Cobrança fora da TAG (MoveMais), Alterar status da TAG (T.I).
+- **Manutenção:** Layout XML (T.I), Correção/Liberação de tela (T.I), E-mail/IP em supressão (T.I).
+- **Abastecimento:** Rastreamento cartão (Cadastro), Correção/Liberação de tela (T.I), E-mail/IP em supressão (T.I), Erro de integração (T.I).
 
-## SLA e acompanhamento
+**Migrações aplicadas em `core.js` e `config.js`:**
+- `E-mail em supressão` → **`E-mail/IP em supressão`**
+- `Liberação de tela` / `Liberação/correção de tela` → **`Correção/Liberação de tela`**
+- `Integração API` + `Erro de integração` → unificados em **`Erro de integração`** (com seletor de terceiro entre **MoveMais** e **T.I** quando Pedágio).
+- `Logistica` / `Rastreamento de cartão` → **`Rastreamento cartão`** (Cadastro).
+- `Chamado T.I` removido e remapeado inteligentemente pelo conteúdo/produto (ex.: XML → `Layout XML`, tela/acesso → `Correção/Liberação de tela`, supressão → `E-mail/IP em supressão`, demais → `Erro de integração`).
+- Categorias excluídas (`Correção de nota`, `Outros`, etc.) remapeadas para o equivalente mais adequado.
 
-- O SLA médio real é recalculado a partir das demandas finalizadas.
-- A fila principal não exibe média histórica nem indicador de risco para solicitações sem SLA oficial. Para Contestação e Cobrança fora da TAG, mostra o prazo oficial calculado desde a abertura.
-- O menu lateral exibe o SLA médio histórico como referência, sem tratá-lo como prazo oficial, além do prazo fixo do parceiro quando aplicável. Isenção utiliza o histórico consolidado de Pedágio e Abastecimento.
-- O Relatório Gerencial apresenta o SLA médio real e, para Contestação e Cobrança fora da TAG, também o prazo definido pelo parceiro.
-- A fila permite ordenar as demandas abertas da mais antiga para a mais recente e vice-versa.
-- O acompanhamento do relatório é organizado por produto e, em seguida, por solicitação.
+### 2. Formulário: Título do E-mail, Observação Obrigatória & Fluxo Manutenção DAF
+- O campo **Link do E-mail** foi substituído por **Título do E-mail (Obrigatório)** (`text`, não exige URL).
+- O campo **Observação / Relato IP** agora é **obrigatório** tanto na criação quanto na edição.
+- Para **Manutenção**, há a pergunta **Produto é DAF?**:
+  - **Não:** Gestão de Manutenção (Casa DAF e Município não obrigatórios).
+  - **Sim (Gestão de Manutenção DAF):** pergunta **É Estabelecimento?** → se **Sim**, exige **Casa DAF** e **Município**; se **Não**, não obrigatório.
 
-## Mensagem ao cliente
+### 3. Regra Especial de Isenção (Financeiro) no SLA
+- Na **Isenção**, a data informada é a **Data de Emissão do Título**.
+- O SLA real do Financeiro **não é distorcido** pelo tempo de espera até a emissão do título: em Registros e Visão (B.I.), a Isenção é sinalizada como *Agendado (Título)* e excluída da média geral de SLA operacional dos demais atendimentos.
 
-A mensagem padronizada fica disponível somente no piloto de **Pedágio / Cobrança fora da TAG**. É gerada para revisão e cópia; não é enviada automaticamente. A placa é preenchida a partir da descrição, quando identificável; caso contrário, o texto apresenta `[PLACA]` para conferência manual.
-
-## Como aplicar e validar
-
-1. Faça backup da pasta/repositório atual.
-2. Copie os arquivos desta pasta para o repositório local `BackOffice3`, estando no branch `refatoracao`.
-3. Abra `index.html` com Live Server.
-4. Teste cadastro, edição, finalização, prazos fixos, Isenção manual, Integração API, ordenação, relatório gerencial, histórico, CSV e sincronização com planilha (preferencialmente em ambiente de teste).
-5. Confira o Console e a aba Network do navegador.
-6. Só depois dos testes, faça commit/push e abra Pull Request para `main`.
-
-## Observações técnicas
-
-- Os arquivos JavaScript passaram pela verificação sintática do Node.js.
-- A integridade do ZIP foi verificada.
-- Não foi executado teste completo de navegador nem teste real de sincronização com o Google Sheets.
-- O Google Apps Script não foi alterado nem auditado.
-
-
-## Regras de acompanhamento e matriz de responsáveis
-
-- Os cards em aberto exibem prazo e sinalização de SLA somente para solicitações com prazo oficial definido: Pedágio / Cobrança fora da TAG (10 dias corridos) e Pedágio / Contestação (30 dias corridos), contados da abertura.
-- Solicitações sem SLA oficial não recebem alerta de atraso baseado em média histórica. Quando houver histórico, o menu lateral apresenta o SLA médio como referência, deixando explícito que não é prazo oficial.
-- A fila possui alternância de ordenação entre demandas mais antigas e mais recentes. Os filtros principais ficam visíveis e os filtros complementares ficam agrupados em “Mais filtros”.
-- A matriz gerencial consolida Isenção de Pedágio e Abastecimento em uma única linha e utiliza os responsáveis padronizados: Financeiro, MoveMais, T.I, Cadastro ou Outros, conforme a solicitação.
-- Manutenção / Outros é a categoria coringa e sempre direciona o terceiro responsável para Outros.
-
-
-## Melhorias desta versão (16/11/2026)
-
-- Cards da fila redesenhados com hierarquia visual: cliente, solicitação, responsável, data de abertura, tempo em aberto e prazo oficial (quando houver). Solicitações sem SLA oficial exibem explicitamente “Não definido”, sem semáforo de atraso.
-- Menu lateral reorganizado no acompanhamento, com data de abertura, tempo em aberto e prazo oficial em linhas identificadas.
-- Relatório com alternância entre visão macro, visão por solicitação, histórico mensal e projeção indicativa de carga da fila. A projeção usa volume em aberto × média histórica e não é SLA oficial.
-- Nova solicitação Pedágio / Exceção VPO: terceiro responsável MoveMais preenchido automaticamente; link do e-mail obrigatório; sem SLA definido e sem data de retorno obrigatória.
-- Botão “Backup de Dados” exporta demandas, IDs excluídos e operações pendentes em JSON. Recomenda-se gerar backup antes de publicar e antes de alterações estruturais.
-
-## Integridade e uso por três pessoas
-
-A persistência atual continua usando Google Sheets como base remota, com cache local, tombstones e fila local de operações pendentes. O botão de backup é uma proteção adicional, não substitui a planilha nem constitui sincronização transacional. O Apps Script não foi auditado nesta alteração; antes de produção com três operadores simultâneos, validar concorrência de edição, geração de IDs, exclusões, reenvio de operações pendentes e conflitos de atualização no backend. Não limpar o armazenamento local nem substituir a planilha durante a publicação.
-
-
-## Atualizações desta versão
-- Navegação separada em Fila Operacional (somente abertas), Registros (finalizadas) e B.I.
-- Ações de operador, exportação e nova demanda visíveis somente na Fila Operacional.
-- Isenções exigem data de retorno ao Financeiro, exibida nos cards em aberto; orientar agendamento um dia antes do fechamento do cliente.
-- Manutenção: solicitação Layout XML, com terceiro responsável T.I. (o antigo Chamado T.I passa a ser exibido como Layout XML na seleção e na análise gerencial).
-- B.I. com navegação hierárquica Produto > Terceiro > Solicitação e gráfico mensal de SLA médio.
-- Campos de data com calendário em tema claro.
-
-## Revisão de experiência gerencial (Visão)
-- A tela B.I foi consolidada em uma única página chamada **Visão**.
-- Indicadores executivos por produto: volume concluído e SLA médio.
-- Comparativo por parceiro: volume concluído e SLA médio.
-- Detalhamento por solicitação: volume, SLA médio e SLA oficial quando houver regra formal (Pedágio/Contestação: 30 dias; Pedágio/Cobrança fora da TAG: 10 dias).
-- A seção de fila atual apresenta volume em aberto por parceiro e por solicitação; não estima prazo de conclusão.
-- Filtros de período, produto e parceiro atualizam a visão de demandas concluídas.
-- Registros finalizados possuem filtros próprios por texto, produto, solicitação, terceiro, operador e intervalo de conclusão.
-- Backup e exportação CSV foram movidos para o menu lateral; a barra superior mantém operador, sincronização e nova demanda.
-
-
-## Atualização da Visão e prazos
-
-- A área **Visão** apresenta resultados por produto, parceiro e solicitação.
-- A **Projeção da fila** fica em uma área própria do menu lateral e apresenta somente o volume em aberto por parceiro e solicitação.
-- Pedágio / Cobrança fora da TAG possui prazo oficial de **10 dias úteis**. O cálculo da data final desconsidera sábados, domingos e feriados nacionais (incluindo a Sexta-feira Santa); feriados estaduais e municipais não são contemplados.
-- A área Registros apresenta SLA final, SLA médio histórico da mesma solicitação e SLA oficial quando aplicável.
-- O tema claro/escuro pode ser alternado pelo ícone ao lado do operador e a escolha fica salva neste navegador.
-- Retornos manuais de Isenção são contabilizados como dentro do prazo até o fim do dia agendado.
+### 4. Design System Unificado no Estilo da Tela "Projeção"
+- Todas as abas (**Fila**, **Registros**, **Visão** e **Projeção**) agora compartilham o mesmo visual minimalista, bordas limpas e cabeçalhos com faixa superior sutil e badge de contagem.
+- **Limpar filtro na Fila:** sempre retorna ao **mês vigente** dinâmico (corrigido o bug que fixava mês 11).
+- **Cards em aberto:** a faixa de **Prazo Oficial** ou **Retorno Financeiro (Emissão do Título)** agora ocupa toda a largura do card (retângulo contínuo de ponta a ponta abaixo de *Aberto em* / *Em aberto*).
+- **Drawer lateral limpo:** removidas informações duplicadas e reorganizada a hierarquia em blocos claros (Ações rápidas, Mensagem padronizada ao cliente, Dados principais, SLA e Acompanhamento).
+- **Piloto de Mensagem Padronizada:** disponível para **todos os tipos de solicitação** (com botão de cópia rápida).

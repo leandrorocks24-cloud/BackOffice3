@@ -7,654 +7,38 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>TruckPag Backoffice • Central Operacional & B.I. de SLA</title>
-  <link rel="stylesheet" href="css/styles.css?v=30">
-  <style id="tpChristmasInlineStyles">
-/* ==========================================================================
-   V29: PADRONIZAÇÃO DOS CARDS, TEMAS NO MENU LATERAL, ÁRVORE DE NATAL & ENFEITES
-   ========================================================================== */
-
-/* 1) Padronização da escala dos cards em aberto (com ou sem prazo oficial) */
-.progress-card.card-readable {
-  padding: 10px 12px !important;
-  gap: 6px !important;
-}
-.progress-card.card-readable .card-client-title {
-  font-size: 13px !important;
-  line-height: 1.25 !important;
-}
-.progress-card.card-readable .card-readable-service {
-  padding: 5px 0 6px !important;
-  font-size: 11.5px !important;
-}
-.progress-card.card-readable .card-metrics-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 6px !important;
-  padding-top: 0 !important;
-}
-.progress-card.card-readable .card-metric {
-  padding: 5px 8px !important;
-  gap: 2px !important;
-}
-.progress-card.card-readable .card-metric-label {
-  font-size: 9px !important;
-}
-.progress-card.card-readable .card-metric-value {
-  font-size: 11.5px !important;
-}
-.progress-card.card-readable .card-elapsed-value {
-  font-size: 12.5px !important;
-}
-.card-official-strip {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 5px 8px;
-  border-radius: 6px;
-  background: rgba(148, 163, 184, 0.06);
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  font-size: 10.5px;
-  line-height: 1.2;
-}
-.card-official-label {
-  color: var(--text-muted);
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.card-official-label strong {
-  color: var(--text-main);
-  font-weight: 800;
-}
-.card-official-strip .card-deadline-state {
-  font-size: 10px;
-  font-weight: 800;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.card-official-strip.card-finance-return {
-  border-color: rgba(56, 189, 248, 0.32);
-}
-.card-no-official-note {
-  grid-column: 1 / -1;
-  padding: 5px 8px !important;
-  border-top: 1px solid rgba(148, 163, 184, 0.14) !important;
-  font-size: 10.5px !important;
-  line-height: 1.2 !important;
-}
-body.theme-light .card-official-strip {
-  background: #f1f5f9;
-  border-color: #e2e8f0;
-}
-body.theme-light .card-official-label strong {
-  color: #1e293b !important;
-}
-
-/* 2) Botões de Tema no Menu Lateral & Árvore de Natal Minimalista */
-.sidebar-tool-btn.xmas-sidebar-btn.active-xmas {
-  background: rgba(220, 38, 38, 0.18) !important;
-  border-color: rgba(248, 113, 113, 0.45) !important;
-  color: #fca5a5 !important;
-}
-body.theme-light:not(.theme-christmas) .sidebar-tool-btn.xmas-sidebar-btn.active-xmas {
-  background: #fef2f2 !important;
-  border-color: #fecaca !important;
-  color: #dc2626 !important;
-}
-
-.sidebar-xmas-tree-card {
-  display: none;
-  align-items: center;
-  gap: 10px;
-  margin: 14px 2px 6px;
-  padding: 10px 10px;
-  border-radius: 10px;
-  background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(220, 38, 38, 0.08));
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease;
-  overflow: hidden;
-}
-.sidebar-xmas-tree-card:hover {
-  transform: translateY(-1px);
-  border-color: rgba(253, 230, 138, 0.45);
-}
-body.theme-christmas .sidebar-xmas-tree-card {
-  display: flex !important;
-}
-body.sidebar-collapsed .sidebar-xmas-tree-card {
-  justify-content: center;
-  padding: 8px 4px;
-}
-body.sidebar-collapsed .xmas-tree-caption {
-  display: none;
-}
-.xmas-tree-svg {
-  flex-shrink: 0;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
-}
-.xmas-tree-svg .tree-tier {
-  fill: #15803d;
-}
-.xmas-tree-svg .tier-1 {
-  fill: #22c55e;
-}
-.xmas-tree-svg .tier-2 {
-  fill: #16a34a;
-}
-.xmas-tree-svg .tier-3 {
-  fill: #15803d;
-}
-.xmas-tree-svg .tree-trunk {
-  fill: #92400e;
-}
-.xmas-tree-svg .tree-star {
-  fill: #fbbf24;
-  animation: tpStarPulse 2.4s ease-in-out infinite;
-}
-.xmas-tree-svg .o-red {
-  fill: #ef4444;
-  animation: tpFairyTwinkle 2.1s ease-in-out infinite;
-}
-.xmas-tree-svg .o-gold {
-  fill: #fbbf24;
-  animation: tpFairyTwinkle 2.5s ease-in-out infinite 0.5s;
-}
-.xmas-tree-svg .o-white {
-  fill: #ffffff;
-  animation: tpFairyTwinkle 1.9s ease-in-out infinite 1s;
-}
-@keyframes tpStarPulse {
-  0%, 100% { opacity: 0.78; transform: scale(0.96); transform-origin: 32px 11px; }
-  50% { opacity: 1; transform: scale(1.08); transform-origin: 32px 11px; }
-}
-.xmas-tree-caption {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-  min-width: 0;
-}
-.xmas-tree-caption strong {
-  font-size: 11.5px;
-  font-weight: 800;
-  color: #f8fafc;
-  white-space: nowrap;
-}
-.xmas-tree-caption span {
-  font-size: 10px;
-  color: #94a3b8;
-  white-space: nowrap;
-}
-
-/* 3) Cabeçalhos das colunas (MoveMais, T.I, Financeiro, Outros) em BRANCO + Tema Neve / Gelo */
-body.theme-christmas .product-column-head {
-  color: #ffffff !important;
-  position: relative;
-  padding-left: 2px;
-}
-body.theme-christmas .product-column-head::before {
-  content: "❄";
-  font-size: 12px;
-  color: #e0f2fe;
-  margin-right: 6px;
-  text-shadow: 0 0 8px rgba(224, 242, 254, 0.7);
-}
-body.theme-christmas .product-column {
-  position: relative;
-  overflow: hidden;
-  border-top: 2px solid rgba(255, 255, 255, 0.35) !important;
-}
-body.theme-christmas .product-column::after {
-  content: "❅  ❄  ❆";
-  position: absolute;
-  top: 7px;
-  right: 46px;
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: rgba(255, 255, 255, 0.25);
-  pointer-events: none;
-}
-
-/* No tema claro + Natal, mantemos o texto das colunas escuro sobre fundo claro ou faixa neve elegante para 100% de leitura, com enfeite de neve */
-body.theme-light.theme-christmas .product-column-head {
-  background: linear-gradient(90deg, #1e293b 0%, #334155 100%) !important;
-  color: #ffffff !important;
-  padding: 8px 10px !important;
-  border-radius: 6px !important;
-  margin-bottom: 4px !important;
-  border-bottom: none !important;
-}
-body.theme-light.theme-christmas .product-column-head::before {
-  color: #bae6fd !important;
-}
-body.theme-light.theme-christmas .product-column-head .col-count-badge {
-  background: rgba(255, 255, 255, 0.16) !important;
-  color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.28) !important;
-}
-body.theme-light.theme-christmas .product-column::after {
-  top: 16px;
-  right: 52px;
-  color: rgba(255, 255, 255, 0.32);
-}
-
-/* 4) Detalhes extra de Natal: Floco no título, Pisca-pisca minimalista, Enfeites nos KPIs e Cores Natalinas nos Produtos */
-body.theme-christmas .brand-logo-text::after {
-  content: "❄";
-  font-size: 13px;
-  color: #f87171;
-  margin-left: 6px;
-  opacity: 0.92;
-}
-body.theme-light.theme-christmas .brand-logo-text::after {
-  color: #dc2626;
-}
-
-.xmas-lights-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 8px;
-  display: none;
-  justify-content: space-around;
-  align-items: center;
-  padding: 0 18px;
-  pointer-events: none;
-  z-index: 105;
-  overflow: hidden;
-}
-body.theme-christmas .xmas-lights-bar {
-  display: flex !important;
-}
-.xmas-lights-bar::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 2px;
-  height: 1px;
-  background: rgba(148, 163, 184, 0.24);
-}
-.xmas-bulb {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  position: relative;
-  z-index: 2;
-  animation: tpFairyTwinkle 2.8s ease-in-out infinite;
-}
-.xmas-bulb.red { background: #ef4444; box-shadow: 0 0 6px rgba(239, 68, 68, 0.75); }
-.xmas-bulb.gold { background: #f59e0b; box-shadow: 0 0 6px rgba(245, 158, 11, 0.75); }
-.xmas-bulb.green { background: #10b981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.75); }
-.xmas-bulb.warm { background: #fde68a; box-shadow: 0 0 6px rgba(253, 230, 138, 0.8); }
-body.theme-light.theme-christmas .xmas-bulb.warm { background: #d97706; box-shadow: 0 0 5px rgba(217, 119, 6, 0.55); }
-@keyframes tpFairyTwinkle {
-  0%, 100% { opacity: 0.32; transform: scale(0.88); }
-  50% { opacity: 1; transform: scale(1.14); }
-}
-
-/* Cores Natalinas dos Produtos */
-body.theme-christmas:not(.theme-light) .progress-card.prod-pedagio { border-left-color: #ef4444 !important; }
-body.theme-christmas:not(.theme-light) .progress-card.prod-abastecimento { border-left-color: #10b981 !important; }
-body.theme-christmas:not(.theme-light) .progress-card.prod-manutencao { border-left-color: #f59e0b !important; }
-
-body.theme-christmas:not(.theme-light) .badge-ped { background: rgba(239, 68, 68, 0.16) !important; color: #fca5a5 !important; border-color: rgba(239, 68, 68, 0.36) !important; }
-body.theme-christmas:not(.theme-light) .badge-aba { background: rgba(16, 185, 129, 0.16) !important; color: #6ee7b7 !important; border-color: rgba(16, 185, 129, 0.36) !important; }
-body.theme-christmas:not(.theme-light) .badge-man { background: rgba(245, 158, 11, 0.16) !important; color: #fcd34d !important; border-color: rgba(245, 158, 11, 0.36) !important; }
-
-body.theme-light.theme-christmas .progress-card.prod-pedagio { border-left-color: #dc2626 !important; }
-body.theme-light.theme-christmas .progress-card.prod-abastecimento { border-left-color: #15803d !important; }
-body.theme-light.theme-christmas .progress-card.prod-manutencao { border-left-color: #d97706 !important; }
-
-body.theme-light.theme-christmas .badge-ped { background: #fef2f2 !important; color: #b91c1c !important; border-color: #fecaca !important; }
-body.theme-light.theme-christmas .badge-aba { background: #f0fdf4 !important; color: #15803d !important; border-color: #bbf7d0 !important; }
-body.theme-light.theme-christmas .badge-man { background: #fffbeb !important; color: #b45309 !important; border-color: #fde68a !important; }
-
-/* Enfeites sutis nos KPIs e Barra de Filtros */
-body.theme-christmas .kpi-box {
-  position: relative;
-  overflow: hidden;
-  border-top: 2px solid rgba(220, 38, 38, 0.42) !important;
-}
-body.theme-christmas .kpi-box::after {
-  content: "❄";
-  position: absolute;
-  right: 10px;
-  bottom: 6px;
-  font-size: 16px;
-  opacity: 0.10;
-  pointer-events: none;
-}
-
-/* Natal • Modo Escuro */
-body.theme-christmas:not(.theme-light) {
-  --bg-base: #0d1512;
-  --bg-surface: #131e1a;
-  --bg-card: #192621;
-  --bg-input: #0f1915;
-  --border-subtle: #24362f;
-  --border-focus: #10b981;
-  --tp-green: #10b981;
-  --tp-green-hover: #059669;
-  --tp-green-subtle: rgba(16, 185, 129, 0.14);
-  --tp-green-border: rgba(16, 185, 129, 0.35);
-  background-color: #0d1512 !important;
-}
-body.theme-christmas:not(.theme-light) .app-sidebar {
-  background: linear-gradient(180deg, #111c18 0%, #0b120f 100%) !important;
-  border-right-color: #22332c !important;
-}
-body.theme-christmas:not(.theme-light) .sidebar-nav .tab-btn.active {
-  background: rgba(220, 38, 38, 0.16) !important;
-  border-color: rgba(248, 113, 113, 0.38) !important;
-  color: #fca5a5 !important;
-}
-body.theme-christmas:not(.theme-light) .topbar,
-body.theme-christmas:not(.theme-light) .filter-panel,
-body.theme-christmas:not(.theme-light) .kpi-box,
-body.theme-christmas:not(.theme-light) .product-column,
-body.theme-christmas:not(.theme-light) .table-card,
-body.theme-christmas:not(.theme-light) .records-filter-bar,
-body.theme-christmas:not(.theme-light) .bi-filter-bar,
-body.theme-christmas:not(.theme-light) .bi-section,
-body.theme-christmas:not(.theme-light) .drawer-content,
-body.theme-christmas:not(.theme-light) .modal-card {
-  background: #131e1a !important;
-  border-color: #24362f !important;
-}
-body.theme-christmas:not(.theme-light) .progress-card,
-body.theme-christmas:not(.theme-light) .bi-product-card,
-body.theme-christmas:not(.theme-light) .detail-cell,
-body.theme-christmas:not(.theme-light) .contact-clean-box,
-body.theme-christmas:not(.theme-light) .pareceres-box,
-body.theme-christmas:not(.theme-light) #drawerProgressClocks,
-body.theme-christmas:not(.theme-light) .table-card-header,
-body.theme-christmas:not(.theme-light) .drawer-header,
-body.theme-christmas:not(.theme-light) .modal-head {
-  background: #192621 !important;
-  border-color: #283c34 !important;
-}
-body.theme-christmas:not(.theme-light) .bi-section-macro,
-body.theme-christmas:not(.theme-light) .bi-projection-section {
-  border-top-color: #dc2626 !important;
-}
-body.theme-christmas:not(.theme-light) .btn-action.primary {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-  color: #06110d !important;
-}
-
-/* Natal • Modo Claro (Menu Lateral Escuro + Área Clara Neve) */
-body.theme-light.theme-christmas {
-  --bg-base: #f7f6f2;
-  --bg-surface: #ffffff;
-  --bg-card: #ffffff;
-  --bg-input: #f2f1ec;
-  --border-subtle: #e2dfd7;
-  --border-focus: #15803d;
-  --tp-green: #15803d;
-  --tp-green-hover: #166534;
-  --tp-green-subtle: rgba(21, 128, 61, 0.10);
-  --tp-green-border: rgba(21, 128, 61, 0.28);
-  background-color: #f7f6f2 !important;
-}
-body.theme-light.theme-christmas .app-sidebar {
-  background: linear-gradient(180deg, #182620 0%, #111b17 100%) !important;
-  border-right-color: #243830 !important;
-  color: #e2e8f0 !important;
-}
-body.theme-light.theme-christmas .sidebar-brand { color: #34d399 !important; }
-body.theme-light.theme-christmas .sidebar-brand span { color: #94a3b8 !important; }
-body.theme-light.theme-christmas .sidebar-toggle { background: #21332b !important; border-color: #2f473d !important; color: #e2e8f0 !important; }
-body.theme-light.theme-christmas .sidebar-nav .tab-btn { color: #cbd5e1 !important; }
-body.theme-light.theme-christmas .sidebar-nav .tab-btn:hover { background: #22352d !important; color: #ffffff !important; }
-body.theme-light.theme-christmas .sidebar-nav .tab-btn.active { background: rgba(220, 38, 38, 0.20) !important; border-color: rgba(248, 113, 113, 0.45) !important; color: #fecaca !important; }
-body.theme-light.theme-christmas .sidebar-tools { border-top-color: #263b32 !important; }
-body.theme-light.theme-christmas .sidebar-tools-label { color: #94a3b8 !important; }
-body.theme-light.theme-christmas .sidebar-tool-btn { color: #cbd5e1 !important; }
-body.theme-light.theme-christmas .sidebar-tool-btn:hover { background: #22352d !important; color: #ffffff !important; }
-
-body.theme-light.theme-christmas .topbar,
-body.theme-light.theme-christmas .filter-panel,
-body.theme-light.theme-christmas .kpi-box,
-body.theme-light.theme-christmas .product-column,
-body.theme-light.theme-christmas .table-card,
-body.theme-light.theme-christmas .records-filter-bar,
-body.theme-light.theme-christmas .bi-filter-bar,
-body.theme-light.theme-christmas .bi-section,
-body.theme-light.theme-christmas .drawer-content,
-body.theme-light.theme-christmas .modal-card {
-  background: #ffffff !important;
-  border-color: #e2dfd7 !important;
-  box-shadow: 0 3px 12px rgba(24, 38, 32, 0.05) !important;
-}
-body.theme-light.theme-christmas .bi-section-macro,
-body.theme-light.theme-christmas .bi-projection-section { border-top-color: #dc2626 !important; }
-body.theme-light.theme-christmas .brand-logo-text { color: #15803d !important; }
-body.theme-light.theme-christmas .btn-action.primary { background: #15803d !important; color: #ffffff !important; }
-body.theme-light.theme-christmas .btn-action.primary:hover { background: #166534 !important; }
-body.theme-light.theme-christmas .sync-status { background: #dcfce7 !important; color: #15803d !important; border-color: #86efac !important; }
-
-
-/* ==========================================================================
-   V30: TOPBAR CENTRALIZADO, CARDS UNIFORMES, COLUNAS BRANCAS, TOUCA & PISCA-PISCA
-   ========================================================================== */
-
-/* 1) Topbar com + Nova Demanda centralizado e sem repetição de título */
-.topbar.topbar-centered-cta {
-  display: grid !important;
-  grid-template-columns: 1fr auto 1fr !important;
-  align-items: center !important;
-  gap: 12px !important;
-}
-.topbar.topbar-centered-cta .brand-section {
-  justify-self: start;
-}
-.topbar-center-action {
-  justify-self: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.topbar-new-demand-btn {
-  padding: 7px 18px !important;
-  font-size: 12.5px !important;
-  box-shadow: 0 3px 12px rgba(0, 214, 89, 0.25);
-}
-.topbar.topbar-centered-cta .topbar-actions {
-  justify-self: end;
-}
-@media (max-width: 960px) {
-  .topbar.topbar-centered-cta {
-    display: flex !important;
-    justify-content: space-between !important;
-  }
-}
-
-/* 2) Colunas dos parceiros (MoveMais, T.I, Financeiro, Outros): título centralizado e em branco */
-.product-column-head {
-  color: #ffffff !important;
-  justify-content: center !important;
-  position: relative !important;
-  text-align: center !important;
-}
-.product-column-head .col-count-badge {
-  position: absolute !important;
-  right: 4px !important;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
-}
-body.theme-light:not(.theme-christmas) .product-column-head {
-  background: #1e293b !important;
-  color: #ffffff !important;
-  padding: 8px 10px !important;
-  border-radius: 6px !important;
-  margin-bottom: 4px !important;
-  border-bottom: none !important;
-}
-body.theme-light:not(.theme-christmas) .product-column-head .col-count-badge {
-  right: 8px !important;
-  background: rgba(255, 255, 255, 0.16) !important;
-  color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.28) !important;
-}
-body.theme-light.theme-christmas .product-column-head .col-count-badge {
-  right: 8px !important;
-}
-
-/* 3) Padronização rigorosa de altura/proporção dos cards em aberto (com ou sem prazo oficial) */
-.progress-card.card-readable {
-  padding: 10px 12px !important;
-  gap: 6px !important;
-  min-height: 132px !important;
-  justify-content: space-between !important;
-}
-.card-official-strip,
-.card-no-official-note {
-  height: 26px !important;
-  min-height: 26px !important;
-  max-height: 26px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  padding: 0 8px !important;
-  border-radius: 6px !important;
-  background: rgba(148, 163, 184, 0.06) !important;
-  border: 1px solid rgba(148, 163, 184, 0.14) !important;
-  font-size: 10.5px !important;
-  line-height: 1 !important;
-  box-sizing: border-box !important;
-}
-.card-no-official-note {
-  color: var(--text-muted) !important;
-  font-weight: 600 !important;
-}
-body.theme-light .card-official-strip,
-body.theme-light .card-no-official-note {
-  background: #f1f5f9 !important;
-  border-color: #e2e8f0 !important;
-}
-
-/* 4) Ordenação clicável na tabela de Registros */
-.sortable-th {
-  cursor: pointer !important;
-  user-select: none !important;
-  white-space: nowrap !important;
-  transition: color 0.15s ease;
-}
-.sortable-th:hover {
-  color: var(--tp-green) !important;
-}
-.sort-arrow {
-  display: inline-block;
-  margin-left: 4px;
-  font-size: 10px;
-  opacity: 0.55;
-}
-.sort-arrow.active-sort {
-  opacity: 1;
-  color: var(--tp-green);
-  font-weight: 900;
-}
-
-/* 5) Touca de Natal no Modal + Nova Demanda & Efeito Mágico ao clicar na Árvore */
-.xmas-santa-hat {
-  display: none;
-  position: absolute;
-  top: -19px;
-  left: -14px;
-  transform: rotate(-16deg);
-  pointer-events: none;
-  z-index: 20;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
-}
-body.theme-christmas .xmas-santa-hat {
-  display: block !important;
-}
-body.theme-christmas .modal-card {
-  overflow: visible !important;
-}
-
-.sidebar-xmas-tree-card.tree-magic-pulse {
-  animation: tpTreeMagicShake 0.55s ease;
-}
-@keyframes tpTreeMagicShake {
-  0%, 100% { transform: scale(1); }
-  25% { transform: scale(1.06) rotate(-2deg); }
-  55% { transform: scale(1.08) rotate(2deg); }
-}
-.xmas-magic-burst-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 99995;
-}
-.xmas-burst-particle {
-  position: fixed;
-  user-select: none;
-  animation: tpTreeBurstFly 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-@keyframes tpTreeBurstFly {
-  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(0.5) rotate(0deg); }
-  75% { opacity: 1; }
-  100% { opacity: 0; transform: translate3d(var(--dx, 40px), var(--dy, -60px), 0) scale(1.25) rotate(180deg); }
-}
-
-/* 6) Pisca-pisca mais brilhante e vivo na barra superior */
-.xmas-lights-bar {
-  height: 10px !important;
-  bottom: -5px !important;
-}
-.xmas-bulb {
-  width: 6.5px !important;
-  height: 6.5px !important;
-  animation: tpFairyTwinkleBright 2.2s ease-in-out infinite !important;
-}
-.xmas-bulb.red {
-  background: #ff4d4d !important;
-  box-shadow: 0 0 8px #ef4444, 0 0 14px rgba(239, 68, 68, 0.9) !important;
-}
-.xmas-bulb.gold {
-  background: #fbbf24 !important;
-  box-shadow: 0 0 8px #f59e0b, 0 0 14px rgba(245, 158, 11, 0.9) !important;
-}
-.xmas-bulb.green {
-  background: #34d399 !important;
-  box-shadow: 0 0 8px #10b981, 0 0 14px rgba(16, 185, 129, 0.9) !important;
-}
-.xmas-bulb.warm {
-  background: #fef08a !important;
-  box-shadow: 0 0 9px #fde047, 0 0 15px rgba(253, 224, 71, 0.95) !important;
-}
-body.theme-light.theme-christmas .xmas-bulb.warm {
-  background: #f59e0b !important;
-  box-shadow: 0 0 7px #d97706, 0 0 12px rgba(217, 119, 6, 0.85) !important;
-}
-@keyframes tpFairyTwinkleBright {
-  0%, 100% { opacity: 0.45; transform: scale(0.92); }
-  50% { opacity: 1; transform: scale(1.25); filter: brightness(1.3); }
-}
-
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=32">
 </head>
 <body>
 
   <aside class="app-sidebar" id="appSidebar">
     <div class="sidebar-brand">truckpag <span>Backoffice</span></div>
-    <button class="sidebar-toggle" type="button" onclick="toggleSidebar()" aria-label="Expandir ou recolher menu"><span id="sidebarToggleIcon">‹</span><span class="sidebar-toggle-label">Recolher menu</span></button>
+    <button class="sidebar-toggle" type="button" onclick="toggleSidebar()" aria-label="Expandir ou recolher menu">
+      <span id="sidebarToggleIcon">‹</span>
+      <span class="sidebar-toggle-label">Recolher menu</span>
+    </button>
+
     <nav class="sidebar-nav" aria-label="Navegação principal">
-      <button class="tab-btn active" id="btnTabQueue" onclick="switchMainTab('queue')"><span class="side-icon">▤</span><span class="side-label">Fila</span></button>
-      <button class="tab-btn" id="btnTabRecords" onclick="switchMainTab('records')"><span class="side-icon">▣</span><span class="side-label">Registros</span></button>
-      <button class="tab-btn" id="btnTabReport" onclick="switchMainTab('report')"><span class="side-icon">▥</span><span class="side-label">Visão</span></button>
-      <button class="tab-btn" id="btnTabProjection" onclick="switchMainTab('projection')"><span class="side-icon">◷</span><span class="side-label">Projeção</span></button>
+      <button class="tab-btn active" id="btnTabQueue" onclick="switchMainTab('queue')">
+        <span class="side-icon">▤</span><span class="side-label">Fila</span>
+      </button>
+      <button class="tab-btn" id="btnTabRecords" onclick="switchMainTab('records')">
+        <span class="side-icon">▣</span><span class="side-label">Registros</span>
+      </button>
+      <button class="tab-btn" id="btnTabReport" onclick="switchMainTab('report')">
+        <span class="side-icon">▥</span><span class="side-label">Visão</span>
+      </button>
+      <button class="tab-btn" id="btnTabProjection" onclick="switchMainTab('projection')">
+        <span class="side-icon">◷</span><span class="side-label">Projeção</span>
+      </button>
     </nav>
 
     <!-- Árvore de Natal Minimalista & Interativa no Menu Lateral -->
     <div class="sidebar-xmas-tree-card" id="sidebarXmasTreeCard" onclick="triggerChristmasTreeMagic(event)" title="Clique para soltar flocos e brilhos de Natal">
-      <svg class="xmas-tree-svg" viewBox="0 0 64 76" width="54" height="64" aria-hidden="true">
+      <svg class="xmas-tree-svg" viewBox="0 0 64 76" width="50" height="60" aria-hidden="true">
         <polygon class="tree-star" points="32,3 34.4,9.2 41,9.5 35.8,13.6 37.5,20 32,16.3 26.5,20 28.2,13.6 23,9.5 29.6,9.2" />
         <polygon class="tree-tier tier-1" points="32,15 19,33 45,33" />
         <polygon class="tree-tier tier-2" points="32,27 14,48 50,48" />
@@ -687,17 +71,19 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
       </button>
 
       <div class="sidebar-tools-label" style="margin-top:8px;">DADOS</div>
-      <button type="button" class="sidebar-tool-btn" onclick="exportFullBackup()" title="Backup de dados"><span>⬇</span><span class="side-label">Backup de dados</span></button>
-      <button type="button" class="sidebar-tool-btn" onclick="exportArchivedCSV()" title="Exportar finalizadas"><span>⇩</span><span class="side-label">Exportar finalizadas</span></button>
+      <button type="button" class="sidebar-tool-btn" onclick="exportFullBackup()" title="Backup de dados">
+        <span>⬇</span><span class="side-label">Backup de dados</span>
+      </button>
+      <button type="button" class="sidebar-tool-btn" onclick="exportArchivedCSV()" title="Exportar finalizadas">
+        <span>⇩</span><span class="side-label">Exportar finalizadas</span>
+      </button>
     </div>
   </aside>
 
   <!-- Topbar -->
   <header class="topbar topbar-centered-cta">
     <div class="brand-section">
-      <div class="brand-logo-text">
-        Central de Demandas
-      </div>
+      <div class="brand-logo-text">Central de Demandas</div>
     </div>
 
     <div class="topbar-center-action" id="topbarCenterNewDemand">
@@ -716,15 +102,19 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
         ↻ ● Sincronizado
       </span>
     </div>
-    <div class="xmas-lights-bar" aria-hidden="true"><span class="xmas-bulb red" style="animation-delay:0.00s;"></span><span class="xmas-bulb gold" style="animation-delay:0.27s;"></span><span class="xmas-bulb green" style="animation-delay:0.54s;"></span><span class="xmas-bulb warm" style="animation-delay:0.81s;"></span><span class="xmas-bulb red" style="animation-delay:1.08s;"></span><span class="xmas-bulb gold" style="animation-delay:1.35s;"></span><span class="xmas-bulb green" style="animation-delay:1.62s;"></span><span class="xmas-bulb warm" style="animation-delay:1.89s;"></span><span class="xmas-bulb red" style="animation-delay:2.16s;"></span><span class="xmas-bulb gold" style="animation-delay:2.43s;"></span><span class="xmas-bulb green" style="animation-delay:2.70s;"></span><span class="xmas-bulb warm" style="animation-delay:0.17s;"></span><span class="xmas-bulb red" style="animation-delay:0.44s;"></span><span class="xmas-bulb gold" style="animation-delay:0.71s;"></span><span class="xmas-bulb green" style="animation-delay:0.98s;"></span><span class="xmas-bulb warm" style="animation-delay:1.25s;"></span><span class="xmas-bulb red" style="animation-delay:1.52s;"></span><span class="xmas-bulb gold" style="animation-delay:1.79s;"></span><span class="xmas-bulb green" style="animation-delay:2.06s;"></span><span class="xmas-bulb warm" style="animation-delay:2.33s;"></span><span class="xmas-bulb red" style="animation-delay:2.60s;"></span><span class="xmas-bulb gold" style="animation-delay:0.07s;"></span><span class="xmas-bulb green" style="animation-delay:0.34s;"></span><span class="xmas-bulb warm" style="animation-delay:0.61s;"></span><span class="xmas-bulb red" style="animation-delay:0.88s;"></span><span class="xmas-bulb gold" style="animation-delay:1.15s;"></span><span class="xmas-bulb green" style="animation-delay:1.42s;"></span><span class="xmas-bulb warm" style="animation-delay:1.69s;"></span></div>
+
+    <div class="xmas-lights-bar" aria-hidden="true">
+      <span class="xmas-bulb red" style="animation-delay:0.00s;"></span><span class="xmas-bulb gold" style="animation-delay:0.27s;"></span><span class="xmas-bulb green" style="animation-delay:0.54s;"></span><span class="xmas-bulb warm" style="animation-delay:0.81s;"></span><span class="xmas-bulb red" style="animation-delay:1.08s;"></span><span class="xmas-bulb gold" style="animation-delay:1.35s;"></span><span class="xmas-bulb green" style="animation-delay:1.62s;"></span><span class="xmas-bulb warm" style="animation-delay:1.89s;"></span><span class="xmas-bulb red" style="animation-delay:2.16s;"></span><span class="xmas-bulb gold" style="animation-delay:2.43s;"></span><span class="xmas-bulb green" style="animation-delay:2.70s;"></span><span class="xmas-bulb warm" style="animation-delay:0.17s;"></span><span class="xmas-bulb red" style="animation-delay:0.44s;"></span><span class="xmas-bulb gold" style="animation-delay:0.71s;"></span><span class="xmas-bulb green" style="animation-delay:0.98s;"></span><span class="xmas-bulb warm" style="animation-delay:1.25s;"></span><span class="xmas-bulb red" style="animation-delay:1.52s;"></span><span class="xmas-bulb gold" style="animation-delay:1.79s;"></span><span class="xmas-bulb green" style="animation-delay:2.06s;"></span><span class="xmas-bulb warm" style="animation-delay:2.33s;"></span><span class="xmas-bulb red" style="animation-delay:2.60s;"></span><span class="xmas-bulb gold" style="animation-delay:0.07s;"></span><span class="xmas-bulb green" style="animation-delay:0.34s;"></span><span class="xmas-bulb warm" style="animation-delay:0.61s;"></span><span class="xmas-bulb red" style="animation-delay:0.88s;"></span><span class="xmas-bulb gold" style="animation-delay:1.15s;"></span><span class="xmas-bulb green" style="animation-delay:1.42s;"></span><span class="xmas-bulb warm" style="animation-delay:1.69s;"></span>
+    </div>
   </header>
 
   <main class="main-wrapper">
     
-    <!-- TELA 1: FILA OPERACIONAL E REGISTROS -->
+    <!-- TELA 1: FILA OPERACIONAL -->
     <div id="viewPaneQueue">
+      <div class="bi-page-heading" style="margin-bottom:14px;"><div><span class="bi-eyebrow">OPERAÇÃO EM TEMPO REAL</span><h1>Fila Operacional</h1><p>Acompanhamento minimalista das demandas abertas por parceiro responsável.</p></div></div>
 
-      <!-- FILTROS GERAIS (POSICIONADOS NO TOPO) -->
+      <!-- FILTROS GERAIS -->
       <div class="filter-panel">
         <div class="filter-primary-row">
           <div class="filter-primary-controls">
@@ -744,7 +134,19 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
           <label class="filter-advanced-item"><span>Produto</span><select class="input-compact" id="filterProductSelect" onchange="renderAll()"><option value="">Todos os produtos</option><option value="PEDÁGIO">Pedágio</option><option value="ABASTECIMENTO">Abastecimento</option><option value="MANUTENÇÃO">Manutenção</option></select></label>
           <label class="filter-advanced-item"><span>Solicitação</span>
             <select class="input-compact" id="filterServiceSelect" onchange="renderAll()">
-              <option value="">Todas</option><option value="Contestação">Contestação</option><option value="Integração API">Integração API</option><option value="Exceção VPO">Exceção VPO</option><option value="Chamado T.I">Chamado T.I</option><option value="Layout XML">Layout XML</option><option value="Liberação/correção de tela">Liberação/correção de tela</option><option value="Rastreamento TAG">Rastreamento TAG</option><option value="Rastreamento cartão">Rastreamento cartão</option><option value="Correção de nota">Correção de nota</option><option value="E-mail em supressão">E-mail em supressão</option><option value="Alterar status da TAG">Alterar status da TAG</option><option value="Erro de integração">Erro de integração</option><option value="Isenção">Isenção</option><option value="Rastreamento de cartão">Rastreamento de cartão</option><option value="Cancelamento">Cancelamento</option><option value="Cobrança fora da TAG">Cobrança fora da TAG</option><option value="Outros">Outros</option>
+              <option value="">Todas</option>
+              <option value="Contestação">Contestação</option>
+              <option value="Erro de integração">Erro de integração</option>
+              <option value="Exceção VPO">Exceção VPO</option>
+              <option value="Correção/Liberação de tela">Correção/Liberação de tela</option>
+              <option value="Rastreamento TAG">Rastreamento TAG</option>
+              <option value="E-mail/IP em supressão">E-mail/IP em supressão</option>
+              <option value="Isenção">Isenção</option>
+              <option value="Cancelamento">Cancelamento</option>
+              <option value="Cobrança fora da TAG">Cobrança fora da TAG</option>
+              <option value="Alterar status da TAG">Alterar status da TAG</option>
+              <option value="Layout XML">Layout XML</option>
+              <option value="Rastreamento cartão">Rastreamento cartão</option>
             </select>
           </label>
           <label class="filter-advanced-item"><span>Terceiro</span>
@@ -755,48 +157,49 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
         </div>
       </div>
 
-      <!-- PAINEL EXECUTIVO DE KPIS (RESPONDE AOS FILTROS) -->
+      <!-- PAINEL EXECUTIVO DE KPIS -->
       <div class="kpi-strip">
-        <div class="kpi-box">
+        <div class="kpi-box kpi-neutral">
           <div class="kpi-head-row">
             <span class="kpi-title">Em aberto</span>
           </div>
           <span class="kpi-value" id="kpiTotalOpen">0</span>
         </div>
-        <div class="kpi-box">
+        <div class="kpi-box kpi-success">
           <div class="kpi-head-row">
             <span class="kpi-title">Dentro do prazo</span>
           </div>
-          <span class="kpi-value" style="color:var(--tp-green);" id="kpiOnTime">0</span>
+          <span class="kpi-value kpi-val-green" id="kpiOnTime">0</span>
         </div>
-        <div class="kpi-box clickable" id="kpiOverdueBox" onclick="toggleOverdueFilter()" title="Clique para filtrar apenas demandas atrasadas ou vencendo hoje">
+        <div class="kpi-box kpi-danger clickable" id="kpiOverdueBox" onclick="toggleOverdueFilter()" title="Clique para filtrar apenas demandas atrasadas ou vencendo hoje">
           <div class="kpi-head-row">
             <span class="kpi-title">Atrasados/Críticos</span>
             <span class="kpi-filter-tag" id="kpiOverdueSub">Filtrar</span>
           </div>
-          <span class="kpi-value" style="color:#F87171;" id="kpiOverdue">0</span>
+          <span class="kpi-value kpi-val-red" id="kpiOverdue">0</span>
         </div>
-        <div class="kpi-box">
+        <div class="kpi-box kpi-info">
           <div class="kpi-head-row">
             <span class="kpi-title">Finalizados</span>
           </div>
-          <span class="kpi-value" style="color:#38BDF8;" id="kpiFinalizedMonth">0</span>
+          <span class="kpi-value kpi-val-blue" id="kpiFinalizedMonth">0</span>
         </div>
       </div>
+
       <!-- DEMANDAS EM ABERTO: COLUNAS POR PARCEIRO -->
       <section class="in-progress-section">
         <div class="section-title-bar">
           <h2>
             <button type="button" class="sort-toggle-btn" id="openSortToggle" onclick="toggleOpenSortMode()" title="Alternar ordenação da fila" aria-label="Ordenar demandas mais antigas primeiro">↑ Mais antigas</button>
           </h2>
-          <span style="font-size:11px; color:var(--text-subtle);">
+          <span class="section-hint">
             Clique no card para abrir detalhes, editar ou finalizar
           </span>
         </div>
 
         <div class="product-columns-grid" id="openColumnsGrid">
           <div class="product-column">
-            <div class="product-column-head" style="color:#38BDF8;">
+            <div class="product-column-head">
               MoveMais
               <span class="col-count-badge" id="countColMoveMais">0</span>
             </div>
@@ -804,7 +207,7 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
           </div>
 
           <div class="product-column">
-            <div class="product-column-head" style="color:#A78BFA;">
+            <div class="product-column-head">
               T.I
               <span class="col-count-badge" id="countColTI">0</span>
             </div>
@@ -812,7 +215,7 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
           </div>
 
           <div class="product-column">
-            <div class="product-column-head" style="color:#10B981;">
+            <div class="product-column-head">
               Financeiro
               <span class="col-count-badge" id="countColFinanceiro">0</span>
             </div>
@@ -820,7 +223,7 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
           </div>
 
           <div class="product-column" id="colWrapperOutros" style="display:none;">
-            <div class="product-column-head" style="color:#FBBF24;">
+            <div class="product-column-head">
               Outros
               <span class="col-count-badge" id="countColOutros">0</span>
             </div>
@@ -831,50 +234,57 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
 
     </div>
 
-    <!-- REGISTROS: SOMENTE DEMANDAS FINALIZADAS -->
+    <!-- TELA 2: REGISTROS FINALIZADOS -->
     <div id="viewPaneRecords" style="display:none;">
-      <div class="records-heading"><h2>Registros finalizados</h2><p>Histórico das demandas concluídas.</p></div>
+      <div class="bi-page-heading" style="margin-bottom:14px;"><div><span class="bi-eyebrow">HISTÓRICO & AUDITORIA</span><h1>Registros finalizados</h1><p>Demandas concluídas com comparativo de SLA e regras especiais de Isenção.</p></div></div>
       <div class="records-filter-bar">
         <input class="input-compact" id="recordsSearch" type="search" placeholder="Buscar cliente, placa ou protocolo" oninput="renderAll()">
         <select class="input-compact" id="recordsProduct" onchange="renderAll()"><option value="">Todos os produtos</option><option value="PEDÁGIO">Pedágio</option><option value="ABASTECIMENTO">Abastecimento</option><option value="MANUTENÇÃO">Manutenção</option></select>
-        <select class="input-compact" id="recordsService" onchange="renderAll()"><option value="">Todas as solicitações</option><option>Cancelamento</option><option>Contestação</option><option>Isenção</option><option>Integração API</option><option>Exceção VPO</option><option>Cobrança fora da TAG</option><option>Layout XML</option><option>Liberação/correção de tela</option><option>Rastreamento TAG</option><option>Rastreamento cartão</option><option>Correção de nota</option><option>E-mail em supressão</option><option>Alterar status da TAG</option><option>Erro de integração</option><option>Rastreamento de cartão</option><option>Chamado T.I</option><option>Outros</option></select>
+        <select class="input-compact" id="recordsService" onchange="renderAll()"><option value="">Todas as solicitações</option><option>Contestação</option><option>Erro de integração</option><option>Exceção VPO</option><option>Correção/Liberação de tela</option><option>Rastreamento TAG</option><option>E-mail/IP em supressão</option><option>Isenção</option><option>Cancelamento</option><option>Cobrança fora da TAG</option><option>Alterar status da TAG</option><option>Layout XML</option><option>Rastreamento cartão</option></select>
         <select class="input-compact" id="recordsThird" onchange="renderAll()"><option value="">Todos os terceiros</option><option>MoveMais</option><option>ConnectCar</option><option>Financeiro</option><option>T.I</option><option>Cadastro</option><option>Control</option><option>Outros</option></select>
         <select class="input-compact" id="recordsAgent" onchange="renderAll()"><option value="">Todos os operadores</option></select>
         <input class="input-compact" id="recordsFrom" type="date" aria-label="Conclusão a partir de" onchange="renderAll()">
         <input class="input-compact" id="recordsTo" type="date" aria-label="Conclusão até" onchange="renderAll()">
         <button type="button" class="btn-clear-filters" onclick="clearRecordsFilters()">Limpar filtros</button>
       </div>
-      <!-- TABELA DE REGISTROS FINALIZADOS -->
       <div class="table-card">
         <div class="table-card-header">
           <h3>✓ Demandas concluídas</h3>
-          <span style="font-size:11px; color:#A7F3D0; font-weight:700;" id="finalizedCountLabel">0 demandas finalizadas</span>
+          <span class="table-count-pill" id="finalizedCountLabel">0 demandas finalizadas</span>
         </div>
-        <div class="table-scroll-wrap"><table class="dense-table">
-          <thead>
-            <tr>
-              <th class="sortable-th" data-sort-col="startDate" onclick="toggleRecordsSort('startDate')"><span id="thMonthOrDate">Data de Registro</span> <span class="sort-arrow" id="sortArrow_startDate">⇅</span></th>
-              <th class="sortable-th" data-sort-col="endDate" onclick="toggleRecordsSort('endDate')">Data de Conclusão <span class="sort-arrow" id="sortArrow_endDate">↓</span></th>
-              <th class="sortable-th" data-sort-col="client" onclick="toggleRecordsSort('client')">Cliente / Transportadora <span class="sort-arrow" id="sortArrow_client">⇅</span></th>
-              <th class="sortable-th" data-sort-col="solicitacao" onclick="toggleRecordsSort('solicitacao')">Solicitação <span class="sort-arrow" id="sortArrow_solicitacao">⇅</span></th>
-              <th class="sortable-th" data-sort-col="terceiro" onclick="toggleRecordsSort('terceiro')">Terceiro Acionado <span class="sort-arrow" id="sortArrow_terceiro">⇅</span></th>
-              <th class="th-product-muted sortable-th" data-sort-col="product" onclick="toggleRecordsSort('product')">Produto <span class="sort-arrow" id="sortArrow_product">⇅</span></th>
-              <th class="sortable-th" data-sort-col="durationDays" onclick="toggleRecordsSort('durationDays')">SLA Final <span class="sort-arrow" id="sortArrow_durationDays">⇅</span></th>
-              <th class="sortable-th" data-sort-col="historicalAvg" onclick="toggleRecordsSort('historicalAvg')">SLA médio da solicitação <span class="sort-arrow" id="sortArrow_historicalAvg">⇅</span></th>
-              <th class="sortable-th" data-sort-col="officialSla" onclick="toggleRecordsSort('officialSla')">SLA oficial <span class="sort-arrow" id="sortArrow_officialSla">⇅</span></th>
-              <th class="sortable-th" data-sort-col="operator" onclick="toggleRecordsSort('operator')">Agente <span class="sort-arrow" id="sortArrow_operator">⇅</span></th>
-              <th style="text-align:center;">Ações</th>
-            </tr>
-          </thead>
-          <tbody id="recordsTableBody"></tbody>
-        </table></div>
+        <div class="table-scroll-wrap">
+          <table class="dense-table">
+            <thead>
+              <tr>
+                <th class="sortable-th" data-sort-col="startDate" onclick="toggleRecordsSort('startDate')"><span id="thMonthOrDate">Data de Registro</span> <span class="sort-arrow" id="sortArrow_startDate">⇅</span></th>
+                <th class="sortable-th" data-sort-col="endDate" onclick="toggleRecordsSort('endDate')">Data de Conclusão <span class="sort-arrow" id="sortArrow_endDate">↓</span></th>
+                <th class="sortable-th" data-sort-col="client" onclick="toggleRecordsSort('client')">Cliente / Transportadora <span class="sort-arrow" id="sortArrow_client">⇅</span></th>
+                <th class="sortable-th" data-sort-col="solicitacao" onclick="toggleRecordsSort('solicitacao')">Solicitação <span class="sort-arrow" id="sortArrow_solicitacao">⇅</span></th>
+                <th class="sortable-th" data-sort-col="terceiro" onclick="toggleRecordsSort('terceiro')">Terceiro Acionado <span class="sort-arrow" id="sortArrow_terceiro">⇅</span></th>
+                <th class="th-product-muted sortable-th" data-sort-col="product" onclick="toggleRecordsSort('product')">Produto <span class="sort-arrow" id="sortArrow_product">⇅</span></th>
+                <th class="sortable-th" data-sort-col="durationDays" onclick="toggleRecordsSort('durationDays')">SLA Final <span class="sort-arrow" id="sortArrow_durationDays">⇅</span></th>
+                <th class="sortable-th" data-sort-col="historicalAvg" onclick="toggleRecordsSort('historicalAvg')">SLA médio da solicitação <span class="sort-arrow" id="sortArrow_historicalAvg">⇅</span></th>
+                <th class="sortable-th" data-sort-col="officialSla" onclick="toggleRecordsSort('officialSla')">SLA oficial <span class="sort-arrow" id="sortArrow_officialSla">⇅</span></th>
+                <th class="sortable-th" data-sort-col="operator" onclick="toggleRecordsSort('operator')">Agente <span class="sort-arrow" id="sortArrow_operator">⇅</span></th>
+                <th style="text-align:center;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTableBody"></tbody>
+          </table>
+        </div>
       </div>
-
     </div>
 
-    <!-- VISÃO GERENCIAL (REFORMULADA POR PARCEIRO) -->
+    <!-- TELA 3: VISÃO GERENCIAL -->
     <div id="viewPaneReport" style="display:none;">
-      <div class="bi-page-heading"><div><span class="bi-eyebrow">INTELIGÊNCIA OPERACIONAL • POR PARCEIRO</span><h1>Visão</h1><p>Análise consolidada de volume concluído e SLA médio por parceiro externo e setor interno.</p></div><div class="bi-period-chip" id="biPeriodCaption">Todo o histórico</div></div>
+      <div class="bi-page-heading">
+        <div>
+          <span class="bi-eyebrow">INTELIGÊNCIA OPERACIONAL • POR PARCEIRO</span>
+          <h1>Visão</h1>
+          <p>Análise consolidada de volume concluído e SLA médio por parceiro externo e setor interno.</p>
+        </div>
+        <div class="bi-period-chip" id="biPeriodCaption">Todo o histórico</div>
+      </div>
       <div class="bi-filter-bar bi-filter-bar-premium">
         <label>Período de conclusão <div class="bi-date-filter"><input id="biDateFrom" type="date" onchange="applyBiFilters()" aria-label="Data inicial"><span>até</span><input id="biDateTo" type="date" onchange="applyBiFilters()" aria-label="Data final"></div></label>
         <label>Parceiro <select id="biFilterThird" onchange="applyBiFilters()"><option value="">Todos os parceiros</option><option value="MoveMais">MoveMais (Externo)</option><option value="ConnectCar">ConnectCar (Externo)</option><option value="T.I">T.I (Interno)</option><option value="Financeiro">Financeiro (Interno)</option><option value="Cadastro">Cadastro (Interno)</option><option value="Control">Control (Interno)</option><option value="Outros">Outros (Interno)</option></select></label>
@@ -899,10 +309,21 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
       <div class="bi-footnote">SLA médio calculado a partir das demandas concluídas com duração registrada. O SLA oficial é o prazo formal do parceiro; não representa o SLA do operador da ferramenta.</div>
     </div>
 
+    <!-- TELA 4: PROJEÇÃO DA FILA -->
     <div id="viewPaneProjection" style="display:none;">
       <section class="bi-section bi-projection-section projection-page-section">
-        <div class="bi-page-heading"><div><span class="bi-eyebrow">ACOMPANHAMENTO OPERACIONAL</span><h1>Projeção da fila atual</h1><p>Distribuição das demandas que ainda aguardam conclusão.</p></div></div>
-        <div class="bi-projection-grid"><div><h3>Demandas por parceiro</h3><div id="projectionVolumeChart" class="bi-horizontal-chart"></div></div><div><h3>Demandas por solicitação</h3><div id="projectionServiceChart" class="bi-horizontal-chart"></div></div></div>
+        <div class="bi-page-heading">
+          <div>
+            <span class="bi-eyebrow">ACOMPANHAMENTO OPERACIONAL</span>
+            <h1>Projeção da fila atual</h1>
+            <p>Distribuição das demandas que ainda aguardam conclusão.</p>
+          </div>
+          <button type="button" class="btn-action" onclick="exportProjectionCSV()">⇩ Exportar Projeção CSV</button>
+        </div>
+        <div class="bi-projection-grid">
+          <div><h3>Demandas por parceiro</h3><div id="projectionVolumeChart" class="bi-horizontal-chart"></div></div>
+          <div><h3>Demandas por solicitação</h3><div id="projectionServiceChart" class="bi-horizontal-chart"></div></div>
+        </div>
         <div class="bi-compact-table-wrap"><table class="bi-data-table"><thead><tr><th>Parceiro</th><th>Solicitação</th><th>Produto</th><th>Em aberto</th></tr></thead><tbody id="projectionBody"></tbody></table></div>
       </section>
     </div>
@@ -920,11 +341,10 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
             <span class="badge-solicitation" id="drawerSolicitationBadge">SOLICITAÇÃO</span>
           </div>
         </div>
-        <button onclick="closeDrawerDirect()" title="Fechar (ESC)" style="border:none; background:none; cursor:pointer; font-size:18px; color:var(--text-muted); padding:4px;">✖</button>
+        <button class="btn-icon-close" onclick="closeDrawerDirect()" title="Fechar (ESC)" aria-label="Fechar detalhes">✕</button>
       </div>
 
       <div class="drawer-body">
-        
         <!-- Telefone Corporativo -->
         <div class="contact-clean-box">
           <div>
@@ -942,47 +362,26 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
           <p id="drawerCustomerMessageText"></p>
           <small>Texto sugerido para revisão antes do envio. Prazo configurável em js/config.js.</small>
         </div>
+
         <!-- Ações do Card -->
-        <div style="display:flex; gap:8px;">
-          <button 
-            class="btn-action primary" 
-            id="btnCompleteTicket"
-            style="flex:1; justify-content:center; padding:10px; font-size:12px;"
-            onclick="completeSelectedTicket()"
-          >
+        <div class="drawer-actions-row">
+          <button class="btn-action primary" id="btnCompleteTicket" style="flex:1; justify-content:center; padding:10px; font-size:12px;" onclick="completeSelectedTicket()">
             ✓ Finalizar Demanda
           </button>
-          <button 
-            class="btn-action btn-reopen-ticket" 
-            id="btnReopenTicket"
-            style="display:none; flex:1; justify-content:center; padding:10px; font-size:12px;"
-            onclick="reopenSelectedTicket()"
-            title="Reverter demanda finalizada para Em Aberto mantendo o SLA desde a abertura"
-          >
+          <button class="btn-action btn-reopen-ticket" id="btnReopenTicket" style="display:none; flex:1; justify-content:center; padding:10px; font-size:12px;" onclick="reopenSelectedTicket()" title="Reverter demanda finalizada para Em Aberto mantendo o SLA desde a abertura">
             ↺ Reverter para Em Aberto
           </button>
-          <button 
-            class="btn-action" 
-            id="btnToggleEdit"
-            style="padding:10px 14px; font-size:12px;"
-            onclick="toggleEditDrawerForm()"
-          >
-            Editar Demanda
+          <button class="btn-action" id="btnToggleEdit" style="padding:10px 14px; font-size:12px;" onclick="toggleEditDrawerForm()">
+            ✎ Editar Demanda
           </button>
-          <button 
-            class="btn-action" 
-            id="btnDeleteTicket"
-            style="background:rgba(239, 68, 68, 0.15); color:#F87171; border-color:rgba(239, 68, 68, 0.3); padding:10px 14px; font-size:12px;"
-            onclick="deleteSelectedTicket()"
-            title="Excluir demanda definitivamente"
-          >
+          <button class="btn-action btn-danger-subtle" id="btnDeleteTicket" onclick="deleteSelectedTicket()" title="Excluir demanda definitivamente">
             Excluir
           </button>
         </div>
 
         <!-- FORMULÁRIO DE EDIÇÃO NO DRAWER -->
         <form class="drawer-edit-form" id="drawerEditForm" onsubmit="handleSaveDrawerEdit(event)">
-          <div style="font-weight:800; font-size:12px; color:var(--tp-green); border-bottom:1px solid var(--border-subtle); padding-bottom:6px;">
+          <div class="drawer-edit-title">
             Editar Demanda (Sincroniza com Toda a Equipe)
           </div>
 
@@ -1062,18 +461,18 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
           </div>
 
           <div id="editDrawerLinkGroup" style="display:none;">
-            <label class="edit-label" id="editDrawerLinkLabel" style="color:#818CF8;">Link do E-mail / Chamado *</label>
-            <input class="edit-input" type="url" id="editDrawerLink" placeholder="https://..." />
+            <label class="edit-label" id="editDrawerLinkLabel" style="color:var(--accent-blue);">Título do E-mail (Obrigatório) *</label>
+            <input class="edit-input" type="text" id="editDrawerLink" required placeholder="Ex.: Contestação passagem placa ABC1D23" />
           </div>
 
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
               <label class="edit-label" style="margin:0;" id="editDrawerDescLabel">Informações Complementares / Pareceres</label>
-              <button type="button" onclick="appendTimestampedNote()" style="background:var(--bg-input); color:var(--tp-green); border:1px solid var(--tp-green-border); border-radius:4px; padding:2px 7px; font-size:10px; font-weight:700; cursor:pointer;">
+              <button type="button" class="btn-stamp" onclick="appendTimestampedNote()">
                 + Carimbo Data/Hora
               </button>
             </div>
-            <textarea class="edit-textarea" id="editDrawerDescription" rows="5" placeholder="Adicione relatos, pareceres e atualizações complementares..."></textarea>
+            <textarea class="edit-textarea" id="editDrawerDescription" rows="5" required placeholder="Obrigatório: descreva o relato, parecer ou atualização..."></textarea>
           </div>
 
           <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
@@ -1151,14 +550,12 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
           SLA do atendimento deste card: - dias.
         </div>
 
-        <div id="drawerProgressClocks" style="background:var(--bg-card); padding:10px 14px; border-radius:6px; border:1px solid var(--border-subtle); font-size:11.5px;">
-          <div style="font-weight:800; margin-bottom:7px; color:#fff;">Acompanhamento da demanda</div>
+        <div id="drawerProgressClocks">
+          <div class="clocks-box-title">Acompanhamento da demanda</div>
           <div class="drawer-clock-row"><span>Data de abertura</span><strong id="drawerOpenedAt">-</strong></div>
           <div class="drawer-clock-row"><span>Tempo em aberto</span><strong id="drawerClockElapsed">-</strong></div>
           <div class="drawer-clock-row official-deadline-row"><span>Prazo oficial</span><strong id="drawerClockRem">Sem prazo oficial</strong></div>
-
         </div>
-
       </div>
     </div>
   </div>
@@ -1174,16 +571,24 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
           <circle cx="58" cy="29" r="5.5" fill="#ffffff"/>
         </svg>
         <h2>Nova Demanda (Pós-Atendimento IP)</h2>
-        <button onclick="closeModalDirect(null)" title="Fechar (ESC)" style="border:none; background:none; cursor:pointer; font-size:18px; color:var(--text-muted);">✖</button>
+        <button class="btn-icon-close" onclick="closeModalDirect(null)" title="Fechar (ESC)" aria-label="Fechar modal">✕</button>
       </div>
 
       <form class="modal-form" id="newDemandForm" onsubmit="handleSaveDemandForm(event)">
-        <div class="form-col-full" id="modalManutTipoGroup" style="display:none; background:rgba(139, 92, 246, 0.10); padding:10px; border-radius:6px; border:1px solid rgba(139, 92, 246, 0.30);">
-          <label class="field-label" style="color:#C4B5FD;">Estabelecimento DAF? *</label>
+        <div class="form-col-full modal-callout-purple" id="modalManutDafProductGroup" style="display:none;">
+          <label class="field-label" style="color:var(--accent-purple);">Produto é DAF? *</label>
+          <select class="field-select" id="modalManutIsDafSelect" name="manutIsDaf" onchange="onModalManutIsDafChange()">
+            <option value="">Selecione...</option>
+            <option value="SIM">SIM (Gestão de Manutenção DAF)</option>
+            <option value="NAO">NÃO (Gestão de Manutenção)</option>
+          </select>
+        </div>
+        <div class="form-col-full modal-callout-purple" id="modalManutTipoGroup" style="display:none;">
+          <label class="field-label" style="color:var(--accent-purple);">É Estabelecimento? *</label>
           <select class="field-select" id="modalManutTipoSelect" name="manutencaoTipo" onchange="onModalManutTipoChange()">
             <option value="">Selecione SIM ou NÃO...</option>
-            <option value="Estabelecimento">SIM (Estabelecimento DAF)</option>
-            <option value="Cliente">NÃO (Não é DAF)</option>
+            <option value="Estabelecimento">SIM (Obrigatório informar Casa e Município)</option>
+            <option value="Cliente">NÃO (Não obrigatório)</option>
           </select>
         </div>
 
@@ -1213,8 +618,7 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
 
         <div>
           <label class="field-label">Solicitação *</label>
-          <select class="field-select" id="modalServiceSelect" name="solicitacao" onchange="onModalServiceChange()">
-          </select>
+          <select class="field-select" id="modalServiceSelect" name="solicitacao" onchange="onModalServiceChange()"></select>
         </div>
 
         <div class="form-col-full">
@@ -1231,7 +635,7 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
           </select>
         </div>
 
-        <div class="form-col-full" id="modalDafGroup" style="display:none; background:var(--tp-green-subtle); padding:10px; border-radius:6px; border:1px solid var(--tp-green-border);">
+        <div class="form-col-full modal-callout-green" id="modalDafGroup" style="display:none;">
           <div style="font-weight:800; color:var(--tp-green); font-size:11px; margin-bottom:6px;">
             Casa DAF & Município * (Obrigatório para Manutenção)
           </div>
@@ -1251,20 +655,15 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
           </div>
         </div>
 
-        <div class="form-col-full" id="modalLinkGroup" style="display:none; background:rgba(99, 102, 241, 0.15); padding:8px 12px; border-radius:6px; border:1px solid rgba(99, 102, 241, 0.35);">
-          <label class="field-label" id="modalLinkLabel" style="color:#A5B4FC;">Link do E-mail / Chamado *</label>
-          <input class="field-input" type="url" id="modalLinkInput" name="bitrixLink" placeholder="https://..." />
+        <div class="form-col-full modal-callout-indigo" id="modalLinkGroup" style="display:none;">
+          <label class="field-label" id="modalLinkLabel" style="color:var(--accent-blue);">Título do E-mail (Obrigatório) *</label>
+          <input class="field-input" type="text" id="modalLinkInput" name="bitrixLink" required placeholder="Ex.: E-mail de contestação / erro de integração..." />
         </div>
 
-        <div class="form-col-full" style="background:var(--bg-input); padding:10px; border-radius:6px; border:1px solid var(--border-subtle);">
+        <div class="form-col-full modal-callout-neutral">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
             <label class="field-label" id="modalReturnDateLabel" style="color:var(--tp-green); margin:0;">Data para Retorno ao Cliente</label>
-            <button
-              id="btnCalculateReturnDate"
-              type="button"
-              onclick="calculateModalReturnDate()"
-              style="background:var(--bg-card); color:#fff; border:1px solid var(--border-subtle); border-radius:4px; padding:3px 8px; font-size:10.5px; font-weight:700; cursor:pointer;"
-            >
+            <button id="btnCalculateReturnDate" type="button" onclick="calculateModalReturnDate()" class="btn-stamp">
               Calcular Prazo Estimado
             </button>
           </div>
@@ -1274,7 +673,7 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
 
         <div class="form-col-full">
           <label class="field-label" id="modalDescLabel">Informações Complementares / Ocorrência no IP</label>
-          <textarea class="field-textarea" name="desc" id="modalDescInput" rows="3" placeholder="Descreva os detalhes da demanda..."></textarea>
+          <textarea class="field-textarea" name="desc" id="modalDescInput" rows="3" required placeholder="Obrigatório: descreva os detalhes da demanda e ocorrência no IP..."></textarea>
         </div>
 
         <div class="form-col-full" style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
@@ -1287,94 +686,13 @@ body.theme-light.theme-christmas .xmas-bulb.warm {
 
   <!-- FLOCOS DE NEVE MINIMALISTAS (TEMA NATAL) -->
   <div class="xmas-snow-layer" id="xmasSnowLayer" style="display:none;" aria-hidden="true"></div>
-  <script>
-    (function() {
-      function injectSnowKeyframes() {
-        if (document.getElementById('tpChristmasStyles')) return;
-        var st = document.createElement('style');
-        st.id = 'tpChristmasStyles';
-        st.textContent =
-          '@keyframes tpSnowFall { 0% { transform: translate3d(0, -28px, 0) rotate(0deg); opacity: 0; } 12% { opacity: 0.85; } 88% { opacity: 0.72; } 100% { transform: translate3d(18px, 105vh, 0) rotate(220deg); opacity: 0; } }' +
-          '.xmas-snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 99990; overflow: hidden; display: none; }' +
-          'body.theme-christmas .xmas-snow-layer { display: block !important; }' +
-          '.xmas-flake { position: absolute; top: -28px; user-select: none; animation-name: tpSnowFall; animation-timing-function: linear; animation-iteration-count: infinite; color: rgba(255,255,255,0.65); text-shadow: 0 0 6px rgba(255,255,255,0.3); }' +
-          'body.theme-light.theme-christmas .xmas-flake { color: rgba(100,116,139,0.55); text-shadow: 0 1px 2px rgba(255,255,255,0.95); }';
-        (document.head || document.documentElement).appendChild(st);
-      }
-
-      window.renderChristmasSnow = function(enabled) {
-        injectSnowKeyframes();
-        var layer = document.getElementById('xmasSnowLayer');
-        if (!layer && document.body) {
-          layer = document.createElement('div');
-          layer.id = 'xmasSnowLayer';
-          layer.className = 'xmas-snow-layer';
-          layer.setAttribute('aria-hidden', 'true');
-          document.body.appendChild(layer);
-        }
-        if (!layer) return;
-        if (!enabled) {
-          layer.style.display = 'none';
-          layer.innerHTML = '';
-          return;
-        }
-        layer.style.display = 'block';
-        if (layer.children.length > 0) return;
-        var glyphs = ['❄', '❅', '❆', '•'];
-        var html = '';
-        for (var i = 0; i < 30; i++) {
-          var left = ((i * 3.32) + (i % 3) * 0.8).toFixed(2);
-          var size = (9 + (i % 4) * 2.2).toFixed(1);
-          var dur = (10 + (i % 7) * 1.9).toFixed(1);
-          var delay = (-(i * 1.13) % 13).toFixed(2);
-          var glyph = glyphs[i % glyphs.length];
-          html += '<span class="xmas-flake" style="left:' + left + '%; font-size:' + size + 'px; animation-duration:' + dur + 's; animation-delay:' + delay + 's;">' + glyph + '</span>';
-        }
-        layer.innerHTML = html;
-      };
-
-      function updateSidebarThemeLabels() {
-        var light = document.body.classList.contains('theme-light');
-        var xmas = document.body.classList.contains('theme-christmas');
-        var icon = document.getElementById('themeToggleIcon');
-        if (icon) icon.textContent = light ? '☾' : '☀';
-        var txt = document.getElementById('themeToggleText');
-        if (txt) txt.textContent = light ? 'Tema Escuro' : 'Tema Claro';
-        var xbtn = document.getElementById('xmasThemeToggle');
-        if (xbtn) xbtn.classList.toggle('active-xmas', xmas);
-        var xtxt = document.getElementById('xmasToggleText');
-        if (xtxt) xtxt.textContent = xmas ? 'Natal: Ativo' : 'Tema Natal';
-      }
-
-      window.toggleChristmasTheme = function() {
-        var active = document.body.classList.toggle('theme-christmas');
-        updateSidebarThemeLabels();
-        window.renderChristmasSnow(active);
-        try { localStorage.setItem('backoffice-xmas-theme', active ? '1' : '0'); } catch(e) {}
-        if (typeof showToast === 'function') {
-          showToast(active ? 'Tema minimalista de Natal ativado ❄' : 'Tema de Natal desativado');
-        }
-      };
-
-      try {
-        if (localStorage.getItem('backoffice-theme') === 'light') {
-          document.body.classList.add('theme-light');
-        }
-        if (localStorage.getItem('backoffice-xmas-theme') === '1') {
-          document.body.classList.add('theme-christmas');
-          window.renderChristmasSnow(true);
-        }
-        updateSidebarThemeLabels();
-      } catch(e) {}
-    })();
-  </script>
 
   <!-- CONTAINER DE TOAST (NOTIFICAÇÕES) -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <script defer src="js/config.js?v=30"></script>
-  <script defer src="js/core.js?v=30"></script>
-  <script defer src="js/ui.js?v=30"></script>
-  <script defer src="js/bootstrap.js?v=30"></script>
+  <script defer src="js/config.js?v=32"></script>
+  <script defer src="js/core.js?v=32"></script>
+  <script defer src="js/ui.js?v=32"></script>
+  <script defer src="js/bootstrap.js?v=32"></script>
 </body>
 </html>
