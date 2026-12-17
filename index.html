@@ -2673,6 +2673,200 @@ body.theme-light .modal-head {
   box-shadow: none !important;
 }
 
+
+/* ==========================================================================
+   V41:
+   - TEMA CLARO E MENU LATERAL IDÊNTICOS AO PORTAL GESTÃO TRUCKPAG
+   - REDESIGN UNIFICADO (REGISTROS, VISÃO E PROJEÇÃO = FILA)
+   - SEPARAÇÃO VISUAL CLARA: PARCEIROS EXTERNOS vs. SETORES INTERNOS
+   ========================================================================== */
+
+/* Menu lateral e Topbar sempre escuros no Tema Claro (idêntico ao print) */
+body.theme-light .app-sidebar {
+  background: #1C1E21 !important;
+  border-right: 1px solid #2A2D31 !important;
+}
+body.theme-light .topbar {
+  background: #141618 !important;
+  border-bottom: 1px solid #2A2D31 !important;
+}
+body.theme-light .main-wrapper {
+  background: #F4F5F7 !important;
+  min-height: calc(100vh - 54px);
+}
+
+/* Força superfícies brancas limpas nas telas REGISTROS, VISÃO e PROJEÇÃO no Tema Claro */
+body.theme-light #viewPaneQueue .filter-panel,
+body.theme-light #viewPaneQueue .kpi-box,
+body.theme-light #viewPaneQueue .product-column,
+body.theme-light #viewPaneRecords .records-filter-bar,
+body.theme-light #viewPaneRecords .table-card,
+body.theme-light #viewPaneReport .bi-filter-bar-premium,
+body.theme-light #viewPaneReport .bi-section,
+body.theme-light #viewPaneProjection .bi-projection-section {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+  border-top: 2px solid #D1D5DB !important;
+  border-radius: 3px !important;
+  color: #111827 !important;
+  box-shadow: none !important;
+}
+
+body.theme-light #viewPaneRecords .table-card-header,
+body.theme-light #viewPaneRecords table.dense-table thead tr,
+body.theme-light #viewPaneReport .bi-data-table thead,
+body.theme-light #viewPaneProjection .bi-data-table thead {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E5E7EB !important;
+}
+
+body.theme-light #viewPaneRecords table.dense-table th,
+body.theme-light #viewPaneReport .bi-data-table th,
+body.theme-light #viewPaneProjection .bi-data-table th,
+body.theme-light #viewPaneRecords .table-card-header h3,
+body.theme-light #viewPaneReport .bi-section-heading h2,
+body.theme-light #viewPaneProjection h1,
+body.theme-light #viewPaneProjection h3 {
+  color: #111827 !important;
+}
+
+body.theme-light #viewPaneRecords table.dense-table td,
+body.theme-light #viewPaneReport .bi-data-table td,
+body.theme-light #viewPaneProjection .bi-data-table td {
+  color: #374151 !important;
+  border-bottom: 1px solid #E5E7EB !important;
+}
+
+body.theme-light #viewPaneRecords table.dense-table tbody tr:nth-child(even),
+body.theme-light #viewPaneReport .bi-data-table tbody tr:nth-child(even),
+body.theme-light #viewPaneProjection .bi-data-table tbody tr:nth-child(even) {
+  background: #F9FAFB !important;
+}
+
+body.theme-light #viewPaneRecords table.dense-table tbody tr:hover,
+body.theme-light #viewPaneReport .bi-data-table tbody tr:hover,
+body.theme-light #viewPaneProjection .bi-data-table tbody tr:hover {
+  background: #F3F4F6 !important;
+}
+
+body.theme-light #viewPaneReport .bi-product-card,
+body.theme-light #viewPaneProjection .bi-projection-grid > div {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+  color: #111827 !important;
+}
+
+body.theme-light #viewPaneRecords .input-compact,
+body.theme-light #viewPaneReport .bi-filter-bar-premium select,
+body.theme-light #viewPaneReport .bi-date-filter input,
+body.theme-light #viewPaneQueue .input-compact {
+  background: #FFFFFF !important;
+  border: 1px solid #D1D5DB !important;
+  color: #111827 !important;
+  color-scheme: light !important;
+}
+
+body.theme-light #viewPaneQueue .filter-search {
+  border: none !important;
+  border-bottom: 1px solid #D1D5DB !important;
+  background: transparent !important;
+}
+
+body.theme-light #viewPaneRecords .btn-clear-filters,
+body.theme-light #viewPaneReport .bi-clear-btn,
+body.theme-light #viewPaneProjection .btn-action {
+  background: #FFFFFF !important;
+  border: 1px solid #D1D5DB !important;
+  color: #374151 !important;
+}
+
+body.theme-light #viewPaneReport .bi-step {
+  background: #F3F4F6 !important;
+  border: 1px solid #E5E7EB !important;
+  color: #111827 !important;
+}
+
+body.theme-light #viewPaneReport .bi-period-chip {
+  background: #FFFFFF !important;
+  border: 1px solid #D1D5DB !important;
+  color: #374151 !important;
+}
+
+/* Reorganização visual: PARCEIROS EXTERNOS vs. SETORES INTERNOS */
+.bi-groups-split {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 14px;
+  align-items: stretch;
+}
+@media (max-width: 1100px) {
+  .bi-groups-split {
+    grid-template-columns: 1fr;
+  }
+}
+.bi-group-box {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-top: 2px solid var(--border-strong);
+  border-radius: 3px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+body.theme-light .bi-group-box {
+  background: #F9FAFB !important;
+  border: 1px solid #E5E7EB !important;
+  border-top: 2px solid #9CA3AF !important;
+}
+.bi-group-box.bi-group-external {
+  border-top-color: #14C759 !important;
+}
+.bi-group-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  cursor: pointer;
+}
+body.theme-light .bi-group-box-head {
+  background: #FFFFFF !important;
+  border-color: #E5E7EB !important;
+}
+.bi-group-box-head.bi-card-selected {
+  border-color: #14C759 !important;
+  box-shadow: inset 3px 0 0 #14C759 !important;
+}
+.bi-group-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bi-group-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+.bi-group-title-wrap strong {
+  font-size: 12.5px;
+  color: var(--text-main);
+  font-family: var(--font-mono);
+}
+.bi-group-subgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  flex: 1;
+}
+.bi-nested-card {
+  min-height: 112px !important;
+}
+
 </style>
 </head>
 <body>
@@ -2746,7 +2940,7 @@ body.theme-light .modal-head {
   <!-- Topbar -->
   <header class="topbar topbar-centered-cta">
     <div class="brand-section">
-      <div class="brand-logo-text">Central de Demandas <span style="font-size:10px;opacity:.7;font-weight:700;margin-left:6px;">V40</span></div>
+      <div class="brand-logo-text">Central de Demandas <span style="font-size:10px;opacity:.7;font-weight:700;margin-left:6px;">V41</span></div>
     </div>
 
     <div class="topbar-center-action" id="topbarCenterNewDemand">
@@ -6540,45 +6734,46 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCW7VUUuUm1w
 
       var productCards=document.getElementById('biProductCards');
       if(productCards){
+        var extPartners = partnerRows.filter(function(r){ return r.type === 'Externo'; });
+        var intPartners = partnerRows.filter(function(r){ return r.type === 'Interno'; });
         var extActiveClass = biFilterPartnerType === 'Externo' ? ' bi-card-selected' : '';
         var intActiveClass = biFilterPartnerType === 'Interno' ? ' bi-card-selected' : '';
-        var macroGroupsHtml =
-          '<div class="bi-partner-macro-grid">' +
-            '<article class="bi-product-card bi-product-cyan bi-product-clickable' + extActiveClass + '" data-partner-type="Externo" onclick="selectBiPartnerType(this.getAttribute(\'data-partner-type\'))" title="Clique para filtrar somente parceiros externos">' +
-              '<div class="bi-product-card-top"><span>PARCEIROS EXTERNOS</span><span class="bi-type-badge ext">EXTERNO • ' + extShare + '%</span></div>' +
-              '<div class="bi-product-kpis">' +
-                '<div><strong>' + extList.length + '</strong><small>Volume concluído</small></div>' +
-                '<div><strong>' + formatBiDays(biAverage(extList)) + '</strong><small>SLA médio</small></div>' +
+
+        function renderSubPartnerCard(r) {
+          var isExt = r.type === 'Externo';
+          var isSelected = biFilterThird === r.name ? ' bi-card-selected' : '';
+          return '<article class="bi-product-card bi-product-clickable bi-nested-card' + isSelected + '" data-partner="' + escapeHtml(r.name) + '" onclick="selectBiPartner(this.getAttribute(\'data-partner\'))" title="Clique para filtrar por ' + escapeHtml(r.name) + '">' +
+            '<div class="bi-product-card-top"><span>' + escapeHtml(r.name) + '</span><span class="bi-type-badge ' + (isExt ? 'ext' : 'int') + '">' + r.share + '%</span></div>' +
+            '<div class="bi-product-kpis"><div><strong>' + r.count + '</strong><small>Concluídos</small></div><div><strong>' + formatBiDays(r.avg) + '</strong><small>SLA médio</small></div></div>' +
+            '<div class="bi-product-card-foot">' + escapeHtml(r.breakdown) + '</div>' +
+          '</article>';
+        }
+
+        var extCardsHtml = extPartners.length
+          ? '<div class="bi-group-subgrid">' + extPartners.map(renderSubPartnerCard).join('') + '</div>'
+          : '<div class="bi-empty">Sem demandas de parceiros externos no período.</div>';
+
+        var intCardsHtml = intPartners.length
+          ? '<div class="bi-group-subgrid">' + intPartners.map(renderSubPartnerCard).join('') + '</div>'
+          : '<div class="bi-empty">Sem demandas de setores internos no período.</div>';
+
+        productCards.innerHTML =
+          '<div class="bi-groups-split">' +
+            '<div class="bi-group-box bi-group-external">' +
+              '<div class="bi-group-box-head' + extActiveClass + '" data-partner-type="Externo" onclick="selectBiPartnerType(this.getAttribute(\'data-partner-type\'))" title="Clique para filtrar somente parceiros externos">' +
+                '<div class="bi-group-title-wrap"><span class="bi-group-kicker">PARCEIROS EXTERNOS</span><strong>' + extList.length + ' concluídos · SLA médio ' + formatBiDays(biAverage(extList)) + '</strong></div>' +
+                '<span class="bi-type-badge ext">' + extShare + '% do total</span>' +
               '</div>' +
-              '<div class="bi-product-card-foot">' + escapeHtml(extNames) + '</div>' +
-            '</article>' +
-            '<article class="bi-product-card bi-product-purple bi-product-clickable' + intActiveClass + '" data-partner-type="Interno" onclick="selectBiPartnerType(this.getAttribute(\'data-partner-type\'))" title="Clique para filtrar somente setores internos">' +
-              '<div class="bi-product-card-top"><span>SETORES INTERNOS</span><span class="bi-type-badge int">INTERNO • ' + intShare + '%</span></div>' +
-              '<div class="bi-product-kpis">' +
-                '<div><strong>' + intList.length + '</strong><small>Volume concluído</small></div>' +
-                '<div><strong>' + formatBiDays(biAverage(intList)) + '</strong><small>SLA médio</small></div>' +
+              extCardsHtml +
+            '</div>' +
+            '<div class="bi-group-box bi-group-internal">' +
+              '<div class="bi-group-box-head' + intActiveClass + '" data-partner-type="Interno" onclick="selectBiPartnerType(this.getAttribute(\'data-partner-type\'))" title="Clique para filtrar somente setores internos">' +
+                '<div class="bi-group-title-wrap"><span class="bi-group-kicker">SETORES INTERNOS (T.I, Financeiro, Cadastro, Control)</span><strong>' + intList.length + ' concluídos · SLA médio ' + formatBiDays(biAverage(intList)) + '</strong></div>' +
+                '<span class="bi-type-badge int">' + intShare + '% do total</span>' +
               '</div>' +
-              '<div class="bi-product-card-foot">' + escapeHtml(intNames) + '</div>' +
-            '</article>' +
+              intCardsHtml +
+            '</div>' +
           '</div>';
-
-        var subgridPartners = partnerRows.filter(function(r){ return String(r.name || '').trim().toLowerCase() !== 'movemais'; });
-        var individualPartnerCardsHtml = subgridPartners.length ? (
-          '<div class="bi-partner-subgrid">' +
-          subgridPartners.map(function(r){
-            var isExt = r.type === 'Externo';
-            var accent = isExt ? 'cyan' : 'purple';
-            var isSelected = biFilterThird === r.name ? ' bi-card-selected' : '';
-            return '<article class="bi-product-card bi-product-' + accent + ' bi-product-clickable' + isSelected + '" data-partner="' + escapeHtml(r.name) + '" onclick="selectBiPartner(this.getAttribute(\'data-partner\'))" title="Clique para filtrar por ' + escapeHtml(r.name) + '">' +
-              '<div class="bi-product-card-top"><span>' + escapeHtml(r.name) + '</span><span class="bi-type-badge ' + (isExt ? 'ext' : 'int') + '">' + r.type + ' • ' + r.share + '%</span></div>' +
-              '<div class="bi-product-kpis"><div><strong>' + r.count + '</strong><small>Concluídos</small></div><div><strong>' + formatBiDays(r.avg) + '</strong><small>SLA médio</small></div></div>' +
-              '<div class="bi-product-card-foot">' + escapeHtml(r.breakdown) + '</div>' +
-            '</article>';
-          }).join('') +
-          '</div>'
-        ) : '';
-
-        productCards.innerHTML = macroGroupsHtml + individualPartnerCardsHtml;
       }
 
       var partnerChartEl = document.getElementById('biPartnerVolumeChart');
