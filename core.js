@@ -692,15 +692,10 @@
       setSyncBadge('syncing', '⏳ Sincronizando...');
 
       flushPendingOps().then(function() {
-        var controller = new AbortController();
-        var timeoutId = setTimeout(function() { controller.abort(); }, 25000);
-
         return fetch(GOOGLE_SCRIPT_URL + "?t=" + Date.now(), {
           method: "GET",
-          redirect: "follow",
-          signal: controller.signal
+          redirect: "follow"
         }).then(function(res) {
-          clearTimeout(timeoutId);
           return res.text().then(function(txt) {
             try { return JSON.parse(txt); }
             catch(e) { throw new Error("Resposta inválida do Apps Script"); }
@@ -867,4 +862,4 @@
       if (!modalOpen && !editOpen) {
         syncFromGoogleSheets(false);
       }
-    }, 8000);
+    }, 30000);

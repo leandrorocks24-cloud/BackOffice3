@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=33">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300D659'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='900' text-anchor='middle' fill='%2306110A'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css?v=34">
 </head>
 <body>
 
@@ -686,13 +687,95 @@
 
   <!-- FLOCOS DE NEVE MINIMALISTAS (TEMA NATAL) -->
   <div class="xmas-snow-layer" id="xmasSnowLayer" style="display:none;" aria-hidden="true"></div>
+  <script>
+    (function() {
+      function injectSnowKeyframes() {
+        if (document.getElementById('tpChristmasStyles')) return;
+        var st = document.createElement('style');
+        st.id = 'tpChristmasStyles';
+        st.textContent =
+          '@keyframes tpSnowFall { 0% { transform: translate3d(0, -28px, 0) rotate(0deg); opacity: 0; } 12% { opacity: 0.85; } 88% { opacity: 0.72; } 100% { transform: translate3d(18px, 105vh, 0) rotate(220deg); opacity: 0; } }' +
+          '.xmas-snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 99990; overflow: hidden; display: none; }' +
+          'body.theme-christmas .xmas-snow-layer { display: block !important; }' +
+          '.xmas-flake { position: absolute; top: -28px; user-select: none; animation-name: tpSnowFall; animation-timing-function: linear; animation-iteration-count: infinite; color: rgba(255,255,255,0.65); text-shadow: 0 0 6px rgba(255,255,255,0.3); }' +
+          'body.theme-light.theme-christmas .xmas-flake { color: rgba(100,116,139,0.55); text-shadow: 0 1px 2px rgba(255,255,255,0.95); }';
+        (document.head || document.documentElement).appendChild(st);
+      }
+
+      window.renderChristmasSnow = function(enabled) {
+        injectSnowKeyframes();
+        var layer = document.getElementById('xmasSnowLayer');
+        if (!layer && document.body) {
+          layer = document.createElement('div');
+          layer.id = 'xmasSnowLayer';
+          layer.className = 'xmas-snow-layer';
+          layer.setAttribute('aria-hidden', 'true');
+          document.body.appendChild(layer);
+        }
+        if (!layer) return;
+        if (!enabled) {
+          layer.style.display = 'none';
+          layer.innerHTML = '';
+          return;
+        }
+        layer.style.display = 'block';
+        if (layer.children.length > 0) return;
+        var glyphs = ['❄', '❅', '❆', '•'];
+        var html = '';
+        for (var i = 0; i < 30; i++) {
+          var left = ((i * 3.32) + (i % 3) * 0.8).toFixed(2);
+          var size = (9 + (i % 4) * 2.2).toFixed(1);
+          var dur = (10 + (i % 7) * 1.9).toFixed(1);
+          var delay = (-(i * 1.13) % 13).toFixed(2);
+          var glyph = glyphs[i % glyphs.length];
+          html += '<span class="xmas-flake" style="left:' + left + '%; font-size:' + size + 'px; animation-duration:' + dur + 's; animation-delay:' + delay + 's;">' + glyph + '</span>';
+        }
+        layer.innerHTML = html;
+      };
+
+      function updateSidebarThemeLabels() {
+        var light = document.body.classList.contains('theme-light');
+        var xmas = document.body.classList.contains('theme-christmas');
+        var icon = document.getElementById('themeToggleIcon');
+        if (icon) icon.textContent = light ? '☾' : '☀';
+        var txt = document.getElementById('themeToggleText');
+        if (txt) txt.textContent = light ? 'Tema Escuro' : 'Tema Claro';
+        var xbtn = document.getElementById('xmasThemeToggle');
+        if (xbtn) xbtn.classList.toggle('active-xmas', xmas);
+        var xtxt = document.getElementById('xmasToggleText');
+        if (xtxt) xtxt.textContent = xmas ? 'Natal: Ativo' : 'Tema Natal';
+      }
+
+      window.toggleChristmasTheme = function() {
+        var active = document.body.classList.toggle('theme-christmas');
+        updateSidebarThemeLabels();
+        window.renderChristmasSnow(active);
+        try { localStorage.setItem('backoffice-xmas-theme', active ? '1' : '0'); } catch(e) {}
+        if (typeof showToast === 'function') {
+          showToast(active ? 'Tema minimalista de Natal ativado ❄' : 'Tema de Natal desativado');
+        }
+      };
+
+      try {
+        if (localStorage.getItem('backoffice-theme') === 'light') {
+          document.body.classList.add('theme-light');
+        }
+        if (localStorage.getItem('backoffice-xmas-theme') === '1') {
+          document.body.classList.add('theme-christmas');
+          window.renderChristmasSnow(true);
+        }
+        updateSidebarThemeLabels();
+      } catch(e) {}
+    })();
+  </script>
+
 
   <!-- CONTAINER DE TOAST (NOTIFICAÇÕES) -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <script defer src="js/config.js?v=33"></script>
-  <script defer src="js/core.js?v=33"></script>
-  <script defer src="js/ui.js?v=33"></script>
-  <script defer src="js/bootstrap.js?v=33"></script>
+  <script defer src="js/config.js?v=34"></script>
+  <script defer src="js/core.js?v=34"></script>
+  <script defer src="js/ui.js?v=34"></script>
+  <script defer src="js/bootstrap.js?v=34"></script>
 </body>
 </html>

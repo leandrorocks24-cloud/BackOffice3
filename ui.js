@@ -249,6 +249,7 @@
       if (xtxt) xtxt.textContent = xmas ? 'Natal: Ativo' : 'Tema Natal';
     }
 
+    window.toggleChristmasTheme = toggleChristmasTheme;
     function toggleChristmasTheme() {
       var active = document.body.classList.toggle('theme-christmas');
       syncThemeSidebarLabels();
@@ -259,6 +260,7 @@
       }
     }
 
+    window.triggerChristmasTreeMagic = triggerChristmasTreeMagic;
     function triggerChristmasTreeMagic(e) {
       if (e) e.stopPropagation();
       var treeCard = document.getElementById('sidebarXmasTreeCard');
@@ -291,6 +293,7 @@
       }, 1350);
     }
 
+    window.toggleTheme = toggleTheme;
     function toggleTheme() {
       var light = document.body.classList.toggle('theme-light');
       syncThemeSidebarLabels();
