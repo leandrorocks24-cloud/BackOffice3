@@ -1772,6 +1772,166 @@ body.theme-light.theme-christmas .sidebar-tool-btn { color: #CBD5E1; }
   border-color: var(--border-subtle);
 }
 
+
+/* ==========================================================================
+   V37: VISUAL EXECUTIVO / GERENCIAL (SÓBRIO, MINIMALISTA E MENOS COLORIDO)
+   ========================================================================== */
+:root {
+  --tp-green: #10B981;
+  --tp-green-hover: #059669;
+  --tp-green-subtle: rgba(16, 185, 129, 0.08);
+  --tp-green-border: rgba(16, 185, 129, 0.22);
+
+  --accent-blue: #64748B;
+  --accent-blue-subtle: rgba(100, 116, 139, 0.10);
+  --accent-blue-border: rgba(100, 116, 139, 0.24);
+
+  --accent-purple: #64748B;
+  --accent-purple-subtle: rgba(100, 116, 139, 0.10);
+  --accent-purple-border: rgba(100, 116, 139, 0.24);
+
+  --status-danger: #EF4444;
+  --status-danger-subtle: rgba(239, 68, 68, 0.08);
+  --status-danger-border: rgba(239, 68, 68, 0.24);
+
+  --status-warn: #D97706;
+  --status-warn-subtle: rgba(217, 119, 6, 0.08);
+  --status-warn-border: rgba(217, 119, 6, 0.24);
+
+  --bg-base: #0C0F14;
+  --bg-surface: #12161D;
+  --bg-card: #161B24;
+  --bg-card-hover: #1C222E;
+  --bg-input: #0F131A;
+  --bg-sidebar: #0E1117;
+
+  --border-subtle: #222936;
+  --border-strong: #2E3748;
+  --border-focus: #10B981;
+
+  --text-main: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-subtle: #64748B;
+}
+
+body.theme-light {
+  --tp-green: #047857;
+  --tp-green-hover: #065F46;
+  --tp-green-subtle: rgba(4, 120, 87, 0.07);
+  --tp-green-border: rgba(4, 120, 87, 0.20);
+
+  --accent-blue: #334155;
+  --accent-blue-subtle: #F1F5F9;
+  --accent-blue-border: #CBD5E1;
+
+  --accent-purple: #475569;
+  --accent-purple-subtle: #F1F5F9;
+  --accent-purple-border: #CBD5E1;
+
+  --bg-base: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F8FAFC;
+  --bg-input: #F1F5F9;
+  --bg-sidebar: #FFFFFF;
+
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+}
+
+/* Remove brilho excessivo do CTA principal */
+.topbar-new-demand-btn {
+  box-shadow: none !important;
+  border: 1px solid var(--tp-green-border) !important;
+}
+
+/* Bordas laterais dos cards sóbrias (tons neutros/executivos) */
+.progress-card.prod-pedagio { border-left-color: #3B82F6 !important; }
+.progress-card.prod-abastecimento { border-left-color: #10B981 !important; }
+.progress-card.prod-manutencao { border-left-color: #64748B !important; }
+
+/* Badges de produto discretos */
+.badge-ped, .badge-aba, .badge-man {
+  background: var(--bg-input) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+/* KPIs mais limpos e gerenciais */
+.kpi-box {
+  border-top: 2px solid var(--border-strong);
+  box-shadow: none !important;
+}
+.kpi-box.kpi-success { border-top-color: var(--tp-green); }
+.kpi-box.kpi-danger { border-top-color: var(--status-danger); }
+.kpi-box.kpi-info { border-top-color: #475569; }
+.kpi-val-blue { color: var(--text-main) !important; }
+
+/* Colunas da Fila mais sóbrias */
+.product-column {
+  box-shadow: none !important;
+  border-top: 2px solid var(--border-strong) !important;
+}
+.product-column-head {
+  color: var(--text-main) !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+body.theme-light:not(.theme-christmas) .product-column-head {
+  background: #F1F5F9 !important;
+  color: #0F172A !important;
+  border: 1px solid #E2E8F0 !important;
+}
+body.theme-light:not(.theme-christmas) .product-column-head .col-count-badge {
+  background: #FFFFFF !important;
+  color: #334155 !important;
+  border-color: #CBD5E1 !important;
+}
+
+/* Visão / Projeção executiva (menos arco-íris) */
+.bi-section-macro, .bi-projection-section {
+  border-top: 2px solid var(--border-strong) !important;
+}
+.bi-product-card::before,
+.bi-product-purple::before {
+  background: var(--border-strong) !important;
+}
+.bi-step, .bi-step-blue, .bi-step-purple {
+  background: var(--bg-input) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+.bi-bar-fill, .bi-fill-orange {
+  background: #334155 !important;
+}
+body:not(.theme-light) .bi-bar-fill,
+body:not(.theme-light) .bi-fill-orange {
+  background: #475569 !important;
+}
+.bi-partner-tag, .bi-type-badge.ext, .bi-type-badge.int {
+  background: var(--bg-input) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+.th-sla-medio, .td-sla-medio { color: var(--text-main) !important; }
+.th-sla-oficial, .td-sla-oficial { color: var(--tp-green) !important; }
+
+/* Drawer & Modal sóbrios */
+.modal-callout-purple, .modal-callout-green, .modal-callout-indigo, .modal-callout-neutral {
+  background: var(--bg-input) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+.sla-indicator-box {
+  background: var(--bg-input) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-left: 3px solid var(--border-strong) !important;
+}
+.customer-message-box {
+  border-left: 3px solid var(--tp-green) !important;
+  border-color: var(--border-subtle) !important;
+}
+
 </style>
 </head>
 <body>
@@ -1845,7 +2005,7 @@ body.theme-light.theme-christmas .sidebar-tool-btn { color: #CBD5E1; }
   <!-- Topbar -->
   <header class="topbar topbar-centered-cta">
     <div class="brand-section">
-      <div class="brand-logo-text">Central de Demandas <span style="font-size:10px;opacity:.7;font-weight:700;margin-left:6px;">V35</span></div>
+      <div class="brand-logo-text">Central de Demandas <span style="font-size:10px;opacity:.7;font-weight:700;margin-left:6px;">V37</span></div>
     </div>
 
     <div class="topbar-center-action" id="topbarCenterNewDemand">
@@ -2181,7 +2341,7 @@ body.theme-light.theme-christmas .sidebar-tool-btn { color: #CBD5E1; }
           <div class="edit-grid-2">
             <div>
               <label class="edit-label">Terceiro / Setor</label>
-              <select class="edit-select" id="editDrawerTerceiro" required>
+              <select class="edit-select" id="editDrawerTerceiro" required onchange="onEditDrawerTerceiroChange()">
                 <option value="">Selecione o responsável...</option>
                 <option value="MoveMais">MoveMais</option>
                 <option value="ConnectCar">ConnectCar</option>
@@ -2385,7 +2545,7 @@ body.theme-light.theme-christmas .sidebar-tool-btn { color: #CBD5E1; }
 
         <div class="form-col-full">
           <label class="field-label">Terceiro / Setor *</label>
-          <select class="field-select" name="terceiro" id="modalTerceiroSelect" required>
+          <select class="field-select" name="terceiro" id="modalTerceiroSelect" required onchange="onModalTerceiroChange()">
             <option value="">Selecione o responsável...</option>
             <option value="MoveMais">MoveMais</option>
             <option value="ConnectCar">ConnectCar</option>
@@ -4772,9 +4932,6 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCW7VUUuUm1w
       
       if (needsLink) {
         linkGroup.style.display = 'block';
-        if (bitrixRequiredSols.indexOf(sol) !== -1) linkLabel.innerText = 'Título do E-mail (Obrigatório) *';
-        else if (prod === 'PEDÁGIO' && ['Integração API', 'Exceção VPO'].indexOf(sol) !== -1) linkLabel.innerText = 'Título do E-mail (Obrigatório) *';
-        else linkLabel.innerText = 'Título do E-mail (Obrigatório) *';
       } else {
         linkGroup.style.display = 'none';
       }
@@ -4799,6 +4956,24 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCW7VUUuUm1w
         terceiroSel.value = 'Financeiro';
       } else if (sol === 'Rastreamento cartão') {
         terceiroSel.value = 'Cadastro';
+      }
+      onEditDrawerTerceiroChange();
+    }
+
+    function onEditDrawerTerceiroChange() {
+      var terceiroSel = document.getElementById('editDrawerTerceiro');
+      var linkLabel = document.getElementById('editDrawerLinkLabel');
+      var linkInput = document.getElementById('editDrawerLink');
+      if (!terceiroSel || !linkLabel || !linkInput) return;
+      var isTI = String(terceiroSel.value || '').trim().toUpperCase() === 'T.I';
+      if (isTI) {
+        linkLabel.innerText = 'Link do Card Bitrix (Obrigatório) *';
+        linkInput.type = 'url';
+        linkInput.placeholder = 'https://truckpag.bitrix24.com.br/...';
+      } else {
+        linkLabel.innerText = 'Título do E-mail (Obrigatório) *';
+        linkInput.type = 'text';
+        linkInput.placeholder = 'Ex.: Contestação passagem placa ABC1D23';
       }
     }
 
@@ -4926,7 +5101,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCW7VUUuUm1w
         ['Contestação', 'Isenção', 'Cancelamento', 'Cobrança fora da TAG'].indexOf(newSol) !== -1 ||
         (newProd === 'PEDÁGIO' && ['Integração API', 'Exceção VPO'].indexOf(newSol) !== -1);
       if (needsLink && !newLink && activeSelectedTicket.status !== 'Concluído') {
-        showToast("O Título do E-mail é obrigatório.", true);
+        showToast((String((newTerceiro || "")).trim().toUpperCase() === "T.I") ? "O Link do Card Bitrix é obrigatório." : "O Título do E-mail é obrigatório.", true);
         return;
       }
       if (newProd === 'PEDÁGIO' && newSol === 'Exceção VPO') newTerceiro = 'MoveMais';
@@ -5279,6 +5454,23 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCW7VUUuUm1w
       return getResponsibleSector(ticket.product, ticket.solicitacao) || ticket.terceiro || 'Outros';
     }
 
+    function onModalTerceiroChange() {
+      var terceiroSel = document.getElementById('modalTerceiroSelect');
+      var linkLabel = document.getElementById('modalLinkLabel');
+      var linkInput = document.getElementById('modalLinkInput');
+      if (!terceiroSel || !linkLabel || !linkInput) return;
+      var isTI = String(terceiroSel.value || '').trim().toUpperCase() === 'T.I';
+      if (isTI) {
+        linkLabel.innerText = 'Link do Card Bitrix (Obrigatório) *';
+        linkInput.type = 'url';
+        linkInput.placeholder = 'https://truckpag.bitrix24.com.br/...';
+      } else {
+        linkLabel.innerText = 'Título do E-mail (Obrigatório) *';
+        linkInput.type = 'text';
+        linkInput.placeholder = 'Ex.: E-mail de contestação / erro de integração...';
+      }
+    }
+
     function onModalServiceChange() {
       var serv = document.getElementById('modalServiceSelect').value;
       var prod = normalizeProduct(document.getElementById('modalProductSelect').value);
@@ -5299,8 +5491,6 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCW7VUUuUm1w
         (prod === 'PEDÁGIO' && ['Integração API', 'Exceção VPO'].indexOf(serv) !== -1);
 
       linkGroup.style.display = needsLink ? 'block' : 'none';
-      linkLabel.innerText = bitrixRequiredSols.indexOf(serv) !== -1 ? 'Título do E-mail (Obrigatório) *' :
-        (prod === 'PEDÁGIO' && ['Integração API', 'Exceção VPO'].indexOf(serv) !== -1 ? 'Título do E-mail (Obrigatório) *' : 'Título do E-mail (Obrigatório) *');
 
       if (prod === 'MANUTENÇÃO' && serv === 'Outros') {
         descLabel.innerText = 'Descrição detalhada do Assunto * (Obrigatório)';
@@ -5323,6 +5513,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCW7VUUuUm1w
       } else if (serv === 'Rastreamento cartão') {
         terceiroSel.value = 'Cadastro';
       }
+      onModalTerceiroChange();
 
       returnInput.required = !!fixedDays || isManualExemption;
       returnInput.readOnly = !!fixedDays;
@@ -5376,7 +5567,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCW7VUUuUm1w
         ['Contestação', 'Isenção', 'Cancelamento', 'Cobrança fora da TAG'].indexOf(serv) !== -1 ||
         (prod === 'PEDÁGIO' && ['Integração API', 'Exceção VPO'].indexOf(serv) !== -1);
       if (needsLink && !linkVal) {
-        showToast("O Título do E-mail é obrigatório.", true);
+        showToast((String((f.terceiro && f.terceiro.value || "")).trim().toUpperCase() === "T.I") ? "O Link do Card Bitrix é obrigatório." : "O Título do E-mail é obrigatório.", true);
         return;
       }
       if (prod === 'MANUTENÇÃO' && serv === 'Outros' && !f.desc.value.trim()) {
