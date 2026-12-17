@@ -2433,6 +2433,246 @@ body.theme-light .modal-head {
   color: var(--text-main) !important;
 }
 
+
+/* ==========================================================================
+   V40:
+   - TEMA CLARO IDÊNTICO AO PORTAL GESTÃO (TOPBAR E SIDEBAR ESCUROS + CONTEÚDO CLARO)
+   - ALINHAMENTO PERFEITO EM "01 RESULTADO POR PARCEIRO" (TELA VISÃO)
+   - DESIGN UNIFICADO DA "FILA" EM REGISTROS, VISÃO E PROJEÇÃO
+   ========================================================================== */
+
+/* 1) Tema Claro = Gestão TruckPag (image_a772c1.png) */
+body.theme-light {
+  --tp-green: #14C759;
+  --tp-green-hover: #10B04E;
+  --tp-green-subtle: rgba(20, 199, 89, 0.10);
+  --tp-green-border: rgba(20, 199, 89, 0.35);
+
+  --bg-base: #F4F5F7;        /* Fundo cinza bem claro da área principal */
+  --bg-topbar: #141414;      /* Topbar escura igual ao Gestão */
+  --bg-sidebar: #1D1F21;     /* Sidebar escura igual ao Gestão */
+  --bg-surface: #FFFFFF;     /* Painéis/Cards brancos */
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F3F4F6;
+  --bg-row-alt: #F9FAFB;     /* Zebra striping sutil nas tabelas */
+  --bg-input: #FFFFFF;
+
+  --border-subtle: #E5E7EB;
+  --border-strong: #D1D5DB;
+  --border-focus: #14C759;
+
+  --text-main: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6B7280;
+  --text-subtle: #9CA3AF;
+}
+
+/* Sidebar escura no tema claro (idêntico ao Gestão) */
+body.theme-light .app-sidebar {
+  background: #1D1F21 !important;
+  border-right: 1px solid #2C2F33 !important;
+  color: #E5E7EB !important;
+}
+body.theme-light .app-sidebar .sidebar-brand {
+  color: #14C759 !important;
+}
+body.theme-light .app-sidebar .sidebar-brand span {
+  color: #9CA3AF !important;
+}
+body.theme-light .app-sidebar .sidebar-toggle {
+  background: #272A2E !important;
+  border-color: #363A40 !important;
+  color: #D1D5DB !important;
+}
+body.theme-light .app-sidebar .sidebar-toggle:hover {
+  color: #FFFFFF !important;
+  border-color: #4B5563 !important;
+}
+body.theme-light .app-sidebar .sidebar-nav .tab-btn {
+  color: #D1D5DB !important;
+  border-left: 3px solid transparent !important;
+}
+body.theme-light .app-sidebar .sidebar-nav .tab-btn:hover {
+  background: #272A2E !important;
+  color: #FFFFFF !important;
+}
+body.theme-light .app-sidebar .sidebar-nav .tab-btn.active {
+  background: #2B2F33 !important;
+  color: #14C759 !important;
+  border-left: 3px solid #14C759 !important;
+}
+body.theme-light .app-sidebar .sidebar-tools {
+  border-top-color: #2C2F33 !important;
+}
+body.theme-light .app-sidebar .sidebar-tools-label {
+  color: #6B7280 !important;
+}
+body.theme-light .app-sidebar .sidebar-tool-btn {
+  color: #D1D5DB !important;
+}
+body.theme-light .app-sidebar .sidebar-tool-btn:hover {
+  background: #272A2E !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+body.theme-light .app-sidebar .sidebar-tool-btn > span:first-child {
+  color: #14C759 !important;
+}
+
+/* Topbar escura no tema claro (idêntico ao Gestão) */
+body.theme-light .topbar {
+  background: #141414 !important;
+  border-bottom: 1px solid #262626 !important;
+  color: #F3F4F6 !important;
+}
+body.theme-light .topbar .brand-logo-text {
+  color: #14C759 !important;
+}
+body.theme-light .topbar .operator-pill {
+  color: #D1D5DB !important;
+  border-bottom-color: #4B5563 !important;
+}
+body.theme-light .topbar .operator-pill select {
+  color: #FFFFFF !important;
+  color-scheme: dark !important;
+}
+body.theme-light .topbar .sync-status {
+  color: #14C759 !important;
+  border-color: rgba(20, 199, 89, 0.4) !important;
+  background: rgba(20, 199, 89, 0.08) !important;
+}
+body.theme-light .topbar .topbar-new-demand-btn {
+  background: #14C759 !important;
+  color: #08120B !important;
+}
+
+/* Tabelas e cabeçalhos no Tema Claro (idêntico ao Gestão) */
+body.theme-light table.dense-table thead tr,
+body.theme-light .bi-data-table thead,
+body.theme-light #viewPaneRecords .table-card-header {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E5E7EB !important;
+}
+body.theme-light table.dense-table th,
+body.theme-light .bi-data-table th {
+  color: #111827 !important;
+  font-weight: 700 !important;
+}
+body.theme-light table.dense-table tbody tr:nth-child(even),
+body.theme-light .bi-data-table tbody tr:nth-child(even) {
+  background: #F9FAFB !important;
+}
+body.theme-light table.dense-table tbody tr:hover,
+body.theme-light .bi-data-table tbody tr:hover {
+  background: #F3F4F6 !important;
+}
+body.theme-light .product-column-head {
+  background: #F9FAFB !important;
+  color: #111827 !important;
+  border-bottom: 1px solid #E5E7EB !important;
+}
+body.theme-light .product-column-head .col-count-badge {
+  background: #FFFFFF !important;
+  color: #374151 !important;
+  border-color: #D1D5DB !important;
+}
+body.theme-light .bi-bar-track {
+  background: #F3F4F6 !important;
+  border-color: #E5E7EB !important;
+}
+body.theme-light .bi-bar-fill,
+body.theme-light .bi-fill-orange,
+body.theme-light .bi-fill-cyan {
+  background: #6B7280 !important;
+}
+body.theme-light .drawer-header,
+body.theme-light .modal-head {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E5E7EB !important;
+}
+
+/* 2) Alinhamento perfeito em "01 Resultado por parceiro" (Tela Visão) */
+#biProductCards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bi-partner-macro-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin-bottom: 0 !important;
+  align-items: stretch !important;
+}
+.bi-partner-subgrid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-items: stretch !important;
+}
+@media (max-width: 1200px) {
+  .bi-partner-subgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 720px) {
+  .bi-partner-macro-grid,
+  .bi-partner-subgrid {
+    grid-template-columns: 1fr !important;
+  }
+}
+#viewPaneReport .bi-product-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  height: 100% !important;
+  min-height: 128px !important;
+  box-sizing: border-box !important;
+  border-top: 2px solid var(--border-strong) !important;
+}
+#viewPaneReport .bi-product-card-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  min-height: 22px !important;
+}
+#viewPaneReport .bi-product-kpis {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+  margin: 12px 0 !important;
+  align-items: end !important;
+}
+#viewPaneReport .bi-product-card-foot {
+  margin-top: auto !important;
+  padding-top: 8px !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  min-height: 26px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* 3) Padronização visual da "Fila" em Registros, Visão e Projeção */
+#viewPaneRecords .records-filter-bar,
+#viewPaneReport .bi-filter-bar-premium,
+#viewPaneQueue .filter-panel {
+  border-radius: 3px !important;
+  border: 1px solid var(--border-subtle) !important;
+  background: var(--bg-surface) !important;
+  box-shadow: none !important;
+}
+#viewPaneRecords .table-card,
+#viewPaneReport .bi-section,
+#viewPaneProjection .bi-projection-section,
+#viewPaneQueue .product-column {
+  border-radius: 3px !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-top: 2px solid var(--border-strong) !important;
+  background: var(--bg-surface) !important;
+  box-shadow: none !important;
+}
+
 </style>
 </head>
 <body>
@@ -2506,7 +2746,7 @@ body.theme-light .modal-head {
   <!-- Topbar -->
   <header class="topbar topbar-centered-cta">
     <div class="brand-section">
-      <div class="brand-logo-text">Central de Demandas <span style="font-size:10px;opacity:.7;font-weight:700;margin-left:6px;">V39</span></div>
+      <div class="brand-logo-text">Central de Demandas <span style="font-size:10px;opacity:.7;font-weight:700;margin-left:6px;">V40</span></div>
     </div>
 
     <div class="topbar-center-action" id="topbarCenterNewDemand">
