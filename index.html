@@ -2219,6 +2219,220 @@ table.dense-table td,
   letter-spacing: -0.3px !important;
 }
 
+
+/* ==========================================================================
+   V39: DESIGN UNIFICADO EM TODAS AS TELAS (FILA, REGISTROS, VISÃO, PROJEÇÃO, DRAWER, MODAL)
+   ========================================================================== */
+
+/* Hierarquia de Títulos e Breadcrumbs em todas as telas */
+.bi-page-heading {
+  padding-bottom: 12px !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  margin-bottom: 16px !important;
+}
+.bi-page-heading h1 {
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  color: var(--text-main) !important;
+  margin: 2px 0 3px !important;
+}
+.bi-page-heading p {
+  font-size: 12px !important;
+  color: var(--text-muted) !important;
+}
+.bi-period-chip {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text-secondary) !important;
+  border-radius: 2px !important;
+  font-size: 11px !important;
+  padding: 5px 10px !important;
+}
+
+/* REGISTROS (viewPaneRecords) */
+#viewPaneRecords .records-filter-bar {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 3px !important;
+  padding: 12px 14px !important;
+}
+#viewPaneRecords .table-card-header {
+  background: #212121 !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+body.theme-light #viewPaneRecords .table-card-header {
+  background: #F5F5F5 !important;
+}
+#viewPaneRecords .table-count-pill {
+  color: var(--text-secondary) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+}
+#viewPaneRecords .btn-row-reopen,
+#viewPaneRecords .btn-row-edit,
+#viewPaneRecords .btn-row-delete {
+  background: transparent !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text-secondary) !important;
+  border-radius: 2px !important;
+  padding: 4px 8px !important;
+}
+#viewPaneRecords .btn-row-reopen:hover {
+  border-color: var(--status-warn) !important;
+  color: var(--status-warn) !important;
+}
+#viewPaneRecords .btn-row-edit:hover {
+  border-color: var(--tp-green) !important;
+  color: var(--tp-green) !important;
+}
+#viewPaneRecords .btn-row-delete:hover {
+  border-color: var(--status-danger) !important;
+  color: var(--status-danger) !important;
+}
+
+/* VISÃO (viewPaneReport) */
+#viewPaneReport .bi-filter-bar-premium {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 3px !important;
+  padding: 12px 14px !important;
+}
+#viewPaneReport .bi-section {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-top: 2px solid var(--border-strong) !important;
+  border-radius: 3px !important;
+  padding: 16px !important;
+}
+#viewPaneReport .bi-product-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 2px !important;
+  padding: 14px !important;
+}
+#viewPaneReport .bi-product-card::before {
+  display: none !important;
+}
+#viewPaneReport .bi-product-card.bi-card-selected {
+  border-color: var(--tp-green) !important;
+  box-shadow: inset 3px 0 0 var(--tp-green) !important;
+}
+#viewPaneReport .bi-product-kpis strong {
+  color: var(--text-main) !important;
+  font-family: var(--font-mono) !important;
+}
+#viewPaneReport .bi-step {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text-main) !important;
+  border-radius: 2px !important;
+  width: 26px !important;
+  height: 26px !important;
+  font-size: 10.5px !important;
+}
+#viewPaneReport .bi-bar-track {
+  background: var(--bg-input) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 2px !important;
+  height: 9px !important;
+}
+#viewPaneReport .bi-bar-fill {
+  background: #525252 !important;
+  border-radius: 1px !important;
+}
+#viewPaneReport .bi-micro-toolbar {
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+}
+
+/* PROJEÇÃO (viewPaneProjection) */
+#viewPaneProjection .bi-projection-section {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-top: 2px solid var(--border-strong) !important;
+  border-radius: 3px !important;
+  padding: 16px !important;
+}
+#viewPaneProjection .bi-projection-grid > div {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 2px !important;
+  padding: 14px !important;
+}
+#viewPaneProjection .bi-bar-fill,
+#viewPaneProjection .bi-fill-orange,
+#viewPaneProjection .bi-fill-cyan {
+  background: #525252 !important;
+}
+
+/* DRAWER LATERAL & MODAL NOVA DEMANDA */
+.drawer-header,
+.modal-head {
+  background: #212121 !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+body.theme-light .drawer-header,
+body.theme-light .modal-head {
+  background: #F5F5F5 !important;
+}
+.drawer-body,
+.modal-form {
+  background: var(--bg-base) !important;
+}
+.contact-clean-box,
+.detail-cell,
+.pareceres-box,
+#drawerProgressClocks,
+.drawer-edit-form {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 2px !important;
+}
+.drawer-edit-form {
+  border-color: var(--tp-green-border) !important;
+}
+.badge-solicitation {
+  background: var(--bg-card) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 2px !important;
+}
+.sla-final-highlight {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--tp-green-border) !important;
+  border-radius: 2px !important;
+  color: var(--tp-green) !important;
+}
+.sla-metric-pill {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 2px !important;
+}
+.sla-metric-pill.historical .sla-pill-num {
+  color: var(--text-main) !important;
+}
+.sla-metric-pill.official .sla-pill-num {
+  color: var(--tp-green) !important;
+}
+.sla-ref-badge {
+  background: var(--bg-card) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 2px !important;
+}
+.sla-ref-badge.has-official {
+  color: var(--tp-green) !important;
+  border-color: var(--tp-green-border) !important;
+}
+.complementary-text {
+  background: var(--bg-input) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 2px !important;
+}
+.drawer-val-neutral {
+  color: var(--text-main) !important;
+}
+
 </style>
 </head>
 <body>
@@ -2292,7 +2506,7 @@ table.dense-table td,
   <!-- Topbar -->
   <header class="topbar topbar-centered-cta">
     <div class="brand-section">
-      <div class="brand-logo-text">Central de Demandas <span style="font-size:10px;opacity:.7;font-weight:700;margin-left:6px;">V38</span></div>
+      <div class="brand-logo-text">Central de Demandas <span style="font-size:10px;opacity:.7;font-weight:700;margin-left:6px;">V39</span></div>
     </div>
 
     <div class="topbar-center-action" id="topbarCenterNewDemand">
@@ -2702,7 +2916,7 @@ table.dense-table td,
           </div>
           <div class="detail-cell full">
             <div class="detail-cell-label">Terceiro / Setor Acionado</div>
-            <div class="detail-cell-val" style="color:#38BDF8;" id="drawerThirdVal">-</div>
+            <div class="detail-cell-val" id="drawerThirdVal" class="drawer-val-neutral">-</div>
           </div>
           <div class="detail-cell full sla-indicator-box" id="drawerHistoricalSla" style="display:none;">
             <div class="sla-indicator-head">
@@ -2722,7 +2936,7 @@ table.dense-table td,
           <div class="detail-cell full" id="drawerBitrixCell" style="display:none;">
             <div class="detail-cell-label" id="drawerBitrixLabel">Link (E-mail/Chamado)</div>
             <div class="detail-cell-val">
-              <a href="#" target="_blank" rel="noreferrer" style="color:#818CF8; font-weight:800;" id="drawerBitrixLink">
+              <a href="#" target="_blank" rel="noreferrer" style="color:var(--tp-green); font-weight:700; text-decoration:underline;" id="drawerBitrixLink">
                 Acessar Referência ↗
               </a>
             </div>
