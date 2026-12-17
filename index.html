@@ -1932,6 +1932,293 @@ body:not(.theme-light) .bi-fill-orange {
   border-color: var(--border-subtle) !important;
 }
 
+
+/* ==========================================================================
+   V38: DESIGN OFICIAL PORTAL TRUCKPAG (CINZA CARVÃO FLAT + VERDE PONTUAL)
+   ========================================================================== */
+:root {
+  --tp-green: #14C759;
+  --tp-green-hover: #10B04E;
+  --tp-green-subtle: rgba(20, 199, 89, 0.12);
+  --tp-green-border: rgba(20, 199, 89, 0.35);
+
+  --bg-base: #141414;
+  --bg-topbar: #1E1E1E;
+  --bg-sidebar: #212121;
+  --bg-surface: #212121;
+  --bg-card: #262626;
+  --bg-card-hover: #2E2E2E;
+  --bg-row-alt: #2A2A2A;
+  --bg-input: #1A1A1A;
+
+  --border-subtle: #333333;
+  --border-strong: #404040;
+  --border-focus: #14C759;
+
+  --text-main: #F5F5F5;
+  --text-secondary: #D4D4D4;
+  --text-muted: #9E9E9E;
+  --text-subtle: #737373;
+
+  --status-danger: #EF4444;
+  --status-danger-subtle: rgba(239, 68, 68, 0.12);
+  --status-danger-border: rgba(239, 68, 68, 0.32);
+
+  --status-warn: #E5A000;
+  --status-warn-subtle: rgba(229, 160, 0, 0.12);
+  --status-warn-border: rgba(229, 160, 0, 0.32);
+
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+body.theme-light {
+  --tp-green: #0B873C;
+  --tp-green-hover: #086B2F;
+  --tp-green-subtle: rgba(11, 135, 60, 0.08);
+  --tp-green-border: rgba(11, 135, 60, 0.25);
+
+  --bg-base: #F2F2F2;
+  --bg-topbar: #FFFFFF;
+  --bg-sidebar: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F7F7F7;
+  --bg-row-alt: #FAFAFA;
+  --bg-input: #F5F5F5;
+
+  --border-subtle: #E0E0E0;
+  --border-strong: #CCCCCC;
+
+  --text-main: #1F1F1F;
+  --text-secondary: #404040;
+  --text-muted: #666666;
+  --text-subtle: #8C8C8C;
+}
+
+/* Base Flat & Crisp */
+body {
+  background-color: var(--bg-base) !important;
+  color: var(--text-main) !important;
+}
+
+/* Topbar oficial */
+.topbar {
+  background: var(--bg-topbar) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  box-shadow: none !important;
+  padding: 10px 24px !important;
+}
+.brand-logo-text {
+  color: var(--tp-green) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.3px !important;
+}
+.topbar-new-demand-btn {
+  background: var(--tp-green) !important;
+  color: #0B140E !important;
+  border-radius: 3px !important;
+  border: none !important;
+  font-weight: 800 !important;
+  box-shadow: none !important;
+}
+body.theme-light .topbar-new-demand-btn {
+  color: #FFFFFF !important;
+}
+.operator-pill {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border-strong) !important;
+  border-radius: 0 !important;
+  padding: 4px 6px !important;
+}
+.sync-status {
+  border-radius: 3px !important;
+  background: transparent !important;
+  border: 1px solid var(--tp-green-border) !important;
+}
+
+/* Sidebar oficial */
+.app-sidebar {
+  background: var(--bg-sidebar) !important;
+  border-right: 1px solid var(--border-subtle) !important;
+  box-shadow: none !important;
+}
+.sidebar-brand {
+  color: var(--tp-green) !important;
+}
+.sidebar-toggle {
+  background: transparent !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 3px !important;
+}
+.sidebar-nav .tab-btn {
+  border-radius: 2px !important;
+  color: var(--text-secondary) !important;
+  border: none !important;
+  border-left: 3px solid transparent !important;
+}
+.sidebar-nav .tab-btn:hover {
+  background: var(--bg-card-hover) !important;
+  color: var(--text-main) !important;
+}
+.sidebar-nav .tab-btn.active {
+  background: #2C2C2C !important;
+  color: var(--tp-green) !important;
+  border-left: 3px solid var(--tp-green) !important;
+}
+body.theme-light .sidebar-nav .tab-btn.active {
+  background: #F0F9F3 !important;
+  color: var(--tp-green) !important;
+}
+
+/* Containers, KPIs, Colunas e Cards com bordas retas (Portal TruckPag) */
+.filter-panel,
+.kpi-box,
+.product-column,
+.table-card,
+.records-filter-bar,
+.bi-filter-bar-premium,
+.bi-section,
+.bi-product-card,
+.modal-card,
+.drawer-content {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+
+.bi-section-macro, .bi-projection-section {
+  border-top: 1px solid var(--border-strong) !important;
+}
+
+.progress-card.card-readable {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-left-width: 3px !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.progress-card.card-readable:hover {
+  background: var(--bg-card-hover) !important;
+  border-color: var(--border-strong) !important;
+  transform: none !important;
+}
+
+.kpi-box {
+  border-top: 2px solid var(--border-strong) !important;
+}
+.kpi-box.kpi-success { border-top-color: var(--tp-green) !important; }
+.kpi-box.kpi-danger { border-top-color: var(--status-danger) !important; }
+.kpi-box.kpi-info { border-top-color: var(--text-subtle) !important; }
+
+.product-column-head {
+  background: transparent !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  color: var(--text-main) !important;
+  border-radius: 0 !important;
+}
+.product-column-head .col-count-badge {
+  background: #2C2C2C !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 2px !important;
+  color: var(--text-main) !important;
+}
+
+/* Inputs com visual limpo e borda inferior ou fina */
+.input-compact,
+.field-input, .field-select, .field-textarea,
+.edit-input, .edit-select, .edit-textarea,
+.bi-filter-bar-premium select, .bi-date-filter input {
+  background: var(--bg-input) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 2px !important;
+  color: var(--text-main) !important;
+}
+.filter-search {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border-strong) !important;
+  border-radius: 0 !important;
+  padding-left: 2px !important;
+}
+.filter-search:focus {
+  border-bottom-color: var(--tp-green) !important;
+}
+
+/* Botões planos */
+.btn-action,
+.btn-clear-filters,
+.filter-more-toggle,
+.sort-toggle-btn,
+.bi-clear-btn,
+.btn-copy-clean,
+.btn-stamp,
+.btn-row-reopen,
+.btn-row-edit,
+.btn-row-delete {
+  border-radius: 2px !important;
+}
+
+/* Tabelas estilo DataGrid do Portal TruckPag (Zebra Striping) */
+table.dense-table thead tr,
+.bi-data-table thead {
+  background: #212121 !important;
+  border-bottom: 1px solid var(--border-strong) !important;
+}
+body.theme-light table.dense-table thead tr,
+body.theme-light .bi-data-table thead {
+  background: #F5F5F5 !important;
+}
+table.dense-table th,
+.bi-data-table th {
+  color: var(--text-main) !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0 !important;
+}
+table.dense-table tbody tr:nth-child(even),
+.bi-data-table tbody tr:nth-child(even) {
+  background: var(--bg-row-alt) !important;
+}
+table.dense-table tbody tr:hover,
+.bi-data-table tbody tr:hover {
+  background: #333333 !important;
+}
+body.theme-light table.dense-table tbody tr:hover,
+body.theme-light .bi-data-table tbody tr:hover {
+  background: #EFEFEF !important;
+}
+table.dense-table td,
+.bi-data-table td {
+  border-bottom: 1px solid var(--border-subtle) !important;
+  border-top: none !important;
+}
+
+/* Gráficos minimalistas */
+.bi-bar-track {
+  border-radius: 2px !important;
+  background: #1A1A1A !important;
+}
+.bi-bar-fill, .bi-fill-orange {
+  border-radius: 1px !important;
+  background: #525252 !important;
+}
+
+/* Breadcrumb / Heading */
+.bi-eyebrow {
+  color: var(--text-muted) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+}
+.bi-page-heading h1 {
+  font-weight: 800 !important;
+  letter-spacing: -0.3px !important;
+}
+
 </style>
 </head>
 <body>
@@ -2005,7 +2292,7 @@ body:not(.theme-light) .bi-fill-orange {
   <!-- Topbar -->
   <header class="topbar topbar-centered-cta">
     <div class="brand-section">
-      <div class="brand-logo-text">Central de Demandas <span style="font-size:10px;opacity:.7;font-weight:700;margin-left:6px;">V37</span></div>
+      <div class="brand-logo-text">Central de Demandas <span style="font-size:10px;opacity:.7;font-weight:700;margin-left:6px;">V38</span></div>
     </div>
 
     <div class="topbar-center-action" id="topbarCenterNewDemand">
