@@ -2867,6 +2867,162 @@ body.theme-light .bi-group-box-head {
   min-height: 112px !important;
 }
 
+
+/* ==========================================================================
+   V42:
+   - CORES ESTRATÉGICAS E SÓBRIAS (DARK E LIGHT) NO DESIGN PORTAL TRUCKPAG
+   - PARCEIROS EXTERNOS (VERDE) vs. SETORES INTERNOS (AZUL EXECUTIVO)
+   - DESIGN COMPLETO E UNIFICADO APLICADO EM "PROJEÇÃO"
+   ========================================================================== */
+
+:root {
+  --strat-ext: #14C759;
+  --strat-ext-bg: rgba(20, 199, 89, 0.12);
+  --strat-ext-border: rgba(20, 199, 89, 0.35);
+
+  --strat-int: #3B82F6;
+  --strat-int-bg: rgba(59, 130, 246, 0.12);
+  --strat-int-border: rgba(59, 130, 246, 0.35);
+
+  --strat-proj: #F59E0B;
+  --strat-proj-bg: rgba(245, 158, 11, 0.12);
+  --strat-proj-border: rgba(245, 158, 11, 0.35);
+}
+
+body.theme-light {
+  --strat-ext: #0B873C;
+  --strat-ext-bg: rgba(11, 135, 60, 0.08);
+  --strat-ext-border: rgba(11, 135, 60, 0.28);
+
+  --strat-int: #1D4ED8;
+  --strat-int-bg: rgba(29, 78, 216, 0.08);
+  --strat-int-border: rgba(29, 78, 216, 0.26);
+
+  --strat-proj: #B45309;
+  --strat-proj-bg: rgba(180, 83, 9, 0.08);
+  --strat-proj-border: rgba(180, 83, 9, 0.28);
+}
+
+/* 1) Cores estratégicas em "01 Resultado por parceiro" (Externos vs. Internos) */
+.bi-group-box.bi-group-external {
+  border-top: 3px solid var(--strat-ext) !important;
+}
+.bi-group-box.bi-group-internal {
+  border-top: 3px solid var(--strat-int) !important;
+}
+.bi-group-box.bi-group-external .bi-group-kicker {
+  color: var(--strat-ext) !important;
+}
+.bi-group-box.bi-group-internal .bi-group-kicker {
+  color: var(--strat-int) !important;
+}
+
+.bi-type-badge.ext {
+  background: var(--strat-ext-bg) !important;
+  color: var(--strat-ext) !important;
+  border: 1px solid var(--strat-ext-border) !important;
+}
+.bi-type-badge.int {
+  background: var(--strat-int-bg) !important;
+  color: var(--strat-int) !important;
+  border: 1px solid var(--strat-int-border) !important;
+}
+
+.bi-group-box.bi-group-external .bi-nested-card {
+  border-left: 3px solid var(--strat-ext) !important;
+}
+.bi-group-box.bi-group-internal .bi-nested-card {
+  border-left: 3px solid var(--strat-int) !important;
+}
+.bi-group-box.bi-group-external .bi-group-box-head.bi-card-selected,
+.bi-group-box.bi-group-external .bi-nested-card.bi-card-selected {
+  border-color: var(--strat-ext) !important;
+  box-shadow: inset 3px 0 0 var(--strat-ext) !important;
+}
+.bi-group-box.bi-group-internal .bi-group-box-head.bi-card-selected,
+.bi-group-box.bi-group-internal .bi-nested-card.bi-card-selected {
+  border-color: var(--strat-int) !important;
+  box-shadow: inset 3px 0 0 var(--strat-int) !important;
+}
+
+/* 2) Cores estratégicas em SLA e Ranking na tela "Visão" */
+#viewPaneReport .bi-bar-fill {
+  background: var(--strat-int) !important;
+}
+body.theme-light #viewPaneReport .bi-bar-fill {
+  background: #2563EB !important;
+}
+#viewPaneReport .th-sla-medio,
+#viewPaneReport .td-sla-medio {
+  color: var(--strat-int) !important;
+}
+#viewPaneReport .th-sla-oficial,
+#viewPaneReport .td-sla-oficial {
+  color: var(--strat-ext) !important;
+}
+
+/* 3) Design completo e estratégico em "Projeção" (#viewPaneProjection) */
+#viewPaneProjection .bi-projection-section {
+  border-top: 3px solid var(--strat-proj) !important;
+}
+#viewPaneProjection .bi-projection-grid > div {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-top: 2px solid var(--border-strong) !important;
+  border-radius: 3px !important;
+  padding: 16px !important;
+}
+#viewPaneProjection .bi-projection-grid > div:first-child {
+  border-top-color: var(--strat-int) !important;
+}
+#viewPaneProjection .bi-projection-grid > div:last-child {
+  border-top-color: var(--strat-proj) !important;
+}
+#viewPaneProjection .bi-bar-track {
+  background: var(--bg-input) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 2px !important;
+  height: 10px !important;
+}
+#viewPaneProjection .bi-fill-cyan {
+  background: var(--strat-int) !important;
+}
+#viewPaneProjection .bi-fill-orange {
+  background: var(--strat-proj) !important;
+}
+body.theme-light #viewPaneProjection .bi-projection-grid > div {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+}
+body.theme-light #viewPaneProjection .bi-projection-grid > div:first-child {
+  border-top: 2px solid var(--strat-int) !important;
+}
+body.theme-light #viewPaneProjection .bi-projection-grid > div:last-child {
+  border-top: 2px solid var(--strat-proj) !important;
+}
+body.theme-light #viewPaneProjection .bi-bar-track {
+  background: #F3F4F6 !important;
+  border-color: #E5E7EB !important;
+}
+body.theme-light #viewPaneProjection .bi-fill-cyan {
+  background: #2563EB !important;
+}
+body.theme-light #viewPaneProjection .bi-fill-orange {
+  background: #D97706 !important;
+}
+#viewPaneProjection .bi-partner-tag {
+  background: var(--strat-int-bg) !important;
+  color: var(--strat-int) !important;
+  border: 1px solid var(--strat-int-border) !important;
+}
+#viewPaneProjection .btn-action {
+  border-color: var(--strat-ext-border) !important;
+  color: var(--strat-ext) !important;
+}
+#viewPaneProjection .btn-action:hover {
+  background: var(--strat-ext-bg) !important;
+}
+
 </style>
 </head>
 <body>
@@ -2940,7 +3096,7 @@ body.theme-light .bi-group-box-head {
   <!-- Topbar -->
   <header class="topbar topbar-centered-cta">
     <div class="brand-section">
-      <div class="brand-logo-text">Central de Demandas <span style="font-size:10px;opacity:.7;font-weight:700;margin-left:6px;">V41</span></div>
+      <div class="brand-logo-text">Central de Demandas <span style="font-size:10px;opacity:.7;font-weight:700;margin-left:6px;">V42</span></div>
     </div>
 
     <div class="topbar-center-action" id="topbarCenterNewDemand">
