@@ -595,6 +595,7 @@
       function postPayload(act, payloadObj) {
         return fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: act,
@@ -692,14 +693,18 @@
 
       flushPendingOps().then(function() {
         var controller = new AbortController();
-        var timeoutId = setTimeout(function() { controller.abort(); }, 10000);
+        var timeoutId = setTimeout(function() { controller.abort(); }, 25000);
 
         return fetch(GOOGLE_SCRIPT_URL + "?t=" + Date.now(), {
-          signal: controller.signal,
-          cache: "no-store"
+          method: "GET",
+          redirect: "follow",
+          signal: controller.signal
         }).then(function(res) {
           clearTimeout(timeoutId);
-          return res.json();
+          return res.text().then(function(txt) {
+            try { return JSON.parse(txt); }
+            catch(e) { throw new Error("Resposta inválida do Apps Script"); }
+          });
         });
       })
       .then(function(resp) {

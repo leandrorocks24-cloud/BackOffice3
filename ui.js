@@ -53,7 +53,7 @@
     function calcCurrentSlaStats(useBiFilters) {
       var completed = useBiFilters && typeof getBiFilteredTickets === 'function' ? getBiFilteredTickets('Concluído').filter(function(t) { return t.durationDays !== null; }) : allTickets.filter(function(t) { return t.status === 'Concluído' && t.durationDays !== null; });
       var map = {};
-      var defaultServices = ['Contestação', 'Chamado T.I', 'Layout XML', 'Liberação/correção de tela', 'Rastreamento cartão', 'Correção de nota', 'Isenção', 'Logistica', 'Cancelamento', 'Cobrança fora da TAG', 'Outros'];
+      var defaultServices = ['Contestação', 'Erro de integração', 'Exceção VPO', 'Correção/Liberação de tela', 'Rastreamento TAG', 'E-mail/IP em supressão', 'Isenção', 'Cancelamento', 'Cobrança fora da TAG', 'Alterar status da TAG', 'Layout XML', 'Rastreamento cartão'];
       defaultServices.forEach(function(s) {
         map[s] = { count: 0, sum: 0, vals: [], mean: 0, median: 0 };
       });
@@ -921,7 +921,7 @@
         var bitrixCell = document.getElementById('drawerBitrixCell');
         var bitrixLink = document.getElementById('drawerBitrixLink');
         var bitrixLabel = document.getElementById('drawerBitrixLabel');
-        var bitrixSolList = ['Chamado T.I', 'Layout XML', 'Liberação/correção de tela', 'E-mail em supressão', 'Alterar status da TAG', 'Erro de integração'];
+        var bitrixSolList = ['Layout XML', 'Correção/Liberação de tela', 'E-mail/IP em supressão', 'Alterar status da TAG', 'Erro de integração'];
         if (ticket.bitrixLink) {
           bitrixCell.style.display = 'block';
           bitrixLink.href = String(ticket.bitrixLink);
@@ -1129,16 +1129,16 @@
         editReturnInput.placeholder = fixedDays ? 'Prazo fixo do parceiro' : (isManualExemption ? 'Obrigatório: retorno ao Financeiro' : 'Opcional: DD/MM/AAAA');
       }
 
-      var bitrixRequiredSols = ['Chamado T.I', 'Layout XML', 'Liberação/correção de tela', 'E-mail em supressão', 'Alterar status da TAG', 'Erro de integração'];
+      var bitrixRequiredSols = ['Layout XML', 'Correção/Liberação de tela', 'E-mail/IP em supressão', 'Alterar status da TAG', 'Erro de integração'];
       var needsLink = bitrixRequiredSols.indexOf(sol) !== -1 ||
         ['Contestação', 'Isenção', 'Cancelamento', 'Cobrança fora da TAG'].indexOf(sol) !== -1 ||
         (prod === 'PEDÁGIO' && ['Integração API', 'Exceção VPO'].indexOf(sol) !== -1);
       
       if (needsLink) {
         linkGroup.style.display = 'block';
-        if (bitrixRequiredSols.indexOf(sol) !== -1) linkLabel.innerText = 'Link Card Bitrix * (Obrigatório)';
-        else if (prod === 'PEDÁGIO' && ['Integração API', 'Exceção VPO'].indexOf(sol) !== -1) linkLabel.innerText = 'Link do e-mail de solicitação * (Obrigatório)';
-        else linkLabel.innerText = 'Link do E-mail / Chamado Externo * (Obrigatório)';
+        if (bitrixRequiredSols.indexOf(sol) !== -1) linkLabel.innerText = 'Título do E-mail (Obrigatório) *';
+        else if (prod === 'PEDÁGIO' && ['Integração API', 'Exceção VPO'].indexOf(sol) !== -1) linkLabel.innerText = 'Título do E-mail (Obrigatório) *';
+        else linkLabel.innerText = 'Título do E-mail (Obrigatório) *';
       } else {
         linkGroup.style.display = 'none';
       }
@@ -1151,13 +1151,19 @@
         descLabel.style.color = 'var(--text-secondary)';
       }
 
-      if (bitrixRequiredSols.indexOf(sol) !== -1) terceiroSel.value = 'T.I';
-      else if (prod === 'PEDÁGIO' && sol === 'Rastreamento TAG') terceiroSel.value = 'Control';
-      else if (['Contestação', 'Cancelamento', 'Cobrança fora da TAG', 'Integração API'].indexOf(sol) !== -1) terceiroSel.value = 'MoveMais';
-      else if (sol === 'Isenção' || sol === 'Correção de nota') terceiroSel.value = 'Financeiro';
-      else if (sol === 'Logistica' || sol === 'Rastreamento cartão' || sol === 'Rastreamento de cartão') terceiroSel.value = 'Cadastro';
-      else if (prod === 'MANUTENÇÃO' && sol === 'Outros') terceiroSel.value = 'Outros';
-      else if (prod === 'PEDÁGIO' && sol === 'Exceção VPO') terceiroSel.value = 'MoveMais';
+      if (prod === 'PEDÁGIO' && sol === 'Erro de integração') {
+        if (terceiroSel.value !== 'MoveMais' && terceiroSel.value !== 'T.I') terceiroSel.value = 'MoveMais';
+      } else if (['Layout XML', 'Correção/Liberação de tela', 'E-mail/IP em supressão', 'Alterar status da TAG'].indexOf(sol) !== -1 || (prod === 'ABASTECIMENTO' && sol === 'Erro de integração')) {
+        terceiroSel.value = 'T.I';
+      } else if (prod === 'PEDÁGIO' && sol === 'Rastreamento TAG') {
+        terceiroSel.value = 'Control';
+      } else if (['Contestação', 'Cancelamento', 'Cobrança fora da TAG', 'Exceção VPO'].indexOf(sol) !== -1) {
+        terceiroSel.value = 'MoveMais';
+      } else if (sol === 'Isenção') {
+        terceiroSel.value = 'Financeiro';
+      } else if (sol === 'Rastreamento cartão') {
+        terceiroSel.value = 'Cadastro';
+      }
     }
 
     function onEditDrawerDafChange(selectedMuni) {
@@ -1279,12 +1285,12 @@
         return;
       }
 
-      var bitrixRequiredSols = ['Chamado T.I', 'Layout XML', 'Liberação/correção de tela', 'E-mail em supressão', 'Alterar status da TAG', 'Erro de integração'];
+      var bitrixRequiredSols = ['Layout XML', 'Correção/Liberação de tela', 'E-mail/IP em supressão', 'Alterar status da TAG', 'Erro de integração'];
       var needsLink = bitrixRequiredSols.indexOf(newSol) !== -1 ||
         ['Contestação', 'Isenção', 'Cancelamento', 'Cobrança fora da TAG'].indexOf(newSol) !== -1 ||
         (newProd === 'PEDÁGIO' && ['Integração API', 'Exceção VPO'].indexOf(newSol) !== -1);
       if (needsLink && !newLink && activeSelectedTicket.status !== 'Concluído') {
-        showToast("O Link Externo (E-mail ou Bitrix) é obrigatório.", true);
+        showToast("O Título do E-mail é obrigatório.", true);
         return;
       }
       if (newProd === 'PEDÁGIO' && newSol === 'Exceção VPO') newTerceiro = 'MoveMais';
@@ -1528,13 +1534,19 @@
 
       populateSolicitacaoOptions(servSel, prod, null);
 
+      var dafProdGrpHide = document.getElementById('modalManutDafProductGroup');
+      if (prod !== 'MANUTENÇÃO' && dafProdGrpHide) dafProdGrpHide.style.display = 'none';
       if (prod === 'PEDÁGIO') {
         manutTipoGroup.style.display = 'none';
         manutTipoSel.value = '';
         dafGroup.style.display = 'none';
         terceiroSel.value = 'MoveMais';
       } else if (prod === 'MANUTENÇÃO') {
-        manutTipoGroup.style.display = 'block';
+        var dafProdGrp = document.getElementById('modalManutDafProductGroup');
+        var dafProdSel = document.getElementById('modalManutIsDafSelect');
+        if (dafProdGrp) dafProdGrp.style.display = 'block';
+        if (dafProdSel) dafProdSel.value = '';
+        manutTipoGroup.style.display = 'none';
         manutTipoSel.value = '';
         dafGroup.style.display = 'none';
         terceiroSel.value = 'T.I';
@@ -1621,9 +1633,9 @@
     }
 
     function getDisplaySolicitation(ticket) {
-      if (normalizeProduct(ticket.product) === 'MANUTENÇÃO' && ticket.solicitacao === 'Chamado T.I') return 'Layout XML';
-      if (ticket.solicitacao === 'Liberação de tela') return 'Liberação/correção de tela';
-      if (normalizeProduct(ticket.product) === 'ABASTECIMENTO' && (ticket.solicitacao === 'Logistica' || ticket.solicitacao === 'Rastreamento cartão')) return 'Rastreamento de cartão';
+      if (typeof normalizeSolicitacaoV32 === 'function') {
+        return normalizeSolicitacaoV32(ticket.product, ticket.solicitacao, ticket.description, ticket.terceiro);
+      }
       return String(ticket.solicitacao || 'Solicitação não informada');
     }
 
@@ -1645,14 +1657,14 @@
       var fixedDays = getFixedPartnerSla(prod, serv);
       var isManualExemption = serv === 'Isenção' && (prod === 'PEDÁGIO' || prod === 'ABASTECIMENTO');
 
-      var bitrixRequiredSols = ['Chamado T.I', 'Layout XML', 'Liberação/correção de tela', 'E-mail em supressão', 'Alterar status da TAG', 'Erro de integração'];
+      var bitrixRequiredSols = ['Layout XML', 'Correção/Liberação de tela', 'E-mail/IP em supressão', 'Alterar status da TAG', 'Erro de integração'];
       var needsLink = bitrixRequiredSols.indexOf(serv) !== -1 ||
         ['Contestação', 'Isenção', 'Cancelamento', 'Cobrança fora da TAG'].indexOf(serv) !== -1 ||
         (prod === 'PEDÁGIO' && ['Integração API', 'Exceção VPO'].indexOf(serv) !== -1);
 
       linkGroup.style.display = needsLink ? 'block' : 'none';
-      linkLabel.innerText = bitrixRequiredSols.indexOf(serv) !== -1 ? 'Link Card Bitrix * (Obrigatório)' :
-        (prod === 'PEDÁGIO' && ['Integração API', 'Exceção VPO'].indexOf(serv) !== -1 ? 'Link do e-mail de solicitação * (Obrigatório)' : 'Link do E-mail / Chamado Externo * (Obrigatório)');
+      linkLabel.innerText = bitrixRequiredSols.indexOf(serv) !== -1 ? 'Título do E-mail (Obrigatório) *' :
+        (prod === 'PEDÁGIO' && ['Integração API', 'Exceção VPO'].indexOf(serv) !== -1 ? 'Título do E-mail (Obrigatório) *' : 'Título do E-mail (Obrigatório) *');
 
       if (prod === 'MANUTENÇÃO' && serv === 'Outros') {
         descLabel.innerText = 'Descrição detalhada do Assunto * (Obrigatório)';
@@ -1662,13 +1674,19 @@
         descLabel.style.color = 'var(--text-secondary)';
       }
 
-      if (bitrixRequiredSols.indexOf(serv) !== -1) terceiroSel.value = 'T.I';
-      else if (prod === 'PEDÁGIO' && serv === 'Rastreamento TAG') terceiroSel.value = 'Control';
-      else if (['Contestação', 'Cancelamento', 'Cobrança fora da TAG', 'Integração API'].indexOf(serv) !== -1) terceiroSel.value = 'MoveMais';
-      else if (serv === 'Isenção' || serv === 'Correção de nota') terceiroSel.value = 'Financeiro';
-      else if (serv === 'Logistica' || serv === 'Rastreamento cartão' || serv === 'Rastreamento de cartão') terceiroSel.value = 'Cadastro';
-      else if (prod === 'MANUTENÇÃO' && serv === 'Outros') terceiroSel.value = 'Outros';
-      else if (prod === 'PEDÁGIO' && serv === 'Exceção VPO') terceiroSel.value = 'MoveMais';
+      if (prod === 'PEDÁGIO' && serv === 'Erro de integração') {
+        if (terceiroSel.value !== 'MoveMais' && terceiroSel.value !== 'T.I') terceiroSel.value = 'MoveMais';
+      } else if (['Layout XML', 'Correção/Liberação de tela', 'E-mail/IP em supressão', 'Alterar status da TAG'].indexOf(serv) !== -1 || (prod === 'ABASTECIMENTO' && serv === 'Erro de integração')) {
+        terceiroSel.value = 'T.I';
+      } else if (prod === 'PEDÁGIO' && serv === 'Rastreamento TAG') {
+        terceiroSel.value = 'Control';
+      } else if (['Contestação', 'Cancelamento', 'Cobrança fora da TAG', 'Exceção VPO'].indexOf(serv) !== -1) {
+        terceiroSel.value = 'MoveMais';
+      } else if (serv === 'Isenção') {
+        terceiroSel.value = 'Financeiro';
+      } else if (serv === 'Rastreamento cartão') {
+        terceiroSel.value = 'Cadastro';
+      }
 
       returnInput.required = !!fixedDays || isManualExemption;
       returnInput.readOnly = !!fixedDays;
@@ -1717,12 +1735,12 @@
         }
       }
 
-      var bitrixRequiredSols = ['Chamado T.I', 'Layout XML', 'Liberação/correção de tela', 'E-mail em supressão', 'Alterar status da TAG', 'Erro de integração'];
+      var bitrixRequiredSols = ['Layout XML', 'Correção/Liberação de tela', 'E-mail/IP em supressão', 'Alterar status da TAG', 'Erro de integração'];
       var needsLink = bitrixRequiredSols.indexOf(serv) !== -1 ||
         ['Contestação', 'Isenção', 'Cancelamento', 'Cobrança fora da TAG'].indexOf(serv) !== -1 ||
         (prod === 'PEDÁGIO' && ['Integração API', 'Exceção VPO'].indexOf(serv) !== -1);
       if (needsLink && !linkVal) {
-        showToast("O Link Externo (E-mail ou Bitrix) é obrigatório.", true);
+        showToast("O Título do E-mail é obrigatório.", true);
         return;
       }
       if (prod === 'MANUTENÇÃO' && serv === 'Outros' && !f.desc.value.trim()) {
